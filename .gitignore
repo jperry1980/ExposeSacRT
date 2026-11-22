@@ -1,0 +1,25 @@
+# Local environment and editor files
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local configuration and environment variables
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Local backups
+*.bak
+*.old
+
+# Private submissions and records
+private-submissions/
+private-records/
+uploads/
