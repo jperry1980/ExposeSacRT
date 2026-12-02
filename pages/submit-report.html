@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Submit a whistleblower report documenting workplace concerns, transit equipment conditions, public accessibility issues, and other concerns involving Sacramento Regional Transit."
+    >
+
+    <title>Submit a Whistleblower Report | Expose SacRT</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- Site Header -->
+    <header class="site-header">
+        <div class="container">
+            <h1>EXPOSE SACRT</h1>
+            <p class="tagline">
+                Accountability. Transparency. Equal Treatment.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="../index.html">Home</a>
+            <a href="issues.html">Issues</a>
+            <a href="timeline.html">Timeline</a>
+            <a href="documentation.html">Documentation</a>
+            <a href="whistleblowers.html" aria-current="page">Whistleblowers</a>
+            <a href="take-action.html">Take Action</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Page Introduction -->
+        <section class="content-section report-intro">
+
+            <p class="maintenance-label">WHISTLEBLOWER REPORTING</p>
+
+            <h2>Submit a Whistleblower Report</h2>
+
+            <p class="report-subtitle">
+                Document the problem. Help establish the record.
+            </p>
+
+            <p>
+                Expose SacRT is developing a reporting system to document
+                concerns involving Sacramento Regional Transit, including
+                equipment conditions, workplace safety, discrimination,
+                retaliation, disability accommodation, public accessibility,
+                and other issues affecting employees and the public.
+            </p>
+
+            <p>
+                Reports may help identify recurring problems and provide
+                information for further examination. You do not need to
+                provide your name or contact information to submit a report.
+            </p>
+
+            <div class="report-notice">
+                <strong>Before You Begin</strong>
+
+                <ul>
+                    <li>Describe what you personally observed or what you are reporting.</li>
+                    <li>Include equipment numbers, dates, and general locations when known.</li>
+                    <li>Photographs are optional.</li>
+                    <li>Do not include unnecessary personal information about yourself or others.</li>
+                    <li>Do not put yourself or anyone else at risk to obtain evidence.</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- Report Form -->
+        <section class="content-section report-form-section">
+
+            <h2>Report Details</h2>
+
+            <!--
+                This form is a front-end prototype.
+                It does not transmit or save submissions.
+                A backend will be connected before public use.
+            -->
+
+            <form id="whistleblower-form">
+
+                <!-- Report Category -->
+                <div class="form-field">
+                    <label for="report-category">
+                        Report Category <span class="required">*</span>
+                    </label>
+
+                    <select id="report-category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="maintenance">Maintenance and Equipment Conditions</option>
+                        <option value="workplace-safety">Workplace Safety and Working Conditions</option>
+                        <option value="discrimination">Discrimination or Harassment</option>
+                        <option value="retaliation">Retaliation or Whistleblower Concerns</option>
+                        <option value="accommodation">Disability Accommodation</option>
+                        <option value="workers-compensation">Workers' Compensation-Related Concerns</option>
+                        <option value="public-accessibility">Public Accessibility</option>
+                        <option value="passenger-safety">Passenger Safety</option>
+                        <option value="service-conditions">Transit Service or Facility Conditions</option>
+                        <option value="other">Other Concern</option>
+                    </select>
+                </div>
+
+                <!-- Equipment Type -->
+                <div class="form-field">
+                    <label for="equipment-type">
+                        Equipment or Subject Type
+                    </label>
+
+                    <select id="equipment-type" name="equipmentType">
+                        <option value="">Not applicable or not sure</option>
+                        <option value="bus">Bus</option>
+                        <option value="light-rail">Light Rail Vehicle</option>
+                        <option value="station">Station or Platform</option>
+                        <option value="facility">Building or Facility</option>
+                        <option value="maintenance-equipment">Maintenance Equipment</option>
+                        <option value="other-equipment">Other Equipment</option>
+                        <option value="workplace-issue">Workplace or Employment Issue</option>
+                        <option value="public-issue">Public or Passenger Issue</option>
+                    </select>
+                </div>
+
+                <!-- Equipment Number -->
+                <div class="form-field">
+                    <label for="equipment-number">
+                        Equipment Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="equipment-number"
+                        name="equipmentNumber"
+                        maxlength="50"
+                        placeholder="Example: Bus or light rail vehicle number"
+                    >
+
+                    <small>
+                        Enter the vehicle or equipment number if known.
+                    </small>
+                </div>
+
+                <!-- Location -->
+                <div class="form-field">
+                    <label for="report-location">
+                        General Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="report-location"
+                        name="location"
+                        maxlength="150"
+                        placeholder="Example: Station, route, or general facility location"
+                    >
+                </div>
+
+                <!-- Date Observed -->
+                <div class="form-field">
+                    <label for="date-observed">
+                        Date Observed
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date-observed"
+                        name="dateObserved"
+                    >
+                </div>
+
+                <!-- Description -->
+                <div class="form-field">
+                    <label for="report-description">
+                        Describe the Problem <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="report-description"
+                        name="description"
+                        rows="7"
+                        maxlength="2000"
+                        required
+                        placeholder="Describe what you observed, where it occurred, and why it may be a concern."
+                    ></textarea>
+
+                    <small>
+                        Maximum 2,000 characters. Focus on the issue and
+                        relevant facts. Avoid unnecessary identifying details.
+                    </small>
+                </div>
+
+                <!-- Recurring Problem -->
+                <fieldset class="form-field form-fieldset">
+
+                    <legend>
+                        Does this appear to be a recurring problem?
+                    </legend>
+
+                    <label class="radio-option">
+                        <input type="radio" name="recurring" value="yes">
+                        Yes
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="recurring" value="no">
+                        No
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="recurring" value="unsure">
+                        Not sure
+                    </label>
+
+                </fieldset>
+
+                <!-- Previously Reported -->
+                <fieldset class="form-field form-fieldset">
+
+                    <legend>
+                        Has this problem previously been reported?
+                    </legend>
+
+                    <label class="radio-option">
+                        <input type="radio" name="previouslyReported" value="yes">
+                        Yes
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="previouslyReported" value="no">
+                        No
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="previouslyReported" value="unsure">
+                        Not sure
+                    </label>
+
+                </fieldset>
+
+                <!-- Photograph Upload -->
+                <div class="form-field">
+
+                    <label for="report-photos">
+                        Attach Photographs (Optional)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="report-photos"
+                        name="photos"
+                        accept="image/jpeg,image/png,image/webp"
+                        multiple
+                    >
+
+                    <small>
+                        Photographs will be associated with the report
+                        reference number after the submission system is
+                        connected. Accepted file types will be enforced
+                        by the final submission service.
+                    </small>
+
+                    <p class="upload-warning">
+                        Do not upload photographs containing unnecessary
+                        personal information, confidential records, or
+                        identifying details about other people.
+                    </p>
+
+                </div>
+
+                <!-- Optional Class-Action Interest -->
+                <div class="class-action-option">
+
+                    <label for="class-action-interest">
+                        <input
+                            type="checkbox"
+                            id="class-action-interest"
+                            name="classActionInterest"
+                            value="yes"
+                        >
+
+                        <span>
+                            <strong>
+                                I would like to learn more about potential
+                                class-action legal action.
+                            </strong>
+
+                            <small>
+                                If selected, you will be directed to a
+                                separate questionnaire after your report
+                                has been successfully submitted. You can
+                                submit a whistleblower report without
+                                expressing interest in legal action.
+                            </small>
+                        </span>
+                    </label>
+
+                </div>
+
+                <!-- Submission Status -->
+                <div
+                    id="submission-status"
+                    class="submission-status"
+                    role="status"
+                    aria-live="polite"
+                >
+                    <strong>Submission system under development.</strong>
+
+                    This form is a preview and does not currently send
+                    or save reports. Please do not enter real reports
+                    or upload sensitive photographs.
+                </div>
+
+                <!-- Disabled Until Backend Is Connected -->
+                <button type="submit" id="submit-report-button" disabled>
+                    Submit Whistleblower Report
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Reference Number Explanation -->
+        <section class="content-section report-reference-section">
+
+            <h2>Report Reference Numbers</h2>
+
+            <p>
+                Once the reporting system is operational, each accepted
+                report will receive a unique reference number, such as
+                <strong>26-1001</strong>.
+            </p>
+
+            <p>
+                Photographs associated with a report will receive
+                corresponding identifiers, such as
+                <strong>photo-26-1001-01.jpg</strong> and
+                <strong>photo-26-1001-02.jpg</strong>.
+            </p>
+
+            <p>
+                The reference number will help organize reports and
+                associated evidence. It will not provide public access
+                to private submission records.
+            </p>
+
+        </section>
+
+        <!-- Important Information -->
+        <section class="content-section">
+
+            <h2>Important Information</h2>
+
+            <p>
+                Expose SacRT is an independent documentation and
+                accountability project. Submitting a report does not
+                automatically result in publication, establish that
+                every allegation is verified, or guarantee a particular
+                response.
+            </p>
+
+            <p>
+                The term whistleblower describes the purpose of this
+                reporting initiative. Submitting a report through this
+                website does not, by itself, establish legal whistleblower
+                status or guarantee protection from retaliation.
+            </p>
+
+            <p>
+                Reports and photographs will need to be reviewed before
+                any material is approved for public display.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <p><strong>Expose SacRT</strong></p>
+
+            <p>Accountability. Transparency. Equal Treatment.</p>
+
+            <p>
+                <a href="privacy.html">Privacy</a>
+                &nbsp;|&nbsp;
+                <a href="about.html">About Expose SacRT</a>
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>
