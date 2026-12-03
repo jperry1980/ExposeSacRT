@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,35 +10,181 @@
     <title>Issues Under Examination | Expose SacRT</title>
 
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Issues page visual system: designed to match the homepage */
+        .issues-main {
+            background: #F2F4F7;
+            padding: 34px 0 76px;
+        }
+        .issues-main > .container {
+            width: min(1200px, calc(100% - 40px));
+        }
+        .issues-main .issues-content-section {
+            position: relative;
+            margin: 0 0 28px;
+            padding: clamp(28px, 4vw, 48px);
+            border: 1px solid #D9DEE5;
+            border-radius: 16px;
+            background: #FFFFFF;
+            box-shadow: 0 8px 26px rgba(0, 41, 77, 0.055);
+            overflow: hidden;
+        }
+        .issues-main .issues-content-section > h2 {
+            margin: 0 0 22px;
+            color: #003B70;
+            font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+            font-weight: 850;
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+        }
+        .issues-main .issues-content-section > p,
+        .issues-main .issues-content-section > ul {
+            max-width: 900px;
+            color: #394553;
+            font-size: 1.02rem;
+            line-height: 1.8;
+        }
+        .issues-main .issues-content-section > p { margin: 0 0 16px; }
+        .issues-main .issues-content-section > p:last-child { margin-bottom: 0; }
+        .issues-main .issues-content-section > ul {
+            padding-left: 1.4rem;
+            margin: 12px 0 22px;
+        }
+        .issues-main .issues-content-section li { margin-bottom: 9px; padding-left: 3px; }
+
+        /* Strong opening panel */
+        .issues-main .issues-content-section:first-child {
+            padding: clamp(32px, 5vw, 58px);
+            color: #FFFFFF;
+            background: linear-gradient(120deg, #00294D 0%, #003B70 65%, #075B91 100%);
+            border: 0;
+            border-bottom: 5px solid #D6A62C;
+            box-shadow: 0 14px 34px rgba(0, 41, 77, 0.16);
+        }
+        .issues-main .issues-content-section:first-child::before {
+            content: "ISSUES • EVIDENCE • ACCOUNTABILITY";
+            display: block;
+            margin-bottom: 15px;
+            color: #F0C75E;
+            font-size: .74rem;
+            font-weight: 850;
+            letter-spacing: .16em;
+        }
+        .issues-main .issues-content-section:first-child > h2 {
+            max-width: 760px;
+            color: #FFFFFF;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 22px;
+        }
+        .issues-main .issues-content-section:first-child > p { color: #E5EDF5; max-width: 940px; }
+
+        /* Featured investigation panel */
+        .issues-main .maintenance-issues-feature {
+            margin: 0 0 34px;
+            padding: clamp(26px, 4vw, 42px);
+            border: 1px solid #E4D6AE;
+            border-top: 5px solid #D6A62C;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #FFFDF7 0%, #FFFFFF 72%);
+            box-shadow: 0 10px 30px rgba(0, 41, 77, 0.08);
+        }
+        .issues-main .maintenance-label {
+            display: inline-block;
+            margin: 0 0 12px !important;
+            padding: 7px 11px;
+            color: #76570C;
+            background: #F8EBC6;
+            border-radius: 4px;
+            font-size: .72rem !important;
+            font-weight: 850;
+            letter-spacing: .14em;
+        }
+        .issues-main .maintenance-issues-feature > h2 { color: #003B70; }
+        .issues-main .maintenance-issues-image-link { border-radius: 10px; overflow: hidden; }
+        .issues-main .maintenance-issues-image { border-radius: 10px; }
+
+        /* Artwork and reading rhythm */
+        .issues-main .issue-page-artwork {
+            max-width: 880px;
+            margin: 0 0 28px;
+            padding: 10px;
+            border: 1px solid #D9DEE5;
+            border-radius: 12px;
+            background: #F7F9FB;
+            box-shadow: 0 5px 18px rgba(0, 41, 77, 0.07);
+        }
+        .issues-main .issue-page-artwork img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 7px;
+        }
+        .issues-main .issues-content-section:nth-of-type(odd):not(:first-child):not(.maintenance-issues-feature) {
+            background: #F8FAFC;
+        }
+        .issues-main .issue-page-artwork {
+            margin: 20px 0 24px;
+            max-width: 760px;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 59, 112, 0.14);
+            background: #eef3f8;
+            box-shadow: 0 8px 22px rgba(0, 35, 70, 0.10);
+        }
+        .issues-main .issue-page-artwork img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+        }
+        .issues-main .issues-content-section:last-child {
+            border-top: 4px solid #D6A52D;
+        }
+        .issues-main .issues-content-section:last-child .button { margin-right: 10px; }
+        .issues-main .issues-content-section h3 { color: #003B70; }
+        .issues-main .issues-content-section a:not(.button) { color: #0066A4; }
+        @media (max-width: 700px) {
+            .issues-main { padding: 20px 0 44px; }
+            .issues-main > .container { width: min(100% - 28px, 1200px); }
+            .issues-main .issues-content-section { margin-bottom: 18px; padding: 26px 22px; border-radius: 12px; }
+            .issues-main .issues-content-section:first-child { padding: 30px 22px; }
+            .issues-main .maintenance-issues-feature { padding: 24px 20px; }
+        }
+    </style>
 </head>
 
 <body>
 
+    <!-- HEADER -->
     <header class="site-header">
-    <div class="container">
-        <h1>EXPOSE SACRT</h1>
+        <div class="container header-inner">
+            <a href="../index.html" class="site-brand" aria-label="Expose SacRT home">
+                <span class="brand-name">EXPOSE SACRT</span>
+                <span class="brand-tagline">Accountability. Transparency. Equal Treatment.</span>
+            </a>
+        </div>
+    </header>
 
-        <p class="tagline">
-            Accountability. Transparency. Equal Treatment.
-        </p>
-    </div>
-</header>
+    <!-- NAVIGATION -->
+    <nav class="main-navigation" aria-label="Main navigation">
+        <div class="container nav-inner">
+            <a href="../index.html">Home</a>
+            <a href="issues.html" aria-current="page">Issues</a>
+            <a href="timeline.html">Timeline</a>
+            <a href="documentation.html">Documentation</a>
+            <a href="whistleblowers.html">Whistleblowers</a>
+            <a href="take-action.html">Take Action</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
 
-<nav class="main-navigation" aria-label="Main navigation">
-    <div class="container">
-        <a href="../index.html">Home</a>
-        <a href="issues.html" aria-current="page">Issues</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="documentation.html">Documentation</a>
-        <a href="whistleblowers.html">Whistleblowers</a>
-        <a href="take-action.html">Take Action</a>
-        <a href="about.html">About</a>
-    </div>
-</nav>
+    <!-- MAIN CONTENT -->
+    <main class="home-main issues-main">
+        <div class="container">
 
-    <main class="container">
-
-        <section class="content-section">
+        <!-- INTRODUCTION -->
+        <section class="home-section issues-content-section">
             <h2>Issues Under Examination</h2>
 
             <p>
@@ -56,58 +203,67 @@
             </p>
         </section>
 
-        <!-- Featured Issue: Maintenance and Equipment Conditions -->
+        <!-- FEATURED MAINTENANCE INVESTIGATION -->
+        <section class="home-section issues-content-section maintenance-issues-feature">
 
-<section class="content-section maintenance-issues-feature">
+            <p class="maintenance-label">FEATURED INVESTIGATION</p>
 
-    <p class="maintenance-label">FEATURED INVESTIGATION</p>
+            <h2>The Sac RT Maintenance Dumpster Fire</h2>
 
-    <h2>The Sac RT Maintenance Dumpster Fire</h2>
+            <div class="maintenance-issues-layout">
 
-    <div class="maintenance-issues-layout">
+                <a
+                    href="maintenance-dumpster-fire.html"
+                    class="maintenance-issues-image-link"
+                    aria-label="View The Sac RT Maintenance Dumpster Fire investigation"
+                >
+                    <img
+                        src="../images/maintenance-dumpster-fire.png"
+                        alt="Satirical illustration highlighting concerns about transit equipment maintenance and employee safety."
+                        class="maintenance-issues-image"
+                        loading="lazy"
+                    >
+                </a>
 
-        <a
-            href="maintenance-dumpster-fire.html"
-            class="maintenance-issues-image-link"
-            aria-label="View The Sac RT Maintenance Dumpster Fire investigation"
-        >
-            <img
-                src="../images/maintenance-dumpster-fire.png"
-                alt="Satirical illustration highlighting concerns about transit equipment maintenance and employee safety."
-                class="maintenance-issues-image"
-                loading="lazy"
-            >
-        </a>
+                <div class="maintenance-issues-description">
 
-        <div class="maintenance-issues-description">
+                    <p>
+                        Broken equipment, deteriorating vehicles, damaged
+                        operator seats, cleanliness problems, and recurring
+                        mechanical concerns deserve serious examination.
+                    </p>
 
-            <p>
-                Broken equipment, deteriorating vehicles, damaged operator
-                seats, cleanliness problems, and recurring mechanical
-                concerns deserve serious examination.
-            </p>
+                    <p>
+                        We're documenting reported conditions and examining
+                        the potential consequences for employees and the
+                        public who depend on Sacramento Regional Transit.
+                    </p>
 
-            <p>
-                We're documenting reported conditions and examining
-                the potential consequences for employees and the
-                public who depend on Sacramento Regional Transit.
-            </p>
+                    <a
+                        href="maintenance-dumpster-fire.html"
+                        class="button"
+                    >
+                        Explore the Investigation &rarr;
+                    </a>
 
-            <a
-                href="maintenance-dumpster-fire.html"
-                class="button"
-            >
-                Explore the Investigation &rarr;
-            </a>
+                </div>
 
-        </div>
+            </div>
 
-    </div>
+        </section>
 
-</section>
+        <!-- 1. WORKPLACE DISCRIMINATION -->
+        <section class="home-section issues-content-section">
 
-        <section class="content-section">
             <h2>1. Workplace Discrimination</h2>
+
+            <figure class="issue-page-artwork">
+                <img
+                    src="../images/fair-treatment-page.png"
+                    alt="Illustration satirizing workplace complaints being dismissed or redirected to a fictional Gaslighting Department."
+                    loading="lazy"
+                >
+            </figure>
 
             <p>
                 Employees should be treated fairly and evaluated
@@ -121,14 +277,24 @@
             <p>Areas that may warrant examination include:</p>
 
             <ul>
-                <li>Allegations of unequal treatment in the workplace.</li>
-                <li>Differences in the application of workplace rules.</li>
-                <li>Disparities in access to assignments, opportunities,
-                    or workplace resources.</li>
-                <li>How discrimination complaints are received and
-                    investigated.</li>
-                <li>Whether documented decisions are supported by
-                    consistent and legitimate explanations.</li>
+                <li>
+                    Allegations of unequal treatment in the workplace.
+                </li>
+                <li>
+                    Differences in the application of workplace rules.
+                </li>
+                <li>
+                    Disparities in access to assignments, opportunities,
+                    or workplace resources.
+                </li>
+                <li>
+                    How discrimination complaints are received and
+                    investigated.
+                </li>
+                <li>
+                    Whether documented decisions are supported by
+                    consistent and legitimate explanations.
+                </li>
             </ul>
 
             <p>
@@ -137,10 +303,21 @@
                 records, and other information that helps establish
                 what occurred.
             </p>
+
         </section>
 
-        <section class="content-section">
+        <!-- 2. RETALIATION -->
+        <section class="home-section issues-content-section">
+
             <h2>2. Retaliation Against Employees Who Speak Up</h2>
+
+            <figure class="issue-page-artwork">
+                <img
+                    src="../images/retaliation-page.png"
+                    alt="Illustration of an employee facing pressure after raising workplace concerns."
+                    loading="lazy"
+                >
+            </figure>
 
             <p>
                 Employees may raise concerns about discrimination,
@@ -153,17 +330,29 @@
             <p>Potential areas of examination include:</p>
 
             <ul>
-                <li>Increased scrutiny following a complaint.</li>
-                <li>Repeated investigations, reviews, or disciplinary
-                    attention that an employee believes is retaliatory.</li>
-                <li>Changes to assignments, schedules, or opportunities
-                    after protected activity.</li>
-                <li>Exclusion from workplace communications or
-                    opportunities.</li>
-                <li>Threats of discipline or other adverse treatment
-                    associated with raising concerns.</li>
-                <li>Whether management explanations are consistent
-                    with available records and comparable situations.</li>
+                <li>
+                    Increased scrutiny following a complaint.
+                </li>
+                <li>
+                    Repeated investigations, reviews, or disciplinary
+                    attention that an employee believes is retaliatory.
+                </li>
+                <li>
+                    Changes to assignments, schedules, or opportunities
+                    after protected activity.
+                </li>
+                <li>
+                    Exclusion from workplace communications or
+                    opportunities.
+                </li>
+                <li>
+                    Threats of discipline or other adverse treatment
+                    associated with raising concerns.
+                </li>
+                <li>
+                    Whether management explanations are consistent
+                    with available records and comparable situations.
+                </li>
             </ul>
 
             <p>
@@ -172,10 +361,21 @@
                 retaliation. A careful assessment requires consideration
                 of the surrounding circumstances and available evidence.
             </p>
+
         </section>
 
-        <section class="content-section">
+        <!-- 3. DISABILITY ACCOMMODATIONS -->
+        <section class="home-section issues-content-section">
+
             <h2>3. Disability Accommodations and Equal Treatment</h2>
+
+            <figure class="issue-page-artwork">
+                <img
+                    src="../images/disability-rights-page.png"
+                    alt="Illustration highlighting barriers to disability rights and equal access in public transportation."
+                    loading="lazy"
+                >
+            </figure>
 
             <p>
                 Employees with disabilities may need reasonable
@@ -189,15 +389,25 @@
             <p>Areas that may warrant examination include:</p>
 
             <ul>
-                <li>How accommodation requests are processed.</li>
-                <li>Whether agreed-upon accommodations are implemented
-                    consistently.</li>
-                <li>How management responds when an accommodation
-                    creates operational challenges.</li>
-                <li>Whether employees experience adverse treatment
-                    after requesting accommodations.</li>
-                <li>Whether accommodation-related information is
-                    handled appropriately.</li>
+                <li>
+                    How accommodation requests are processed.
+                </li>
+                <li>
+                    Whether agreed-upon accommodations are implemented
+                    consistently.
+                </li>
+                <li>
+                    How management responds when an accommodation
+                    creates operational challenges.
+                </li>
+                <li>
+                    Whether employees experience adverse treatment
+                    after requesting accommodations.
+                </li>
+                <li>
+                    Whether accommodation-related information is
+                    handled appropriately.
+                </li>
             </ul>
 
             <p>
@@ -211,10 +421,21 @@
                 not be submitted through an unapproved or unsecured
                 website form.
             </p>
+
         </section>
 
-        <section class="content-section">
+        <!-- 4. WORKPLACE SAFETY -->
+        <section class="home-section issues-content-section">
+
             <h2>4. Workplace Safety and Incident Reporting</h2>
+
+            <figure class="issue-page-artwork">
+                <img
+                    src="../images/safety-concerns-page.png"
+                    alt="Satirical illustration questioning whether reported transit vehicle problems receive adequate attention."
+                    loading="lazy"
+                >
+            </figure>
 
             <p>
                 Safe public transportation depends on effective
@@ -226,14 +447,26 @@
             <p>Potential areas of examination include:</p>
 
             <ul>
-                <li>Responses to reported safety concerns.</li>
-                <li>Incident documentation and investigation practices.</li>
-                <li>Employee concerns about unsafe working conditions.</li>
-                <li>Whether safety procedures are applied consistently.</li>
-                <li>How employees are treated after reporting hazards
-                    or participating in safety investigations.</li>
-                <li>Whether records accurately reflect the reported
-                    incident and the employee's account.</li>
+                <li>
+                    Responses to reported safety concerns.
+                </li>
+                <li>
+                    Incident documentation and investigation practices.
+                </li>
+                <li>
+                    Employee concerns about unsafe working conditions.
+                </li>
+                <li>
+                    Whether safety procedures are applied consistently.
+                </li>
+                <li>
+                    How employees are treated after reporting hazards
+                    or participating in safety investigations.
+                </li>
+                <li>
+                    Whether records accurately reflect the reported
+                    incident and the employee's account.
+                </li>
             </ul>
 
             <p>
@@ -243,10 +476,21 @@
                 documented evidence, and official findings should
                 be identified separately.
             </p>
+
         </section>
 
-        <section class="content-section">
+        <!-- 5. PUBLIC ACCESSIBILITY -->
+        <section class="home-section issues-content-section">
+
             <h2>5. Public Accessibility and Disability Rights</h2>
+
+            <figure class="issue-page-artwork">
+                <img
+                    src="../images/public-accessibility-page.png"
+                    alt="Illustration highlighting public transit accessibility and disability rights."
+                    loading="lazy"
+                >
+            </figure>
 
             <p>
                 Public transit plays an important role in helping
@@ -259,15 +503,27 @@
             <p>Potential areas of examination include:</p>
 
             <ul>
-                <li>Accessibility barriers involving transit vehicles
-                    or facilities.</li>
-                <li>Concerns involving boarding, alighting, or mobility
-                    device access.</li>
-                <li>Accessibility-related service disruptions.</li>
-                <li>Responses to passenger accessibility complaints.</li>
-                <li>Whether applicable accessibility requirements and
-                    established procedures are followed.</li>
-                <li>Recurring concerns reported by multiple passengers.</li>
+                <li>
+                    Accessibility barriers involving transit vehicles
+                    or facilities.
+                </li>
+                <li>
+                    Concerns involving boarding, alighting, or mobility
+                    device access.
+                </li>
+                <li>
+                    Accessibility-related service disruptions.
+                </li>
+                <li>
+                    Responses to passenger accessibility complaints.
+                </li>
+                <li>
+                    Whether applicable accessibility requirements and
+                    established procedures are followed.
+                </li>
+                <li>
+                    Recurring concerns reported by multiple passengers.
+                </li>
             </ul>
 
             <p>
@@ -282,10 +538,21 @@
                 information, payment details, or other sensitive
                 identifying information publicly.
             </p>
+
         </section>
 
-        <section class="content-section">
+        <!-- 6. INSTITUTIONAL ACCOUNTABILITY -->
+        <section class="home-section issues-content-section">
+
             <h2>6. Complaint Handling and Institutional Accountability</h2>
+
+            <figure class="issue-page-artwork">
+                <img
+                    src="../images/accountability-page.png"
+                    alt="Satirical illustration contrasting leadership recognition with a checklist of unresolved organizational concerns."
+                    loading="lazy"
+                >
+            </figure>
 
             <p>
                 The way an organization responds to complaints can
@@ -298,16 +565,28 @@
             <p>Areas that may warrant examination include:</p>
 
             <ul>
-                <li>Whether complaints receive a meaningful response.</li>
-                <li>Whether relevant records are considered.</li>
-                <li>Whether the handling of similar complaints
-                    appears consistent.</li>
-                <li>Whether written explanations align with available
-                    documentation.</li>
-                <li>Whether employees or members of the public can
-                    understand how a concern was addressed.</li>
-                <li>Whether recurring problems suggest a need for
-                    procedural or organizational changes.</li>
+                <li>
+                    Whether complaints receive a meaningful response.
+                </li>
+                <li>
+                    Whether relevant records are considered.
+                </li>
+                <li>
+                    Whether the handling of similar complaints
+                    appears consistent.
+                </li>
+                <li>
+                    Whether written explanations align with available
+                    documentation.
+                </li>
+                <li>
+                    Whether employees or members of the public can
+                    understand how a concern was addressed.
+                </li>
+                <li>
+                    Whether recurring problems suggest a need for
+                    procedural or organizational changes.
+                </li>
             </ul>
 
             <p>
@@ -316,10 +595,21 @@
                 The underlying evidence and investigative process
                 may also be relevant.
             </p>
+
         </section>
 
-        <section class="content-section">
+        <!-- 7. PATTERNS ACROSS REPORTS -->
+        <section class="home-section issues-content-section">
+
             <h2>7. Patterns Across Multiple Reports</h2>
+
+            <figure class="issue-page-artwork">
+                <img
+                    src="../images/pattern-reports-page.png"
+                    alt="Illustration of multiple transit-related reports connected by a recurring pattern."
+                    loading="lazy"
+                >
+            </figure>
 
             <p>
                 A single report may describe an isolated event.
@@ -342,10 +632,21 @@
                 details should not be published without the required
                 authorization.
             </p>
+
         </section>
 
-        <section class="content-section">
+        <!-- HOW INFORMATION WILL BE EVALUATED -->
+        <section class="home-section issues-content-section">
+
             <h2>How Information Will Be Evaluated</h2>
+
+            <figure class="issue-page-artwork">
+                <img
+                    src="../images/information-evaluation-page.png"
+                    alt="Illustration of a reviewer carefully examining documents and evidence."
+                    loading="lazy"
+                >
+            </figure>
 
             <p>
                 To maintain credibility, the project intends to
@@ -390,10 +691,21 @@
                 the parties involved, and the limits of the information
                 should be considered before drawing conclusions.
             </p>
+
         </section>
 
-        <section class="content-section">
+        <!-- SHARE INFORMATION -->
+        <section class="home-section issues-content-section">
+
             <h2>Have Information to Share?</h2>
+
+            <figure class="issue-page-artwork">
+                <img
+                    src="../images/information-share-page.png"
+                    alt="Illustration of a secure way to share information using a message, notebook, and locked box."
+                    loading="lazy"
+                >
+            </figure>
 
             <p>
                 If you are an employee, former employee, passenger,
@@ -421,17 +733,39 @@
                     Explore Proposed Initiatives
                 </a>
             </p>
-        </section>
 
+        </section>
+        </div>
     </main>
 
+    <!-- SITE FOOTER -->
     <footer class="site-footer">
-        <p>&copy; 2026 Expose SacRT. All rights reserved.</p>
-        <p>Independent public information and documentation.</p>
-        <p>
-            <a href="privacy.html">Privacy Information</a>
-        </p>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand-name">EXPOSE SACRT</span>
+                <p>Accountability. Transparency. Equal Treatment.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="about.html">About</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="take-action.html">Take Action</a>
+            </div>
+
+            <div class="footer-disclaimer">
+                <p>
+                    Expose SacRT is an independent public-interest project and is
+                    not affiliated with or endorsed by Sacramento Regional Transit District.
+                    Content is presented for informational and accountability purposes.
+                </p>
+            </div>
+
+            <p class="footer-copyright">
+                &copy; 2026 Expose SacRT. All rights reserved.
+            </p>
+        </div>
     </footer>
 
 </body>
+
 </html>
