@@ -3,283 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Learn how to share information, express interest in potential legal initiatives, and help raise awareness of workplace, safety, maintenance, and public accessibility concerns involving SacRT.">
-
     <title>Take Action | Expose SacRT</title>
-
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .action-page { --navy:#00294D; --blue:#003B70; --bright:#0066A4; --gold:#D6A62C; --ink:#172637; --muted:#586978; color:var(--ink); padding-bottom:3.5rem; }
+        .action-page * { box-sizing:border-box; }
+        .action-page .container { width:min(1160px,calc(100% - 40px)); margin-inline:auto; }
+        .action-page .eyebrow { display:inline-block; margin-bottom:.75rem; color:#9a720e; font-size:.77rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+        .action-page .hero { margin-top:30px; overflow:hidden; border-radius:19px; background:var(--navy); color:white; box-shadow:0 18px 45px rgba(0,31,60,.17); }
+        .action-page .hero-copy { padding:clamp(28px,5vw,58px); }
+        .action-page .hero h2 { max-width:850px; margin:0 0 1rem; color:white; font-size:clamp(2.4rem,5vw,4.2rem); line-height:1.02; letter-spacing:-.035em; }
+        .action-page .hero p { max-width:800px; color:#e3edf5; font-size:1.06rem; line-height:1.75; }
+        .action-page .hero .eyebrow { color:#f3d77f; }
+        .action-page .hero-art { display:block; width:100%; max-height:440px; object-fit:cover; border-top:4px solid var(--gold); }
+        .action-page .art-note { margin:0; padding:10px 20px; background:#001e39; color:#d5e1eb; text-align:center; font-size:.82rem; }
+        .action-page .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:1.5rem; }
+        .action-page .button-link { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:12px 18px; border:2px solid var(--gold); border-radius:7px; background:var(--gold); color:#172637; font-weight:800; text-decoration:none; }
+        .action-page .button-link.secondary { background:transparent; color:white; }
+        .action-page .button-link:hover { filter:brightness(1.05); }
+        .action-page .section { margin-top:4.2rem; }
+        .action-page .section-heading { max-width:820px; margin:0 auto 2rem; text-align:center; }
+        .action-page .section-heading .eyebrow { color:var(--bright); }
+        .action-page .section-heading h2 { margin:0 0 .8rem; color:var(--navy); font-size:clamp(1.9rem,3.5vw,2.7rem); line-height:1.1; letter-spacing:-.025em; }
+        .action-page .section-heading p { margin:0; color:var(--muted); font-size:1.03rem; line-height:1.7; }
+        .action-page .action-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+        .action-page .action-card { overflow:hidden; border:1px solid #dfe6ed; border-radius:13px; background:white; box-shadow:0 7px 22px rgba(0,41,77,.07); }
+        .action-page .action-card img { display:block; width:100%; aspect-ratio:1.45/1; object-fit:cover; }
+        .action-page .card-copy { padding:23px; }
+        .action-page .card-copy .number { display:block; margin-bottom:.65rem; color:#916a0b; font-size:.75rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+        .action-page .card-copy h3 { margin:0 0 .7rem; color:var(--navy); font-size:1.25rem; line-height:1.25; }
+        .action-page .card-copy p { color:#4d5d6b; line-height:1.7; font-size:.96rem; }
+        .action-page .card-copy p:last-child { margin-bottom:0; }
+        .action-page .card-copy ul { padding-left:1.2rem; color:#4d5d6b; line-height:1.7; }
+        .action-page .inline-link { color:#00558c; font-weight:800; }
+        .action-page .notice { margin-top:22px; padding:20px 24px; border-left:5px solid var(--gold); border-radius:0 9px 9px 0; background:#fff7e1; color:#3e4a55; line-height:1.7; }
+        .action-page .split-panel { display:grid; grid-template-columns:1fr 1fr; overflow:hidden; border:1px solid #dce5ec; border-radius:15px; background:#edf3f7; }
+        .action-page .split-panel img { width:100%; height:100%; min-height:310px; object-fit:cover; }
+        .action-page .split-copy { align-self:center; padding:clamp(25px,4vw,45px); }
+        .action-page .split-copy h3 { margin:0 0 .8rem; color:var(--navy); font-size:clamp(1.5rem,2.6vw,2rem); line-height:1.15; }
+        .action-page .split-copy p { color:#4d5d6b; line-height:1.75; }
+        .action-page .split-copy p:last-child { margin-bottom:0; }
+        .action-page .status { display:inline-block; margin-top:.35rem; padding:5px 9px; border-radius:5px; background:#e9eef3; color:#344a5c; font-size:.78rem; font-weight:800; }
+        .action-page .bottom-cta { padding:clamp(28px,5vw,50px); border-radius:16px; background:var(--navy); color:white; text-align:center; }
+        .action-page .bottom-cta h2 { margin:0 0 .8rem; color:white; font-size:clamp(1.8rem,3.5vw,2.6rem); }
+        .action-page .bottom-cta p { max-width:760px; margin:0 auto; color:#e2ebf3; line-height:1.75; }
+        .action-page .bottom-cta .actions { justify-content:center; }
+        @media(max-width:900px) { .action-page .action-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media(max-width:640px) {
+            .action-page .container { width:min(100% - 28px,1160px); }
+            .action-page .action-grid,.action-page .split-panel { grid-template-columns:1fr; }
+            .action-page .split-panel img { min-height:0; aspect-ratio:1.5/1; }
+            .action-page .actions { flex-direction:column; }
+            .action-page .button-link { width:100%; }
+            .action-page .hero p { font-size:1rem; }
+        }
+    </style>
 </head>
-
 <body>
+<header class="site-header">
+    <div class="container">
+        <h1>EXPOSE SACRT</h1>
+        <p class="tagline">Accountability. Transparency. Equal Treatment.</p>
+    </div>
+</header>
 
-    <header class="site-header">
-        <div class="container">
-            <h1>EXPOSE SACRT</h1>
-            <p class="tagline">Accountability. Transparency. Equal Treatment.</p>
-        </div>
-    </header>
+<nav class="main-navigation" aria-label="Main navigation">
+    <div class="container">
+        <a href="../index.html">Home</a>
+        <a href="issues.html">Issues</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="documentation.html">Documentation</a>
+        <a href="whistleblowers.html">Whistleblowers</a>
+        <a href="take-action.html" aria-current="page">Take Action</a>
+        <a href="about.html">About</a>
+    </div>
+</nav>
 
-    <nav class="main-navigation" aria-label="Main navigation">
-        <div class="container">
-            <a href="../index.html">Home</a>
-            <a href="issues.html">Issues</a>
-            <a href="timeline.html">Timeline</a>
-            <a href="documentation.html">Documentation</a>
-            <a href="whistleblowers.html">Whistleblowers</a>
-            <a href="take-action.html" aria-current="page">Take Action</a>
-            <a href="about.html">About</a>
-        </div>
-    </nav>
-
-    <main class="container">
-
-        <section class="content-section">
-            <h2>Take Action</h2>
-
-            <p>
-                Accountability starts when people are willing to speak up,
-                share information, and bring attention to problems that might
-                otherwise remain hidden.
-            </p>
-
-            <p>
-                Expose SacRT is being developed to document concerns involving
-                workplace treatment, retaliation, employee safety, equipment
-                maintenance, public accessibility, and other issues affecting
-                employees and the riding public.
-            </p>
-
-            <p>
-                Whether you are a current or former employee, a passenger, or
-                a member of the public, there are several ways you may be able
-                to contribute.
-            </p>
-
-            <div class="notice">
-                <strong>Important:</strong> The submission forms on this
-                website are still under development. They are not currently
-                operational and will not securely transmit or save your
-                information. Do not enter real personal information or submit
-                confidential reports through the prototype forms.
+<main class="action-page">
+    <section class="container">
+        <div class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Your voice. The facts. Accountability.</span>
+                <h2>Take Action</h2>
+                <p>Accountability starts when people speak up, share information, and bring attention to problems that might otherwise remain hidden. Whether you are a current or former employee, a passenger, or a member of the public, there are ways to help build a clearer picture of the concerns involving SacRT.</p>
+                <div class="actions">
+                    <a class="button-link" href="#ways-to-help">Explore Ways to Help ↓</a>
+                    <a class="button-link secondary" href="issues.html">Explore the Issues →</a>
+                </div>
             </div>
-        </section>
-
-        <section class="content-section">
-            <h2>1. Share Information About a Concern</h2>
-
-            <p>
-                Firsthand experiences, photographs, records, and detailed
-                observations can help establish what is happening, where
-                problems occur, and whether similar concerns are being
-                reported by multiple people.
-            </p>
-
-            <p>Information that may be relevant includes:</p>
-
-            <ul>
-                <li>Workplace discrimination, harassment, or retaliation.</li>
-                <li>Disability accommodation concerns or unequal treatment.</li>
-                <li>Unsafe working conditions and defective equipment.</li>
-                <li>Recurring maintenance problems and unresolved mechanical defects.</li>
-                <li>Workers' compensation concerns and difficulties obtaining benefits or care.</li>
-                <li>Passenger safety, accessibility, and public facility concerns.</li>
-            </ul>
-
-            <p>
-                Reports should be factual and as specific as possible.
-                Include dates, locations, equipment numbers, and supporting
-                documentation when available. Distinguish what you personally
-                witnessed from what someone else told you or what you suspect.
-            </p>
-
-            <p>
-                You should not put yourself at risk to obtain evidence or
-                access records you are not authorized to access.
-            </p>
-
-            <p>
-                <a class="button" href="submit-report.html">
-                    Explore the Report Form
-                </a>
-            </p>
-
-            <p>
-                <strong>Current status:</strong> The report form is a
-                nonfunctional prototype. Please wait until a secure submission
-                process is announced before providing actual reports or evidence.
-            </p>
-        </section>
-
-        <section class="content-section">
-            <h2>2. Express Interest in Potential Legal Initiatives</h2>
-
-            <p>
-                Expose SacRT is exploring interest in two separate areas of
-                potential legal action:
-            </p>
-
-            <h3>Employee Workplace Concerns</h3>
-
-            <p>
-                This initiative would explore concerns involving workplace
-                discrimination, retaliation, disability accommodation,
-                safety, and related employment issues experienced by current
-                or former employees.
-            </p>
-
-            <h3>Public Accessibility and Transit Concerns</h3>
-
-            <p>
-                This initiative would explore concerns involving accessibility,
-                passenger safety, transit facilities, maintenance, and other
-                issues affecting members of the public.
-            </p>
-
-            <p>
-                These are areas of interest under consideration, not
-                representations that a lawsuit has been filed, that a class
-                has been certified, or that any person qualifies for legal
-                relief. Any potential legal claims would require appropriate
-                legal evaluation.
-            </p>
-
-            <p>
-                <a class="button" href="employee-interest.html">
-                    Explore the Interest Form
-                </a>
-            </p>
-
-            <p>
-                <strong>Current status:</strong> The interest form is also
-                a prototype and is not accepting real submissions. Expressing
-                interest in a future initiative would not, by itself, create
-                an attorney-client relationship or guarantee participation
-                in legal action.
-            </p>
-        </section>
-
-        <section class="content-section">
-            <h2>3. Help Raise Awareness</h2>
-
-            <p>
-                Not everyone has a report to submit. You can still help by
-                making others aware of the issues being documented and
-                encouraging people with relevant firsthand experiences to
-                learn more.
-            </p>
-
-            <ul>
-                <li>
-                    Share the Expose SacRT website with people who may have
-                    relevant information.
-                </li>
-                <li>
-                    Review the issues being examined and help identify
-                    questions that deserve further investigation.
-                </li>
-                <li>
-                    Encourage people to preserve relevant records and document
-                    their experiences accurately.
-                </li>
-                <li>
-                    Direct people to public information and supporting
-                    documentation rather than relying on rumors.
-                </li>
-            </ul>
-
-            <p>
-                Please respect people's privacy. Do not publish another
-                person's name, private communications, medical information,
-                employment records, or photographs without appropriate
-                permission.
-            </p>
-
-            <p>
-                <a class="button" href="issues.html">
-                    Explore the Issues
-                </a>
-
-                <a class="button" href="documentation.html">
-                    View Documentation
-                </a>
-            </p>
-        </section>
-
-        <section class="content-section">
-            <h2>Privacy, Accuracy, and Accountability Matter</h2>
-
-            <p>
-                Raising concerns responsibly means protecting people while
-                working toward a clearer understanding of the facts.
-                Expose SacRT aims to distinguish firsthand accounts,
-                supporting records, allegations, and independently established
-                findings rather than presenting every claim as proven.
-            </p>
-
-            <p>
-                Identifying information should not be published simply
-                because someone submitted it. Any future publication of
-                personal stories or identifying details should be subject
-                to an appropriate review and separate permission where
-                applicable.
-            </p>
-
-            <p>
-                The planned submission process will also distinguish
-                permission to share a story publicly from permission to
-                share information with attorneys for evaluation of potential
-                legal claims.
-            </p>
-
-            <p>
-                Read the
-                <a href="privacy.html">Privacy Policy</a>
-                for more information about the intended approach to privacy
-                and consent. Because the submission system is still under
-                development, its safeguards and procedures must be finalized
-                before real information is collected.
-            </p>
-        </section>
-
-        <section class="content-section">
-            <h2>Every Documented Concern Can Help Build a Clearer Picture</h2>
-
-            <p>
-                One person's experience may describe an isolated event.
-                Multiple independent accounts, records, photographs, and
-                consistent patterns may help establish whether a broader
-                problem exists.
-            </p>
-
-            <p>
-                The goal is not to replace an investigation or prejudge its
-                outcome. It is to encourage documentation, transparency,
-                and meaningful accountability for issues affecting SacRT
-                employees and the public.
-            </p>
-
-            <p>
-                <a href="../index.html">Return to the Expose SacRT homepage</a>
-            </p>
-        </section>
-
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <p>
-                Expose SacRT is an independent public information and
-                documentation project. It is not an official Sacramento
-                Regional Transit District website.
-            </p>
-
-            <p>
-                <a href="privacy.html">Privacy Policy</a> |
-                <a href="about.html">About Expose SacRT</a>
-            </p>
+            <img class="hero-art" src="../images/take-action-accountability.png" alt="Illustration of buses and light rail converging toward a city skyline at golden hour">
+            <p class="art-note">Expose SacRT is an independent public information and documentation project.</p>
         </div>
-    </footer>
+        <div class="notice">
+            <strong>Important:</strong> The submission forms on this website are still under development. They are not operational and will not securely transmit or save your information. Do not enter real personal information or submit confidential reports through prototype forms.
+        </div>
+    </section>
 
+    <section class="container section" id="ways-to-help">
+        <div class="section-heading">
+            <span class="eyebrow">Three ways to contribute</span>
+            <h2>Choose How You Can Help</h2>
+            <p>You do not need to have every answer. Specific observations, careful documentation, and responsible awareness can all contribute to a more complete record.</p>
+        </div>
+        <div class="action-grid">
+            <article class="action-card">
+                <img src="../images/take-action-share-information.png" alt="Folders, transit-condition photographs, and a magnifying glass representing evidence review">
+                <div class="card-copy">
+                    <span class="number">01 / Share information</span>
+                    <h3>Document a Concern</h3>
+                    <p>Firsthand experiences, photographs, records, and detailed observations can help identify where problems occur and whether similar concerns are reported by multiple people.</p>
+                    <ul>
+                        <li>Workplace discrimination, harassment, or retaliation</li>
+                        <li>Disability accommodation or unequal-treatment concerns</li>
+                        <li>Unsafe conditions, defective equipment, or maintenance problems</li>
+                        <li>Workers' compensation concerns and public accessibility issues</li>
+                    </ul>
+                    <p>Be factual and specific. Distinguish what you witnessed from what you heard or suspect, and never risk your safety or access records without authorization.</p>
+                    <a class="inline-link" href="submit-report.html">Explore the Report Form →</a><br>
+                    <span class="status">Prototype only — not accepting reports</span>
+                </div>
+            </article>
+            <article class="action-card">
+                <img src="../images/take-action-initiatives.png" alt="Illustration showing distinct paths for employee workplace concerns and public accessibility">
+                <div class="card-copy">
+                    <span class="number">02 / Express interest</span>
+                    <h3>Potential Legal Initiatives</h3>
+                    <p>Expose SacRT is exploring interest in two separate areas that would require appropriate legal evaluation.</p>
+                    <p><strong>Employee workplace concerns:</strong> discrimination, retaliation, disability accommodation, safety, and related employment issues affecting current or former employees.</p>
+                    <p><strong>Public accessibility and transit concerns:</strong> accessibility, passenger safety, transit facilities, maintenance, and other issues affecting the public.</p>
+                    <p>These are areas under consideration—not claims that a lawsuit has been filed, a class certified, or that anyone qualifies for legal relief.</p>
+                    <a class="inline-link" href="employee-interest.html">Explore the Interest Form →</a><br>
+                    <span class="status">Prototype only — no real submissions</span>
+                </div>
+            </article>
+            <article class="action-card">
+                <img src="../images/take-action-raise-awareness.png" alt="A person sharing transit information on a phone with other people">
+                <div class="card-copy">
+                    <span class="number">03 / Raise awareness</span>
+                    <h3>Help Others Find the Information</h3>
+                    <p>Even if you have no report to submit, you can help others learn about the issues being examined.</p>
+                    <ul>
+                        <li>Share the Expose SacRT website with people who may have relevant information.</li>
+                        <li>Review the issues and identify questions that deserve investigation.</li>
+                        <li>Encourage people to preserve relevant records and document experiences accurately.</li>
+                        <li>Point people toward public information and supporting documentation, not rumors.</li>
+                    </ul>
+                    <p>Respect privacy. Do not publish another person's private communications, medical information, employment records, or photographs without appropriate permission.</p>
+                    <a class="inline-link" href="issues.html">Explore the Issues →</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="container section">
+        <div class="split-panel">
+            <img src="../images/take-action-privacy.png" alt="A secure folder with a lock symbol representing privacy and careful handling of information">
+            <div class="split-copy">
+                <span class="eyebrow">Protect people and evidence</span>
+                <h3>Privacy, Accuracy, and Accountability Matter</h3>
+                <p>Raising concerns responsibly means protecting people while working toward a clearer understanding of the facts. We aim to distinguish firsthand accounts, supporting records, allegations, and independently established findings rather than presenting every claim as proven.</p>
+                <p>Identifying information should not be published simply because someone submitted it. Future publication and any sharing with attorneys for evaluation of potential claims should have separate, clearly explained permissions where applicable.</p>
+                <p><a class="inline-link" href="privacy.html">Read the Privacy Policy →</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section">
+        <div class="split-panel">
+            <div class="split-copy">
+                <span class="eyebrow">Build a reliable record</span>
+                <h3>Specific Evidence Helps Reveal Patterns</h3>
+                <p>One person's experience may describe an isolated event. Multiple independent accounts, records, photographs, and consistent patterns may help establish whether a broader problem exists.</p>
+                <p>The goal is not to replace an investigation or prejudge its outcome. It is to encourage documentation, transparency, and meaningful accountability for issues affecting SacRT employees and the public.</p>
+                <p><a class="inline-link" href="documentation.html">Explore Documentation →</a></p>
+            </div>
+            <img src="../images/take-action-document-evidence.png" alt="Field notes, a camera, transit photographs, and a magnifying glass representing evidence collection">
+        </div>
+    </section>
+
+    <section class="container section">
+        <div class="bottom-cta">
+            <h2>Every Documented Concern Can Help Build a Clearer Picture</h2>
+            <p>The more specific the information, the more useful it becomes: what happened, where and when it occurred, whether it was reported, and what happened next. The secure submission process is still being developed, so please do not send real reports through the prototype forms.</p>
+            <div class="actions">
+                <a class="button-link" href="issues.html">Explore All Issues →</a>
+                <a class="button-link secondary" href="whistleblowers.html">Whistleblower Information →</a>
+                <a class="button-link secondary" href="../index.html">Return Home →</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>Expose SacRT is an independent public information and documentation project. It is not an official Sacramento Regional Transit District website.</p>
+        <p><a href="privacy.html">Privacy Policy</a> | <a href="about.html">About Expose SacRT</a></p>
+    </div>
+</footer>
 </body>
 </html>
