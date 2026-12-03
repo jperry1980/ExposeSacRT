@@ -3,247 +3,259 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Explore a chronological record of reported workplace concerns, complaints, investigations, responses, and public accessibility issues involving Sacramento Regional Transit District.">
-
+    <meta name="description" content="A transparent, carefully sourced timeline framework for organizing reported events, records, and official responses related to Sacramento Regional Transit.">
     <title>Timeline of Events | Expose SacRT</title>
-
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .timeline-page { color: #263445; }
+        .timeline-page * { box-sizing: border-box; }
+        .timeline-page .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+        .timeline-hero { position: relative; overflow: hidden; padding: clamp(52px, 8vw, 90px) 0; color: #fff; background: linear-gradient(120deg, #092b50 0%, #124c79 66%, #17628b 100%); }
+        .timeline-hero::after { content: ""; position: absolute; width: 360px; height: 360px; right: -110px; top: -145px; border: 42px solid rgba(255,255,255,.06); border-radius: 50%; pointer-events: none; }
+        .timeline-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; color: #ffd166; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+        .timeline-eyebrow::before { content: ""; width: 28px; height: 3px; background: #f5bd45; }
+        .timeline-hero h1 { max-width: 800px; margin: 0 0 20px; color: #fff; font-size: clamp(2.35rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.035em; }
+        .timeline-hero p { max-width: 760px; margin: 0; color: #e6eef6; font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.75; }
+        .timeline-hero-note { display: inline-flex; gap: 10px; align-items: center; margin-top: 28px; padding: 11px 15px; border: 1px solid rgba(255,209,102,.45); border-radius: 8px; background: rgba(5,25,45,.25); color: #fff; font-size: .9rem; }
+        .timeline-hero-note strong { color: #ffd166; }
+        .timeline-hero-art { display: block; width: 100%; height: auto; margin-top: 34px; border: 1px solid rgba(255,255,255,.2); border-radius: 14px; box-shadow: 0 20px 44px rgba(0,0,0,.24); }
+        .timeline-artwork { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #dce4ec; box-shadow: 0 14px 34px rgba(17,49,77,.12); }
+        .timeline-artwork-wrap { max-width: 1000px; margin: 32px auto 0; }
+        .timeline-artwork-caption { margin: 10px 4px 0; color: #6b7784; font-size: .85rem; line-height: 1.55; text-align: center; }
+        .timeline-evidence-art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr); gap: 28px; align-items: center; margin-top: 34px; }
+        .timeline-evidence-art .timeline-artwork { max-height: 360px; object-fit: cover; }
+        .timeline-evidence-art-copy { padding: 24px; border-left: 4px solid #d7a52e; background: #f5f8fb; border-radius: 0 12px 12px 0; }
+        .timeline-evidence-art-copy h3 { margin: 0 0 10px; color: #143d61; font-size: 1.25rem; }
+        .timeline-evidence-art-copy p { margin: 0; color: #526171; line-height: 1.75; }
+        .timeline-section { padding: clamp(42px, 6vw, 72px) 0; }
+        .timeline-section.soft { background: #f3f6f9; }
+        .timeline-section-heading { max-width: 760px; margin-bottom: 28px; }
+        .timeline-kicker { color: #a66b00; font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+        .timeline-section h2 { margin: 8px 0 12px; color: #10385d; font-size: clamp(1.8rem, 3.4vw, 2.65rem); line-height: 1.15; }
+        .timeline-section-heading p, .timeline-copy { color: #526171; font-size: 1.02rem; line-height: 1.75; }
+        .timeline-legend-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+        .timeline-legend-card { height: 100%; padding: 22px; background: #fff; border: 1px solid #e0e7ee; border-top: 4px solid #d7a52e; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,49,77,.06); }
+        .timeline-legend-card .legend-number { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 14px; border-radius: 50%; background: #eaf1f7; color: #174d77; font-weight: 800; }
+        .timeline-legend-card h3 { margin: 0 0 9px; color: #143d61; font-size: 1.08rem; }
+        .timeline-legend-card p { margin: 0; color: #5b6876; font-size: .93rem; line-height: 1.65; }
+        .timeline-caution { display: flex; gap: 14px; align-items: flex-start; margin-top: 24px; padding: 18px 20px; border-left: 4px solid #d7a52e; border-radius: 0 9px 9px 0; background: #fff8e8; color: #554629; line-height: 1.65; }
+        .timeline-caution strong { color: #4b3917; }
+        .timeline-track { position: relative; max-width: 900px; margin: 36px auto 0; padding-left: 38px; }
+        .timeline-track::before { content: ""; position: absolute; left: 11px; top: 12px; bottom: 18px; width: 3px; border-radius: 4px; background: linear-gradient(#e5b743, #c9d6e1); }
+        .timeline-entry { position: relative; margin: 0 0 25px; }
+        .timeline-marker { position: absolute; left: -38px; top: 25px; width: 25px; height: 25px; border: 5px solid #f3f6f9; border-radius: 50%; background: #d6a42d; box-shadow: 0 0 0 2px #d6a42d; }
+        .timeline-entry-card { padding: clamp(20px, 3vw, 29px); border: 1px solid #dfe6ed; border-radius: 13px; background: #fff; box-shadow: 0 10px 28px rgba(18,49,76,.07); }
+        .timeline-entry-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 13px; }
+        .timeline-status { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 5px; background: #fff0d0; color: #795400; font-size: .7rem; font-weight: 900; letter-spacing: .08em; }
+        .timeline-date { color: #647384; font-size: .88rem; font-weight: 700; }
+        .timeline-entry-card h3 { margin: 0 0 10px; color: #143d61; font-size: 1.35rem; }
+        .timeline-entry-card p { margin: 8px 0 0; color: #566474; line-height: 1.65; }
+        .timeline-entry-card .source-note { padding-top: 12px; border-top: 1px solid #edf0f3; font-size: .9rem; }
+        .timeline-entry-card .source-note strong { color: #33475b; }
+        .timeline-cta-panel { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: clamp(24px, 4vw, 38px); border-radius: 16px; background: #0e3559; color: #fff; box-shadow: 0 15px 34px rgba(14,53,89,.16); }
+        .timeline-cta-panel h2 { margin: 0 0 10px; color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); }
+        .timeline-cta-panel p { max-width: 720px; margin: 0; color: #dce7f0; line-height: 1.7; }
+        .timeline-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+        .timeline-button { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; padding: 12px 18px; border: 2px solid #f2bf4b; border-radius: 7px; background: #f2bf4b; color: #17334d; font-weight: 800; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+        .timeline-button:hover { transform: translateY(-2px); background: #ffd36b; }
+        .timeline-button.secondary { border-color: rgba(255,255,255,.55); background: transparent; color: #fff; }
+        .timeline-button.secondary:hover { background: rgba(255,255,255,.1); }
+        .timeline-page .site-footer { margin-top: 0; }
+        @media (max-width: 900px) { .timeline-legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .timeline-cta-panel { grid-template-columns: 1fr; } .timeline-evidence-art { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .timeline-page .container { width: min(100% - 28px, 1120px); } .timeline-legend-grid { grid-template-columns: 1fr; } .timeline-track { padding-left: 30px; } .timeline-marker { left: -30px; width: 21px; height: 21px; } .timeline-track::before { left: 8px; } .timeline-entry-top { align-items: flex-start; flex-direction: column; } }
+        @media (prefers-reduced-motion: reduce) { .timeline-button { transition: none; } .timeline-button:hover { transform: none; } }
+    </style>
 </head>
-
-<body>
-
+<body class="timeline-page">
     <header class="site-header">
-    <div class="container">
-        <h1>EXPOSE SACRT</h1>
+        <div class="container header-inner">
+            <a href="../index.html" class="site-brand" aria-label="Expose SacRT home">
+                <span class="brand-name">EXPOSE SACRT</span>
+                <span class="brand-tagline">Accountability. Transparency. Equal Treatment.</span>
+            </a>
+        </div>
+    </header>
 
-        <p class="tagline">
-            Accountability. Transparency. Equal Treatment.
-        </p>
-    </div>
-</header>
+    <nav class="main-navigation" aria-label="Main navigation">
+        <div class="container nav-inner">
+            <a href="../index.html">Home</a>
+            <a href="issues.html">Issues</a>
+            <a href="timeline.html" aria-current="page">Timeline</a>
+            <a href="documentation.html">Documentation</a>
+            <a href="whistleblowers.html">Whistleblowers</a>
+            <a href="take-action.html">Take Action</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
 
-<nav class="main-navigation" aria-label="Main navigation">
-    <div class="container">
-        <a href="../index.html">Home</a>
-        <a href="issues.html">Issues</a>
-        <a href="timeline.html" aria-current="page">Timeline</a>
-        <a href="documentation.html">Documentation</a>
-        <a href="whistleblowers.html">Whistleblowers</a>
-        <a href="take-action.html">Take Action</a>
-        <a href="about.html">About</a>
-    </div>
-</nav>
-
-    <main class="container">
-
-        <section class="content-section">
-            <h2>Timeline of Events</h2>
-
-            <p>
-                This timeline is intended to organize relevant events
-                in chronological order, including reported workplace
-                concerns, complaints, investigations, management
-                responses, safety incidents, and accessibility issues.
-            </p>
-
-            <p>
-                Establishing an accurate chronology can help readers
-                understand the sequence of events, identify questions
-                that warrant further examination, and locate records
-                relevant to a particular incident.
-            </p>
-
-            <p>
-                Entries will be added as information is reviewed.
-                Dates, descriptions, and supporting records should
-                be distinguished according to their source and
-                verification status.
-            </p>
+    <main>
+        <section class="timeline-hero">
+            <div class="container">
+                <span class="timeline-eyebrow">THE RECORD, IN CONTEXT</span>
+                <h1>Timeline of Events</h1>
+                <p>A clear chronology can help readers understand the sequence of reported concerns, complaints, investigations, official responses, safety matters, and accessibility issues. Each entry should be connected to its source and identified according to what is known.</p>
+                <div class="timeline-hero-note"><strong>Transparency note</strong><span>This page is a framework in development—not a completed historical record.</span></div>
+                <img class="timeline-hero-art" src="../images/timeline-hero-banner.png" alt="Illustrated timeline connecting transit, records, investigation, checklists, accessibility, and the Sacramento skyline">
+            </div>
         </section>
 
-        <section class="content-section">
-            <h2>How to Read This Timeline</h2>
-
-            <ul>
-                <li>
-                    <strong>Documented event:</strong>
-                    An event supported by an identified record,
-                    correspondence, or other relevant documentation.
-                </li>
-
-                <li>
-                    <strong>Reported event:</strong>
-                    An event described by an individual that may
-                    require additional documentation or corroboration.
-                </li>
-
-                <li>
-                    <strong>Official action:</strong>
-                    An action or decision attributed to an identified
-                    agency, department, investigator, or other
-                    responsible entity.
-                </li>
-
-                <li>
-                    <strong>Disputed event or interpretation:</strong>
-                    An event or explanation for which material details
-                    or interpretations differ.
-                </li>
-            </ul>
-
-            <p>
-                A document's existence does not necessarily establish
-                that every statement within it is accurate. Likewise,
-                a disputed allegation should not be presented as
-                an established finding without sufficient support.
-            </p>
+        <section class="timeline-section">
+            <div class="container">
+                <div class="timeline-section-heading">
+                    <span class="timeline-kicker">A careful approach</span>
+                    <h2>How to Read This Timeline</h2>
+                    <p>Entries will distinguish between documented records, reported accounts, official actions, and matters where details or interpretations remain disputed. These labels are intended to help readers assess the status of each entry without confusing an allegation with an established finding.</p>
+                </div>
+                <div class="timeline-legend-grid">
+                    <article class="timeline-legend-card">
+                        <span class="legend-number">01</span>
+                        <h3>Documented Event</h3>
+                        <p>Supported by an identified record, correspondence, or other relevant documentation.</p>
+                    </article>
+                    <article class="timeline-legend-card">
+                        <span class="legend-number">02</span>
+                        <h3>Reported Event</h3>
+                        <p>Described by an individual and potentially requiring additional documentation or corroboration.</p>
+                    </article>
+                    <article class="timeline-legend-card">
+                        <span class="legend-number">03</span>
+                        <h3>Official Action</h3>
+                        <p>An action or decision attributed to an identified agency, department, investigator, or responsible entity.</p>
+                    </article>
+                    <article class="timeline-legend-card">
+                        <span class="legend-number">04</span>
+                        <h3>Disputed Matter</h3>
+                        <p>Material details or interpretations differ and should be presented with appropriate context.</p>
+                    </article>
+                </div>
+                <div class="timeline-caution">
+                    <div aria-hidden="true">◆</div>
+                    <div><strong>Important distinction:</strong> The existence of a document does not automatically establish that every statement in it is accurate. Disputed allegations should not be presented as established findings without sufficient support.</div>
+                </div>
+                <figure class="timeline-artwork-wrap">
+                    <img class="timeline-artwork" src="../images/timeline-records-illustration.png" alt="Illustrated four-part timeline labeled Documented Event, Reported Event, Official Action, and Disputed Matter, alongside transit records and a magnifying glass">
+                </figure>
+            </div>
         </section>
 
-        <section class="content-section">
-            <h2>Chronological Record</h2>
+        <section class="timeline-section soft">
+            <div class="container">
+                <div class="timeline-section-heading">
+                    <span class="timeline-kicker">Chronological record</span>
+                    <h2>Building the Timeline</h2>
+                    <p>The cards below are placeholders showing how future entries may be organized. They do not describe verified incidents, completed investigations, or established historical events.</p>
+                </div>
 
-            <p>
-                The entries below are placeholders for future
-                documentation. They are not intended to represent
-                verified incidents or completed investigations.
-            </p>
+                <div class="timeline-evidence-art">
+                    <div class="timeline-evidence-art-copy">
+                        <h3>Records first. Context always.</h3>
+                        <p>Each future entry should identify its date, source, and status. When accounts differ, the timeline should make that clear rather than implying that a disputed interpretation is settled fact.</p>
+                    </div>
+                    <img class="timeline-artwork" src="../images/timeline-evidence-desk.png" alt="Organized folders, transit photographs, a magnifying glass, and a checklist arranged on an evidence review desk">
+                </div>
+                <div class="timeline-track" aria-label="Timeline entry placeholders">
+                    <article class="timeline-entry">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-entry-card">
+                            <div class="timeline-entry-top">
+                                <span class="timeline-status">ENTRY TEMPLATE · NOT A VERIFIED EVENT</span>
+                                <span class="timeline-date">Date: To be added</span>
+                            </div>
+                            <h3>Earlier Events</h3>
+                            <p><strong>Event:</strong> A description will be added after the event and available supporting information have been reviewed.</p>
+                            <p class="source-note"><strong>Source:</strong> To be identified and reviewed before publication.</p>
+                        </div>
+                    </article>
 
-            <h3>Earlier Events</h3>
+                    <article class="timeline-entry">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-entry-card">
+                            <div class="timeline-entry-top">
+                                <span class="timeline-status">ENTRY TEMPLATE · NOT A VERIFIED EVENT</span>
+                                <span class="timeline-date">Date: To be added</span>
+                            </div>
+                            <h3>Complaints and Reports</h3>
+                            <p><strong>Event:</strong> A description of a complaint or report may be added when its date, nature, and status can be accurately represented.</p>
+                            <p class="source-note"><strong>Source:</strong> To be identified and reviewed before publication.</p>
+                        </div>
+                    </article>
 
-            <p>
-                <strong>Date:</strong> To be added
-            </p>
+                    <article class="timeline-entry">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-entry-card">
+                            <div class="timeline-entry-top">
+                                <span class="timeline-status">ENTRY TEMPLATE · NOT A VERIFIED EVENT</span>
+                                <span class="timeline-date">Date: To be added</span>
+                            </div>
+                            <h3>Investigations and Responses</h3>
+                            <p><strong>Event:</strong> Any investigation or response will be described with its source, scope, and outcome clearly distinguished.</p>
+                            <p class="source-note"><strong>Source:</strong> To be identified and reviewed before publication.</p>
+                        </div>
+                    </article>
 
-            <p>
-                <strong>Event:</strong> Earlier events relevant to
-                the concerns being examined.
-            </p>
-
-            <p>
-                <strong>Source:</strong> Supporting records to be
-                identified and reviewed.
-            </p>
-
-            <hr>
-
-            <h3>Complaints and Reports</h3>
-
-            <p>
-                <strong>Date:</strong> To be added
-            </p>
-
-            <p>
-                <strong>Event:</strong> Relevant complaints, reports,
-                accommodation requests, or safety concerns.
-            </p>
-
-            <p>
-                <strong>Source:</strong> Correspondence, complaint
-                records, or other supporting documentation, where
-                available and appropriate for publication.
-            </p>
-
-            <hr>
-
-            <h3>Investigations and Responses</h3>
-
-            <p>
-                <strong>Date:</strong> To be added
-            </p>
-
-            <p>
-                <strong>Event:</strong> Relevant investigative actions,
-                official responses, findings, or documented decisions.
-            </p>
-
-            <p>
-                <strong>Source:</strong> Identified records or official
-                communications, where available.
-            </p>
-
-            <hr>
-
-            <h3>More Recent Events</h3>
-
-            <p>
-                <strong>Date:</strong> To be added
-            </p>
-
-            <p>
-                <strong>Event:</strong> Additional developments
-                relevant to the issues being examined.
-            </p>
-
-            <p>
-                <strong>Source:</strong> Supporting records to be
-                identified and reviewed.
-            </p>
+                    <article class="timeline-entry">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-entry-card">
+                            <div class="timeline-entry-top">
+                                <span class="timeline-status">ENTRY TEMPLATE · NOT A VERIFIED EVENT</span>
+                                <span class="timeline-date">Date: To be added</span>
+                            </div>
+                            <h3>More Recent Events</h3>
+                            <p><strong>Event:</strong> More recent information may be added after review, with uncertainty or conflicting accounts noted where relevant.</p>
+                            <p class="source-note"><strong>Source:</strong> To be identified and reviewed before publication.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
 
-        <section class="content-section">
-            <h2>Connecting Events to Documentation</h2>
-
-            <p>
-                Whenever possible, timeline entries should link
-                directly to relevant records in the Documentation
-                section. This will help readers distinguish between
-                a description of an event and the underlying evidence.
-            </p>
-
-            <p>
-                Records may include correspondence, policies,
-                complaint acknowledgments, investigative findings,
-                incident reports, or other materials appropriate
-                for public release.
-            </p>
-
-            <p>
-                Personal information, medical details, confidential
-                communications, and information that should not
-                be publicly disclosed must be considered before
-                any record is published.
-            </p>
-
-            <p>
-                <a class="button" href="documentation.html">
-                    View Documentation
-                </a>
-            </p>
+        <section class="timeline-section">
+            <div class="container">
+                <div class="timeline-cta-panel">
+                    <div>
+                        <span class="timeline-eyebrow">Follow the evidence</span>
+                        <h2>Connect Events to Documentation</h2>
+                        <p>Where possible, timeline entries should link to relevant records in the Documentation section. Potential source material may include correspondence, policies, complaint acknowledgments, findings, incident reports, and other records. Privacy, medical information, and confidentiality concerns will be considered before anything is published.</p>
+                        <div class="timeline-actions">
+                            <a class="timeline-button" href="documentation.html">View Documentation</a>
+                            <a class="timeline-button secondary" href="whistleblowers.html">Whistleblower Information</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <section class="content-section">
-            <h2>Submit Information About an Event</h2>
-
-            <p>
-                People who have firsthand knowledge of relevant
-                events may eventually be able to contribute
-                information to this project.
-            </p>
-
-            <p>
-                The submission process is still being developed.
-                No active submission system is available through
-                this page, and the placeholders above do not
-                represent a completed historical record.
-            </p>
-
-            <p>
-                <a class="button" href="whistleblowers.html">
-                    Whistleblower Information
-                </a>
-            </p>
+        <section class="timeline-section soft">
+            <div class="container">
+                <div class="timeline-section-heading">
+                    <span class="timeline-kicker">Help build the record</span>
+                    <h2>Submit Information About an Event</h2>
+                    <p>People with firsthand knowledge may eventually be able to contribute information for review. The submission process is still being developed, and there is no active submission system available through this page at this time.</p>
+                    <p class="timeline-copy">The placeholders above are not a completed historical record. Future entries should be added carefully, with sources and verification status made clear.</p>
+                    <div class="timeline-actions">
+                        <a class="timeline-button" href="whistleblowers.html">Learn About Whistleblowers</a>
+                    </div>
+                </div>
+            </div>
         </section>
-
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 Expose SacRT. All rights reserved.</p>
-        <p>Independent public information and documentation.</p>
-        <p>
-            <a href="privacy.html">Privacy Information</a>
-        </p>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <strong>EXPOSE SACRT</strong>
+                <span>Accountability. Transparency. Equal Treatment.</span>
+            </div>
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="issues.html">Issues</a>
+                <a href="documentation.html">Documentation</a>
+                <a href="about.html">About</a>
+                <a href="privacy.html">Privacy</a>
+            </div>
+            <p class="footer-disclaimer">Expose SacRT is an independent public-interest project and is not affiliated with or endorsed by Sacramento Regional Transit District (SacRT). Information is presented for public awareness and does not constitute a finding by a court or government agency.</p>
+            <p class="footer-copyright">© 2026 Expose SacRT. All rights reserved.</p>
+        </div>
     </footer>
-
 </body>
 </html>
