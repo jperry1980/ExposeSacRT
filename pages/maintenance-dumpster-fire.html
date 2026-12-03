@@ -3,26 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>The Sac RT Maintenance Dumpster Fire | Expose SacRT</title>
-
-    <meta
-        name="description"
-        content="Documenting reported maintenance failures, deteriorating vehicles, damaged operator seats, cleanliness problems, and recurring mechanical concerns at SacRT."
-    >
-
+    <meta name="description" content="Documenting reported maintenance concerns, deteriorating vehicles, damaged operator seats, cleanliness problems, and recurring mechanical issues at SacRT.">
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .maintenance-page {
+            --maint-navy: #00294D;
+            --maint-blue: #003B70;
+            --maint-bright-blue: #0066A4;
+            --maint-gold: #D6A62C;
+            --maint-ink: #172637;
+            --maint-muted: #5d6b79;
+            color: var(--maint-ink);
+            padding-bottom: 3.5rem;
+        }
+        .maintenance-page * { box-sizing: border-box; }
+        .maintenance-page .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+        .maintenance-page a { text-underline-offset: 3px; }
+        .maintenance-page .eyebrow {
+            display: inline-block; margin-bottom: .8rem; color: var(--maint-gold);
+            font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+        }
+        .maintenance-page .maintenance-hero {
+            position: relative; overflow: hidden; margin: 0 auto 3.5rem;
+            border-radius: 20px; background: var(--maint-navy); color: white;
+            box-shadow: 0 18px 45px rgba(0, 31, 60, .18);
+        }
+        .maintenance-page .hero-copy { padding: clamp(28px, 5vw, 58px); }
+        .maintenance-page .hero-copy h2 {
+            max-width: 850px; margin: 0 0 1rem; color: white;
+            font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.02; letter-spacing: -.035em;
+        }
+        .maintenance-page .hero-copy h3 {
+            max-width: 760px; margin: 0 0 1.25rem; color: #f3d77f;
+            font-size: clamp(1.1rem, 2.3vw, 1.65rem); line-height: 1.35;
+        }
+        .maintenance-page .hero-copy p { max-width: 790px; color: #e5edf4; font-size: 1.08rem; line-height: 1.75; }
+        .maintenance-page .maintenance-hero-image {
+            display: block; width: 100%; max-height: 490px; object-fit: cover;
+            border-top: 4px solid var(--maint-gold);
+        }
+        .maintenance-page .hero-image-note {
+            margin: 0; padding: 12px 22px; background: #001e39; color: #d8e2ec;
+            font-size: .84rem; text-align: center;
+        }
+        .maintenance-page .maintenance-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.6rem; }
+        .maintenance-page .maintenance-actions a {
+            display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+            padding: 12px 19px; border: 2px solid var(--maint-gold); border-radius: 7px;
+            background: var(--maint-gold); color: #152638; font-weight: 800; text-decoration: none;
+            transition: transform .18s ease, background .18s ease;
+        }
+        .maintenance-page .maintenance-actions a.secondary { background: transparent; color: white; }
+        .maintenance-page .maintenance-actions a:hover { transform: translateY(-2px); }
+        .maintenance-page .section-block { margin-top: 4.25rem; }
+        .maintenance-page .section-heading { max-width: 800px; margin: 0 auto 2rem; text-align: center; }
+        .maintenance-page .section-heading .eyebrow { color: var(--maint-bright-blue); }
+        .maintenance-page h2.section-title {
+            margin: 0 0 .9rem; color: var(--maint-navy); font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+            line-height: 1.1; letter-spacing: -.025em;
+        }
+        .maintenance-page .section-heading p { margin: 0; color: var(--maint-muted); font-size: 1.04rem; line-height: 1.7; }
+        .maintenance-page .illustration-note { margin: 1rem auto 0; color: var(--maint-muted); font-size: .83rem; text-align: center; }
+        .maintenance-page .issue-grid {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
+        }
+        .maintenance-page .issue-card {
+            overflow: hidden; border: 1px solid #dfe6ed; border-radius: 13px; background: white;
+            box-shadow: 0 7px 22px rgba(0, 41, 77, .07); transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .maintenance-page .issue-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0, 41, 77, .12); }
+        .maintenance-page .issue-card img { display: block; width: 100%; aspect-ratio: 1.45 / 1; object-fit: cover; }
+        .maintenance-page .issue-card-content { padding: 22px 22px 24px; }
+        .maintenance-page .issue-number {
+            display: inline-block; margin-bottom: .7rem; color: #88630a; font-size: .75rem;
+            font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+        }
+        .maintenance-page .issue-card h3 { margin: 0 0 .7rem; color: var(--maint-navy); font-size: 1.2rem; line-height: 1.25; }
+        .maintenance-page .issue-card p { margin: 0; color: #4b5b69; font-size: .96rem; line-height: 1.65; }
+        .maintenance-page .feature-band {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0; overflow: hidden;
+            border-radius: 16px; background: #edf3f7; border: 1px solid #dce6ee;
+        }
+        .maintenance-page .feature-band img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+        .maintenance-page .feature-copy { align-self: center; padding: clamp(25px, 4vw, 45px); }
+        .maintenance-page .feature-copy h3 { margin: 0 0 .9rem; color: var(--maint-navy); font-size: clamp(1.45rem, 2.5vw, 2rem); line-height: 1.15; }
+        .maintenance-page .feature-copy p { color: #465766; line-height: 1.75; }
+        .maintenance-page .feature-copy p:last-child { margin-bottom: 0; }
+        .maintenance-page .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .maintenance-page .impact-card {
+            padding: 25px; border-top: 4px solid var(--maint-gold); border-radius: 10px;
+            background: var(--maint-navy); color: white;
+        }
+        .maintenance-page .impact-card h3 { margin: 0 0 .65rem; color: #f3d77f; font-size: 1.13rem; }
+        .maintenance-page .impact-card p { margin: 0; color: #e1eaf1; line-height: 1.7; font-size: .95rem; }
+        .maintenance-page .steps {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: step;
+        }
+        .maintenance-page .step {
+            position: relative; padding: 22px 19px; border: 1px solid #dce5ec; border-radius: 10px; background: white;
+        }
+        .maintenance-page .step::before {
+            counter-increment: step; content: "0" counter(step); display: block; margin-bottom: 1rem;
+            color: #9b740f; font-size: 1.6rem; font-weight: 900;
+        }
+        .maintenance-page .step h3 { margin: 0 0 .55rem; color: var(--maint-navy); font-size: 1.05rem; }
+        .maintenance-page .step p { margin: 0; color: #536271; font-size: .92rem; line-height: 1.6; }
+        .maintenance-page .notice {
+            padding: 22px 25px; border-left: 5px solid var(--maint-gold); border-radius: 0 10px 10px 0;
+            background: #fff8e5; color: #3f4850; line-height: 1.7;
+        }
+        .maintenance-page .photo-wall-callout {
+            display: flex; align-items: center; justify-content: space-between; gap: 24px;
+            padding: clamp(26px, 4vw, 42px); border-radius: 15px; background: #f1f5f8;
+            border: 1px solid #dbe5ed;
+        }
+        .maintenance-page .photo-wall-callout h2 { margin: 0 0 .65rem; color: var(--maint-navy); font-size: clamp(1.6rem, 3vw, 2.3rem); }
+        .maintenance-page .photo-wall-callout p { max-width: 690px; margin: 0; color: #4d5d6b; line-height: 1.7; }
+        .maintenance-page .cta-link {
+            flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+            min-height: 48px; padding: 12px 18px; border-radius: 7px; background: var(--maint-blue);
+            color: white; font-weight: 800; text-decoration: none;
+        }
+        .maintenance-page .cta-link:hover { background: var(--maint-navy); }
+        @media (max-width: 900px) {
+            .maintenance-page .issue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .maintenance-page .steps { grid-template-columns: repeat(2, 1fr); }
+            .maintenance-page .impact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .maintenance-page .container { width: min(100% - 28px, 1160px); }
+            .maintenance-page .issue-grid, .maintenance-page .steps, .maintenance-page .feature-band { grid-template-columns: 1fr; }
+            .maintenance-page .feature-band img { min-height: 0; aspect-ratio: 1.5 / 1; }
+            .maintenance-page .photo-wall-callout { align-items: flex-start; flex-direction: column; }
+            .maintenance-page .maintenance-actions { flex-direction: column; }
+            .maintenance-page .maintenance-actions a { width: 100%; }
+            .maintenance-page .hero-copy p { font-size: 1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .maintenance-page .issue-card, .maintenance-page .maintenance-actions a { transition: none; }
+            .maintenance-page .issue-card:hover, .maintenance-page .maintenance-actions a:hover { transform: none; }
+        }
+    </style>
 </head>
-
 <body>
-
 <header class="site-header">
     <div class="container">
         <h1>EXPOSE SACRT</h1>
-
-        <p class="tagline">
-            Accountability. Transparency. Equal Treatment.
-        </p>
+        <p class="tagline">Accountability. Transparency. Equal Treatment.</p>
     </div>
 </header>
 
@@ -38,504 +166,190 @@
     </div>
 </nav>
 
-    <main>
-
-        <!-- FEATURED PAGE INTRODUCTION -->
-
-        <section class="container">
-            <h2>The Sac RT Maintenance Dumpster Fire</h2>
-
-            <h3>
-                Broken Equipment. Recurring Defects.
-                Operators Left to Deal With the Consequences.
-            </h3>
-
-            <p>
-                How bad is the equipment SacRT employees are expected to use
-                every day? We believe the actual conditions deserve a closer
-                look—and we want to document them.
-            </p>
-
-            <div class="maintenance-hero">
-    <img
-        src="../images/maintenance-dumpster-fire.png"
-        alt="Satirical illustration depicting a burning SacRT-themed dumpster alongside deteriorating transit equipment. This is an illustrative graphic, not a photograph of an actual fire."
-        class="maintenance-hero-image"
-    >
-    <p class="image-caption">
-        <strong>The Sac RT Maintenance Dumpster Fire</strong><br>
-        A satirical illustration highlighting concerns about equipment
-        maintenance, deteriorating vehicles, and employee safety.
-    </p>
-</div>
-
-            <p>
-                From deteriorated operator seats and filthy interiors to dirty
-                windows, broken equipment, and recurring mechanical faults,
-                employees have raised concerns about the condition and upkeep
-                of the vehicles they are required to operate.
-            </p>
-
-            <p>
-                These are not merely cosmetic complaints. Operators perform
-                safety-sensitive work for hours at a time. Vehicle condition,
-                visibility, reliable equipment, and a suitable working
-                environment matter to employees and the public who depend on
-                safe transit service.
-            </p>
-
-            <p>
-                <strong>
-                    This is where we document the conditions people are
-                    reporting, examine the evidence, and ask what is being
-                    done to correct the problems.
-                </strong>
-            </p>
-
-            <div class="maintenance-actions">
-                <a
-                    href="maintenance-photo-wall.html"
-                    class="button"
-                >
-                    Explore the Maintenance Photo Wall &rarr;
-                </a>
-
-                <a href="YOUR_EXISTING_REPORT_LINK" class="button   ">
-                    Report a Maintenance Problem
-                </a>
+<main class="maintenance-page">
+    <section class="container" style="padding-top: 30px;">
+        <div class="maintenance-hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Equipment • Upkeep • Accountability</span>
+                <h2>The Sac RT Maintenance Dumpster Fire</h2>
+                <h3>Broken Equipment. Recurring Defects. Operators Left to Deal With the Consequences.</h3>
+                <p>How bad is the equipment SacRT employees are expected to use every day? The conditions deserve a closer look. This page brings reported problems into focus and asks what is being done to correct them.</p>
+                <div class="maintenance-actions">
+                    <a href="maintenance-photo-wall.html">Explore the Maintenance Photo Wall →</a>
+                    <a class="secondary" href="#report-problem">What We Want to Document ↓</a>
+                </div>
             </div>
-        
-        </section>
-
-
-        <!-- WHAT WE ARE DOCUMENTING -->
-
-        <section class="container">
-            <h2>What Is Going Wrong?</h2>
-
-            <p>
-                We want specific reports about actual conditions—not just
-                general complaints that equipment is old or poorly maintained.
-                If you have firsthand knowledge or photographs documenting a
-                problem, we want to hear about it.
-            </p>
-
-            <div class="card">
-                <h3>1. Operator Seats and Workstations</h3>
-
-                <p>
-                    Torn upholstery, collapsed cushions, deteriorated support,
-                    broken adjustments, damaged seat components, and operator
-                    workstations that are no longer in suitable condition.
-                </p>
-
-                <p>
-                    Operators spend substantial portions of their shifts in
-                    these seats. Reports of back, neck, shoulder, and other
-                    musculoskeletal problems deserve attention, particularly
-                    when employees associate their symptoms with prolonged
-                    use of damaged or poorly supported seating.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>2. Dirty Buses and Neglected Interiors</h3>
-
-                <p>
-                    Dirty floors, neglected interiors, accumulated grime,
-                    poorly maintained operator areas, and other conditions
-                    that raise questions about routine cleaning and upkeep.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>3. Dirty Windows and Mirrors</h3>
-
-                <p>
-                    Dirty or obscured windows and mirrors can affect an
-                    operator's ability to see the surrounding environment.
-                    We want reports documenting visibility concerns and the
-                    actual conditions encountered in service.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>4. Broken Equipment and Defective Components</h3>
-
-                <p>
-                    Malfunctioning controls, broken components, unreliable
-                    equipment, recurring defects, and other problems that
-                    interfere with normal operation or raise safety concerns.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>5. Recurring Train Brake Faults and Mechanical Problems</h3>
-
-                <p>
-                    Reports of repeated brake faults, recurring mechanical
-                    warnings, equipment problems that return after repairs,
-                    and concerns about how these defects are evaluated and
-                    addressed.
-                </p>
-
-                <p>
-                    We want the details: what the operator observed, when it
-                    occurred, whether the problem was reported, what
-                    instructions were given, and what happened afterward.
-                    A fault indication does not by itself establish that a
-                    vehicle was unsafe, so supporting details matter.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>6. Aging and Deteriorating Vehicles</h3>
-
-                <p>
-                    Employees may encounter excessive vibration, rough rides,
-                    worn components, recurring failures, and other signs of
-                    deterioration. We want to document these conditions and
-                    investigate whether recurring problems are being
-                    adequately addressed.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>7. Reported Defects That Remain Unresolved</h3>
-
-                <p>
-                    Was the problem reported to maintenance or management?
-                    Was a repair requested? Did the same defect return?
-                    Was the issue corrected, or did employees continue
-                    encountering it?
-                </p>
-
-                <p>
-                    Reports, work orders, repair records, and firsthand
-                    accounts can help establish whether a problem is isolated
-                    or part of a recurring pattern.
-                </p>
-            </div>
-        </section>
-
-
-        <!-- WHY THIS MATTERS -->
-
-        <section class="container">
-            <h2>When Poor Maintenance Becomes a Workplace Concern</h2>
-
-            <p>
-                Equipment condition is not separate from employee health
-                and workplace safety.
-            </p>
-
-            <p>
-                An operator may spend an entire shift in a deteriorated seat,
-                compensate for equipment that does not function properly,
-                or encounter a recurring mechanical problem while performing
-                a safety-sensitive job.
-            </p>
-
-            <p>
-                Employees have a legitimate interest in having reported
-                defects evaluated and appropriate corrective action taken.
-                The public also has an interest in understanding how transit
-                equipment is maintained and how safety concerns are handled.
-            </p>
-
-            <p>
-                Expose SacRT will document employee accounts of pain,
-                physical strain, injuries, and other consequences they
-                associate with their working conditions. Medical causation
-                and responsibility for a particular injury must be evaluated
-                using the relevant evidence.
-            </p>
-
-            <p>
-                <strong>
-                    If equipment problems keep appearing, the question is
-                    not just what is broken. It is whether the problems are
-                    being properly reported, investigated, repaired, and
-                    prevented from recurring.
-                </strong>
-            </p>
-        </section>
-
-
-        <!-- INJURIES AND WORKERS' COMPENSATION -->
-
-        <section class="container">
-            <h2>When Employees Get Hurt, What Happens Next?</h2>
-
-            <p>
-                The maintenance question does not end when an employee
-                reports an injury.
-            </p>
-
-            <p>
-                We also want to document what happens when employees seek
-                medical treatment and workers' compensation benefits,
-                including reports of delayed claim decisions, disputed
-                injury causation, interrupted treatment, delayed wage
-                replacement, and difficulties obtaining a timely response.
-            </p>
-
-            <p>
-                An employee who cannot work because of an injury may face
-                immediate financial hardship while waiting for a claim
-                decision or benefits. That financial pressure can compound
-                the difficulty of recovering from an injury.
-            </p>
-
-            <p>
-                Concerns about workers' compensation fraud should be
-                investigated when evidence warrants it. But those concerns
-                should not replace a serious examination of workplace
-                hazards, injury prevention, and the fair handling of
-                legitimate claims.
-            </p>
-
-            <p>
-                We want to examine the full picture: reported equipment
-                conditions, safety concerns, injuries, corrective actions,
-                and the handling of workers' compensation claims.
-            </p>
-
-            <p>
-                <strong>
-                    Accountability must include preventing injuries—not
-                    just scrutinizing the employees who suffer them.
-                </strong>
-            </p>
-
-            <p>
-                <a href="issues.html">
-                    Explore other workplace and public concerns
-                </a>
-            </p>
-        </section>
-
-
-        <!-- PHOTO GALLERY -->
-
-        <section class="container" id="photo-gallery">
-            <h2>The Maintenance Photo Wall</h2>
-
-            <p>
-                <strong>
-                    Show us the actual condition of the equipment.
-                </strong>
-            </p>
-
-            <p>
-                Photographs can help the public understand what employees
-                are reporting. Images documenting damaged seats, deteriorated
-                workstations, dirty windows, neglected interiors, and other
-                maintenance concerns may be considered for publication here.
-            </p>
-
-            <p>
-                The goal is to build a visual record of reported conditions
-                and, where sufficient documentation exists, show recurring
-                problems across vehicles and over time.
-            </p>
-
-            <div class="card">
-                <h3>Photo Gallery Under Development</h3>
-
-                <p>
-                    We are developing a process for receiving, reviewing,
-                    and publishing photographs. No photographs are being
-                    accepted through this page yet.
-                </p>
-
-                <p>
-                    Photographs will not be published automatically.
-                    Submissions must be reviewed for context, privacy,
-                    identifying information, and potential safety or
-                    security concerns. Permission to submit a photograph
-                    will not automatically mean permission to publish it.
-                </p>
-            </div>
-
-            <!--
-                FUTURE PHOTO GALLERY
-
-                Add reviewed and approved photographs here only after
-                a secure submission process and publication permissions
-                have been established.
-
-                Each published image should include, where appropriate:
-                - A descriptive caption
-                - Date photographed
-                - Vehicle type or number, if appropriate
-                - Description of the reported condition
-                - Whether the information is firsthand or independently
-                  corroborated
-                - Any known corrective action
-
-                Do not publish private submissions directly from an
-                upload folder or public GitHub repository.
-            -->
-        </section>
-
-
-        <!-- REPORT A PROBLEM -->
-
-        <section class="container" id="report-problem">
-            <h2>Document What You Have Seen</h2>
-
-            <p>
-                Have you encountered a damaged operator seat, a neglected
-                bus interior, dirty windows, broken equipment, recurring
-                train faults, or another maintenance concern?
-            </p>
-
-            <p>
-                We want to document specific experiences and, where
-                available, supporting evidence.
-            </p>
-
-            <h3>Information We Hope to Collect</h3>
-
-            <ul>
-                <li>Type of vehicle or equipment.</li>
-                <li>Vehicle number, if known and appropriate to share.</li>
-                <li>Date and general location of the observation.</li>
-                <li>Description of the defect or maintenance concern.</li>
-                <li>Whether the problem is recurring or ongoing.</li>
-                <li>Whether it was reported to maintenance or management.</li>
-                <li>Any response or corrective action known to the employee.</li>
-                <li>Photographs documenting the condition.</li>
-                <li>Any relevant supporting records the contributor is
-                    authorized to share.</li>
-            </ul>
-
-            <div class="card">
-                <h3>Secure Reporting System Under Development</h3>
-
-                <p>
-                    The photograph upload and reporting system is not yet
-                    active. We will not ask employees to submit confidential
-                    employment records, medical information, or private
-                    photographs through this public website.
-                </p>
-
-                <p>
-                    The future submission process should allow contributors
-                    to choose whether to identify themselves, provide
-                    supporting information, and separately authorize
-                    publication of their submissions.
-                </p>
-
-                <p>
-                    Do not put confidential records, personal medical
-                    information, employee identification details, or
-                    unpublished photographs into the public GitHub
-                    repository.
-                </p>
-            </div>
-
-            <p>
-                <strong>
-                    Never put yourself or anyone else at risk to obtain
-                    a photograph. Do not interfere with vehicle operation,
-                    maintenance work, or safety procedures to document
-                    a problem.
-                </strong>
-            </p>
-        </section>
-
-
-        <!-- EVIDENCE AND FAIRNESS -->
-
-        <section class="container">
-            <h2>Documenting the Evidence</h2>
-
-            <p>
-                The purpose of this page is to make reported maintenance
-                problems visible and investigate whether they reflect
-                broader patterns.
-            </p>
-
-            <p>
-                We will distinguish between firsthand observations,
-                employee allegations, photographs, supporting records,
-                independently corroborated information, and official
-                findings.
-            </p>
-
-            <p>
-                A photograph can show the condition of a seat or vehicle
-                component at a particular time. Additional evidence may
-                be needed to establish how long the problem existed,
-                whether it was reported, what management knew, or whether
-                a particular defect contributed to an injury.
-            </p>
-
-            <p>
-                We welcome credible documentation, including evidence
-                that a problem was repaired or that an initial report
-                requires correction. The objective is a reliable public
-                record—not the publication of unverified claims as
-                established fact.
-            </p>
-        </section>
-
-
-        <!-- CALL TO ACTION -->
-
-        <section class="container">
-            <h2>Help Expose the Conditions</h2>
-
-            <p>
-                If you work for SacRT, ride its buses or trains, or have
-                firsthand information about equipment maintenance, your
-                observations may help identify problems that deserve
-                further examination.
-            </p>
-
-            <p>
-                The more specific the information, the more useful it
-                becomes: what was wrong, where and when it happened,
-                whether it was reported, and what happened next.
-            </p>
-
-            <p>
-                <a class="btn" href="issues.html">
-                    Explore All Issues
-                </a>
-
-                <a class="btn" href="documentation.html">
-                    Explore Documentation
-                </a>
-
-                <a class="btn" href="whistleblowers.html">
-                    Whistleblower Information
-                </a>
-            </p>
-        </section>
-
-    </main>
-
-
-    <footer>
-        <div class="container">
-            <p>
-                &copy; 2026 Expose SacRT. Independent public information
-                and documentation project.
-            </p>
-
-            <p>
-                Expose SacRT is independent and is not affiliated with
-                or endorsed by Sacramento Regional Transit District.
-            </p>
-
-            <p>
-                <a href="privacy.html">Privacy Notice</a>
-            </p>
+            <img src="../images/maintenance-dumpster-fire.png" alt="Satirical illustration of a burning dumpster beside deteriorating transit equipment; this is artwork, not a photograph of an actual fire." class="maintenance-hero-image">
+            <p class="hero-image-note">A satirical illustration about maintenance concerns—not a photograph of an actual incident.</p>
         </div>
-    </footer>
+    </section>
 
+    <section class="container section-block" id="report-problem">
+        <div class="section-heading">
+            <span class="eyebrow">What we're documenting</span>
+            <h2 class="section-title">Show Us the Conditions</h2>
+            <p>Specific observations and clear supporting evidence are more useful than general complaints. These illustrations show the kinds of conditions people may report; they are not photographs of specific SacRT vehicles.</p>
+        </div>
+
+        <div class="issue-grid">
+            <article class="issue-card">
+                <img src="../images/maintenance-operator-seat.png" alt="Illustration of a torn, deteriorated transit operator seat and workstation">
+                <div class="issue-card-content">
+                    <span class="issue-number">01 / Operator workspace</span>
+                    <h3>Operator Seats and Workstations</h3>
+                    <p>Torn upholstery, collapsed cushions, poor support, broken adjustments, and damaged seat components. Reports of physical strain deserve attention, especially when operators associate symptoms with prolonged use of unsuitable seating.</p>
+                </div>
+            </article>
+            <article class="issue-card">
+                <img src="../images/maintenance-dirty-interior.png" alt="Illustration of a dirty bus aisle and neglected passenger interior">
+                <div class="issue-card-content">
+                    <span class="issue-number">02 / Cleanliness</span>
+                    <h3>Dirty Buses and Neglected Interiors</h3>
+                    <p>Dirty floors, accumulated grime, neglected interiors, and poorly maintained operator areas raise questions about routine cleaning and upkeep.</p>
+                </div>
+            </article>
+            <article class="issue-card">
+                <img src="../images/maintenance-dirty-windows.png" alt="Illustration of a bus windshield and side mirrors obscured by grime">
+                <div class="issue-card-content">
+                    <span class="issue-number">03 / Visibility</span>
+                    <h3>Dirty Windows and Mirrors</h3>
+                    <p>Smudged or obscured glass and mirrors can affect visibility. We want firsthand reports describing the actual conditions encountered in service.</p>
+                </div>
+            </article>
+            <article class="issue-card">
+                <img src="../images/maintenance-broken-equipment.png" alt="Illustration of a cracked transit control component">
+                <div class="issue-card-content">
+                    <span class="issue-number">04 / Defects</span>
+                    <h3>Broken Equipment and Defective Components</h3>
+                    <p>Malfunctioning controls, broken components, unreliable equipment, and recurring defects that interfere with normal operation or raise safety concerns.</p>
+                </div>
+            </article>
+            <article class="issue-card">
+                <img src="../images/maintenance-mechanical-inspection.png" alt="Illustration of a mechanic inspecting the undercarriage and wheel area of a light rail vehicle">
+                <div class="issue-card-content">
+                    <span class="issue-number">05 / Mechanical concerns</span>
+                    <h3>Recurring Train Brake Faults and Mechanical Problems</h3>
+                    <p>Repeated brake faults, recurring warnings, or problems that return after repairs. Details matter: what was observed, when it happened, whether it was reported, and what followed. A fault indication alone does not establish that a vehicle was unsafe.</p>
+                </div>
+            </article>
+            <article class="issue-card">
+                <img src="../images/maintenance-aging-vehicle.png" alt="Illustration of an aging transit bus with a weathered exterior">
+                <div class="issue-card-content">
+                    <span class="issue-number">06 / Vehicle condition</span>
+                    <h3>Aging and Deteriorating Vehicles</h3>
+                    <p>Excessive vibration, rough rides, worn components, recurring failures, and other signs of deterioration that may warrant closer inspection.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="container section-block">
+        <div class="feature-band">
+            <img src="../images/maintenance-mechanical-inspection.png" alt="Illustrative close-up of a transit vehicle's wheel and undercarriage being inspected">
+            <div class="feature-copy">
+                <span class="eyebrow">The pattern matters</span>
+                <h3>Reported Defects That Remain Unresolved</h3>
+                <p>Was the issue reported to maintenance or management? Was a repair requested? Did the same defect return? Was the problem corrected, or did employees continue encountering it?</p>
+                <p>Reports, work orders, repair records, and firsthand accounts can help show whether a problem was isolated or recurring.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section-block">
+        <div class="section-heading">
+            <span class="eyebrow">Why it matters</span>
+            <h2 class="section-title">Maintenance Is a Workplace Concern</h2>
+            <p>Equipment condition can affect more than appearance. Operators perform safety-sensitive work for hours at a time, and the public depends on reliable transit service.</p>
+        </div>
+        <div class="impact-grid">
+            <article class="impact-card">
+                <h3>Employee Health</h3>
+                <p>Documented reports of pain, physical strain, injuries, and other effects associated by employees with their working conditions deserve careful review. Medical causation should be evaluated using relevant evidence.</p>
+            </article>
+            <article class="impact-card">
+                <h3>Safety and Reliability</h3>
+                <p>Visibility, properly functioning equipment, and timely evaluation of reported defects matter in a safety-sensitive environment.</p>
+            </article>
+            <article class="impact-card">
+                <h3>Follow-Through</h3>
+                <p>If a problem keeps appearing, the question is not only what is broken—but whether it was reported, investigated, repaired, and prevented from recurring.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="container section-block">
+        <div class="feature-band">
+            <div class="feature-copy">
+                <span class="eyebrow">When employees get hurt</span>
+                <h3>What Happens After an Injury Is Reported?</h3>
+                <p>The maintenance question does not end when an employee reports an injury. We also want to document concerns about delayed claim decisions, disputed causation, interrupted treatment, delayed wage replacement, and difficulty obtaining timely responses.</p>
+                <p>Concerns about possible workers’ compensation fraud should be investigated when evidence warrants it—but they should not replace examination of workplace hazards, injury prevention, or the fair handling of legitimate claims.</p>
+                <p><strong>Accountability must include preventing injuries—not just scrutinizing the employees who suffer them.</strong></p>
+            </div>
+            <img src="../images/maintenance-operator-seat.png" alt="Illustration of a worn operator seat, representing one type of reported workplace condition">
+        </div>
+    </section>
+
+    <section class="container section-block" id="photo-gallery">
+        <div class="photo-wall-callout">
+            <div>
+                <span class="eyebrow">Visual documentation</span>
+                <h2>The Maintenance Photo Wall</h2>
+                <p>Photographs of actual conditions may help establish what was present, when it was observed, and whether similar problems appear across vehicles or over time. The photo wall and submission process are still being developed; no photographs are being accepted through this page yet.</p>
+            </div>
+            <a class="cta-link" href="maintenance-photo-wall.html">Visit the Photo Wall →</a>
+        </div>
+    </section>
+
+    <section class="container section-block">
+        <div class="section-heading">
+            <span class="eyebrow">Make a useful record</span>
+            <h2 class="section-title">What Details Help?</h2>
+            <p>Specific, authorized information can help distinguish a one-time observation from a recurring issue.</p>
+        </div>
+        <div class="steps">
+            <article class="step"><h3>Identify the equipment</h3><p>Vehicle or equipment type, and vehicle number if known and appropriate to share.</p></article>
+            <article class="step"><h3>Record the context</h3><p>Date and general location of the observation, plus a clear description of the condition.</p></article>
+            <article class="step"><h3>Describe what followed</h3><p>Whether it was reported, whether it recurred, and any response or corrective action known.</p></article>
+            <article class="step"><h3>Preserve supporting evidence</h3><p>Photographs or records you are authorized to share, with context where available.</p></article>
+        </div>
+        <div class="notice" style="margin-top: 20px;">
+            <strong>Safety and privacy come first.</strong> Never put yourself or anyone else at risk to obtain a photograph. Do not interfere with vehicle operation, maintenance work, or safety procedures. The future reporting process should allow contributors to choose whether to identify themselves and separately authorize publication. Do not place confidential employment records, personal medical information, or private photographs in the public GitHub repository.
+        </div>
+    </section>
+
+    <section class="container section-block">
+        <div class="feature-band">
+            <img src="../images/maintenance-dirty-interior.png" alt="Illustrative view of a neglected transit interior">
+            <div class="feature-copy">
+                <span class="eyebrow">Evidence and fairness</span>
+                <h3>Document What the Evidence Shows</h3>
+                <p>A photograph can show the condition of a seat or component at a particular time. Additional evidence may be needed to establish how long a problem existed, whether it was reported, what management knew, or whether a defect contributed to an injury.</p>
+                <p>We will distinguish firsthand observations, employee allegations, photographs, supporting records, independently corroborated information, and official findings. Credible corrections and evidence that a problem was repaired are part of a reliable public record, too.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section-block">
+        <div class="section-heading">
+            <span class="eyebrow">Keep the focus on facts</span>
+            <h2 class="section-title">Help Bring the Conditions Into Focus</h2>
+            <p>If you work for SacRT, ride its buses or trains, or have firsthand information about equipment maintenance, your observations may help identify issues that deserve further examination. The reporting and photograph-upload system is not active yet.</p>
+        </div>
+        <div class="maintenance-actions" style="justify-content:center;">
+            <a href="issues.html">Explore All Issues →</a>
+            <a href="documentation.html" style="background:transparent;color:#003B70;">Explore Documentation →</a>
+            <a href="whistleblowers.html" style="background:transparent;color:#003B70;">Whistleblower Information →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Expose SacRT. Independent public information and documentation project.</p>
+        <p>Expose SacRT is independent and is not affiliated with or endorsed by Sacramento Regional Transit District.</p>
+        <p><a href="privacy.html">Privacy Notice</a></p>
+    </div>
+</footer>
 </body>
 </html>
