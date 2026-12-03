@@ -2486,3 +2486,355 @@ main.container:has(#whistleblower-form) {
     }
 }
 
+
+
+/* =========================================================
+   EXPOSE SACRT — SIGNATURE NAVY / GOLD DESIGN SYSTEM
+   Shared masthead and navigation; layered over existing page styles.
+   ========================================================= */
+:root {
+    --color-primary: #08254a;
+    --color-primary-dark: #04172f;
+    --color-secondary: #174f7d;
+    --color-accent: #f2b72e;
+    --color-background: #f1f3f6;
+    --color-surface: #ffffff;
+    --color-text: #172235;
+    --color-muted: #536174;
+    --color-border: #d7dde5;
+    --container-width: 1280px;
+}
+
+.site-header {
+    position: relative;
+    isolation: isolate;
+    min-height: 154px;
+    padding: 0;
+    overflow: hidden;
+    color: #fff;
+    border: 0;
+    border-bottom: 3px solid var(--color-accent);
+    background-color: #061b38;
+    background-image: linear-gradient(90deg, rgba(3,18,39,.05) 0%, rgba(3,18,39,.02) 55%, rgba(3,18,39,.04) 100%), url('../images/site-masthead-banner.png');
+    background-size: cover;
+    background-position: center 55%;
+    box-shadow: 0 5px 16px rgba(3, 17, 36, .22);
+}
+
+.site-header .container {
+    width: min(94%, 1440px);
+    max-width: 1440px;
+    min-height: 151px;
+    display: flex;
+    align-items: center;
+    padding-left: clamp(190px, 19vw, 285px);
+    margin: 0 auto;
+}
+
+.site-header .header-inner {
+    min-height: 151px;
+}
+
+.site-brand {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    color: #fff;
+    text-decoration: none;
+    max-width: 650px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.72);
+}
+
+.site-brand:hover,
+.site-brand:focus-visible {
+    color: #fff;
+    text-decoration: none;
+}
+
+.site-brand .brand-name,
+.site-header h1 {
+    color: #fff;
+    font-size: clamp(2rem, 3.7vw, 3.45rem);
+    font-weight: 900;
+    letter-spacing: .025em;
+    line-height: 1.02;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.site-brand .brand-name > span {
+    color: var(--color-accent);
+}
+
+.site-brand .brand-tagline,
+.site-header .tagline {
+    color: #fff;
+    font-size: clamp(.78rem, 1.1vw, 1rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .015em;
+    margin: 6px 0 0;
+    text-shadow: 0 2px 7px rgba(0,0,0,.8);
+}
+
+/* Legacy page headers get the same wordmark styling without needing a logo image in HTML. */
+.site-header h1 {
+    font-size: 0;
+    line-height: 1;
+}
+.site-header h1::before {
+    content: "EXPOSE ";
+    font-size: clamp(2rem, 3.7vw, 3.45rem);
+    color: #fff;
+}
+.site-header h1::after {
+    content: "SACRT";
+    font-size: clamp(2rem, 3.7vw, 3.45rem);
+    color: var(--color-accent);
+}
+.site-header .tagline {
+    font-size: clamp(.78rem, 1.1vw, 1rem);
+    font-weight: 700;
+    color: #fff;
+}
+
+.main-navigation {
+    position: relative;
+    z-index: 2;
+    display: block;
+    background: linear-gradient(180deg, #0a2a50 0%, #04172f 100%);
+    border-bottom: 1px solid rgba(242,183,46,.65);
+    box-shadow: 0 5px 13px rgba(3,17,36,.16);
+}
+
+.main-navigation .container,
+.main-navigation .nav-inner {
+    width: min(94%, 1440px);
+    max-width: 1440px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.main-navigation a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px clamp(10px, 1.6vw, 24px);
+    color: #f8fafc;
+    font-size: .96rem;
+    font-weight: 750;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.main-navigation a:hover,
+.main-navigation a:focus-visible {
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    border-bottom-color: var(--color-accent);
+    outline-offset: -4px;
+}
+
+.main-navigation a[aria-current="page"] {
+    color: #111d2e;
+    background: linear-gradient(180deg, #ffd56a 0%, #f2b72e 100%);
+    border-bottom-color: #fff0c3;
+    font-weight: 900;
+}
+
+/* Shared page foundations */
+body {
+    background: #f1f3f6;
+    color: #172235;
+}
+
+h1, h2, h3, h4 { text-wrap: balance; }
+
+.button {
+    border-radius: 5px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    box-shadow: 0 4px 10px rgba(4,23,47,.13);
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.button:hover,
+.button:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(4,23,47,.2);
+}
+
+.content-section,
+.about-section,
+.about-intro,
+.about-maintenance,
+.about-independence,
+.about-disclaimer,
+.about-closing {
+    scroll-margin-top: 20px;
+}
+
+/* Homepage takes its cue from the About-page concept: cinematic navy, gold accents, crisp light panels. */
+.home-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #04172f 0%, #082b53 57%, #10466f 100%);
+    border-bottom: 5px solid var(--color-accent);
+}
+
+.home-hero::before {
+    background: linear-gradient(90deg, rgba(4,23,47,.97) 0%, rgba(4,23,47,.78) 48%, rgba(4,23,47,.1) 100%);
+}
+
+.home-hero-inner {
+    gap: clamp(28px, 4vw, 64px);
+    padding-top: clamp(42px, 5vw, 72px);
+    padding-bottom: clamp(42px, 5vw, 72px);
+}
+
+.home-hero-content { max-width: 680px; }
+
+.home-hero .home-eyebrow,
+.home-section .home-eyebrow {
+    color: var(--color-accent);
+    font-weight: 900;
+    letter-spacing: .13em;
+}
+
+.home-hero h1 {
+    color: #fff;
+    font-size: clamp(2.5rem, 4.4vw, 4.4rem);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+}
+
+.home-hero h1 span { color: var(--color-accent); }
+.home-hero-content > p { color: #f1f5f9; }
+.home-hero-content .home-hero-emphasis { color: #ffd56a; font-weight: 850; }
+
+.home-button-primary {
+    color: #152033 !important;
+    background: linear-gradient(180deg, #ffda79 0%, #f2b72e 100%) !important;
+    border: 1px solid #ffe8a7 !important;
+}
+.home-button-outline {
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,.8) !important;
+    background: rgba(255,255,255,.06) !important;
+}
+
+.home-hero-visual {
+    border: 1px solid rgba(255,213,106,.65);
+    border-radius: 9px;
+    box-shadow: 0 22px 48px rgba(0,0,0,.28);
+}
+
+.home-section {
+    padding-top: clamp(42px, 5vw, 70px);
+    padding-bottom: clamp(42px, 5vw, 70px);
+}
+
+.home-section-heading h2,
+.home-section h2 {
+    color: #08254a;
+    font-weight: 900;
+    letter-spacing: -.025em;
+}
+
+.home-section-heading {
+    border-left: 5px solid var(--color-accent);
+    padding-left: 20px;
+    margin-bottom: 30px;
+}
+
+.home-text-link,
+.home-issue-card .issue-card-link { color: #8a6200; font-weight: 850; }
+
+.home-issue-grid { gap: 22px; }
+.home-issue-card {
+    border: 1px solid #d9dee6;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(8,37,74,.09);
+}
+.home-issue-card:hover,
+.home-issue-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: #e4b53d;
+    box-shadow: 0 15px 30px rgba(8,37,74,.15);
+}
+.home-issue-card .issue-card-content { padding: 20px 21px 22px; }
+.home-issue-card .issue-card-label { color: #98700c; font-weight: 900; letter-spacing: .09em; }
+.home-issue-card h3 { color: #08254a; font-weight: 900; }
+.home-issue-card p { color: #536174; }
+
+.home-action-footer {
+    background: linear-gradient(110deg, #04172f 0%, #082b53 70%, #0d3e66 100%);
+    border-top: 4px solid var(--color-accent);
+    border-bottom: 4px solid var(--color-accent);
+}
+.home-action-footer h2,
+.home-action-footer p { color: #fff; }
+.home-action-footer h2 span { color: var(--color-accent); }
+
+.site-footer {
+    color: #dbe5f0;
+    background: #04172f;
+    border-top: 1px solid rgba(242,183,46,.65);
+}
+.site-footer p { color: #dbe5f0; }
+.site-footer a { color: #ffd56a; }
+.site-footer a:hover { color: #fff; }
+
+@media (max-width: 900px) {
+    .site-header,
+    .site-header .container,
+    .site-header .header-inner { min-height: 132px; }
+    .site-header .container { padding-left: clamp(190px, 25vw, 250px); }
+    .site-brand .brand-name,
+    .site-header h1::before,
+    .site-header h1::after { font-size: clamp(1.8rem, 4vw, 2.55rem); }
+    .main-navigation .container,
+    .main-navigation .nav-inner { justify-content: flex-start; overflow-x: auto; }
+    .main-navigation a { padding: 11px 15px; }
+}
+
+@media (max-width: 600px) {
+    .site-header,
+    .site-header .container,
+    .site-header .header-inner { min-height: 118px; }
+    .site-header {
+        background-size: auto 210px;
+        background-position: left center;
+        background-repeat: no-repeat;
+        background-color: #04172f;
+    }
+    .site-header .container { width: 96%; padding-left: 145px; }
+    .site-brand { max-width: calc(100vw - 165px); }
+    .site-brand .brand-name,
+    .site-header h1::before,
+    .site-header h1::after { font-size: clamp(1.3rem, 5.1vw, 1.8rem); letter-spacing: 0; }
+    .site-brand .brand-tagline,
+    .site-header .tagline { font-size: .69rem; line-height: 1.25; }
+    .main-navigation .container,
+    .main-navigation .nav-inner { width: 100%; }
+    .main-navigation a { min-height: 44px; padding: 10px 13px; font-size: .88rem; }
+    .home-hero-inner { padding-top: 38px; padding-bottom: 38px; }
+    .home-hero h1 { font-size: clamp(2.15rem, 10vw, 3.2rem); }
+    .home-section-heading { align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button, .home-issue-card, .main-navigation a { transition: none !important; }
+    .button:hover, .home-issue-card:hover { transform: none !important; }
+}

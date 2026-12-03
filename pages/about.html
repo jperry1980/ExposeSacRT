@@ -1,584 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Learn about Expose SacRT, an independent public information and documentation project examining reported workplace conditions, discrimination, retaliation, employee safety, equipment maintenance, public accessibility, and accountability.">
-
-    <title>About Expose SacRT | Accountability and Transparency</title>
-
-    <link rel="stylesheet" href="../css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn about Expose SacRT, an independent public information and documentation project examining reported workplace conditions, safety, maintenance, public accessibility, and accountability.">
+<title>About Expose SacRT | Accountability and Transparency</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+/* Page-specific styling: the shared site header, navigation, and footer remain intact. */
+.about-page{--navy:#082b50;--blue:#14517e;--gold:#f7bd36;--ink:#152b42;--muted:#43556a;--cream:#fff8e8;color:var(--ink);background:#f3f6f9}
+.about-page *{box-sizing:border-box}.about-page .about-wrap{max-width:1440px;margin:0 auto;padding:0 14px 42px}
+.about-page h2,.about-page h3{color:var(--navy)}
+.about-page .about-hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:350px;background:linear-gradient(120deg,#062646,#104b79);overflow:hidden;box-shadow:0 12px 30px #082b5026}
+.about-page .hero-copy{padding:clamp(26px,3.5vw,48px);display:flex;flex-direction:column;justify-content:center;color:#fff}
+.about-page .eyebrow{color:var(--gold);font-weight:900;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.about-page .eyebrow:after{content:"";height:3px;width:46px;background:var(--gold);display:inline-block}
+.about-page .hero-copy h2{font-size:clamp(2.2rem,4.2vw,3.7rem);line-height:1.02;color:#fff;margin:0 0 18px;letter-spacing:-.035em}
+.about-page .hero-copy h2 span{color:var(--gold)}
+.about-page .hero-lead{font-size:clamp(1.05rem,1.7vw,1.32rem);font-weight:750;line-height:1.45;border-left:4px solid var(--gold);padding-left:15px;margin:0 0 18px;color:#fff}
+.about-page .hero-copy p:not(.eyebrow):not(.hero-lead){line-height:1.58;color:#eaf2fa;margin:0 0 12px}
+.about-page .hero-art{min-height:360px;position:relative}.about-page .hero-art img{width:100%;height:100%;min-height:360px;object-fit:cover;display:block}.about-page .hero-art:before{content:"";position:absolute;inset:0 auto 0 0;width:12%;background:linear-gradient(90deg,#0a3155,transparent);z-index:1}
+.about-page .purpose-banner{margin:0 0 8px;background:linear-gradient(105deg,#ffedb9,#fffaf0);border:1px solid #efc75f;border-top:0;box-shadow:0 6px 15px #082b5014;padding:17px 24px;display:grid;grid-template-columns:48px 1fr;align-items:center;gap:15px}
+.about-page .purpose-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy);font-size:1.6rem;font-weight:900}
+.about-page .purpose-banner strong{display:block;font-size:clamp(1.05rem,1.9vw,1.35rem);line-height:1.3;color:#142b43;margin-bottom:4px}.about-page .purpose-banner p{margin:0;font-size:.94rem;line-height:1.45;color:#27394c}
+.about-page .why-row{display:grid;grid-template-columns:1fr 1.42fr .65fr;gap:18px;align-items:stretch;background:#fff;padding:12px 0 22px;margin-bottom:12px;border-bottom:1px solid #d9e1e8}
+.about-page .why-image{overflow:hidden;border-radius:0 13px 13px 0;min-height:205px;background:var(--navy)}.about-page .why-image img{width:100%;height:100%;min-height:205px;object-fit:cover;display:block}
+.about-page .why-copy{padding:13px 0;align-self:center}.about-page .section-title{display:flex;align-items:center;gap:11px;font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.15;margin:0 0 15px}.about-page .section-title:before{content:"";height:31px;width:7px;flex:0 0 7px;background:var(--gold);transform:skew(-20deg)}
+.about-page .why-copy p{font-size:.95rem;line-height:1.52;margin:0 0 10px;color:#2e4052}.about-page .access-image{overflow:hidden;border-radius:13px 0 0 13px;background:#eaf0f5;min-height:205px}.about-page .access-image img{display:block;width:100%;height:100%;min-height:205px;object-fit:cover}
+.about-page .overview-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:18px;margin:0 0 24px}
+.about-page .goals-panel,.about-page .focus-panel{background:#fff;border:1px solid #d9e1e8;border-radius:17px;padding:20px;box-shadow:0 5px 15px #082b500d}
+.about-page .panel-title{font-size:clamp(1.45rem,2.3vw,1.9rem);display:flex;align-items:center;gap:11px;margin:0 0 16px}.about-page .round-icon{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;flex:0 0 43px;background:var(--gold);font-size:1.35rem;color:var(--navy)}
+.about-page .goal-item{display:grid;grid-template-columns:74px 1fr;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid #d9e1e8}.about-page .goal-item:last-child{border-bottom:0;padding-bottom:0}.about-page .goal-symbol{width:72px;height:66px;border-radius:12px;background:linear-gradient(135deg,#f4f6f8,#e6ebf0);display:grid;place-items:center;color:#123f70;font-size:2rem;font-weight:900}.about-page .goal-item h3{font-size:1rem;margin:0 0 4px}.about-page .goal-item p{font-size:.88rem;line-height:1.4;margin:0;color:#43556a}
+.about-page .focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.about-page .focus-card{overflow:hidden;border-radius:10px;background:var(--navy);color:#fff;box-shadow:0 3px 8px #082b5020}.about-page .focus-card img{display:block;width:100%;height:112px;object-fit:cover;background:#102f50}.about-page .focus-card h3{margin:0;padding:10px 8px 12px;text-align:center;font-size:.9rem;line-height:1.25;color:#fff;min-height:57px;background:linear-gradient(180deg,#103c65,#062545)}
+.about-page .closing-banner{background:linear-gradient(110deg,#062646,#0d4776),url('../images/about-skyline-header.jpg') right center/auto 100% no-repeat;color:#fff;padding:26px clamp(22px,4vw,46px);display:grid;grid-template-columns:110px 1fr;gap:22px;align-items:center;overflow:hidden;position:relative;margin:0 0 30px;box-shadow:0 8px 20px #082b5020}.about-page .closing-symbol{font-size:4.2rem;color:var(--gold);text-align:center}.about-page .closing-banner h2{color:#fff;font-size:clamp(1.55rem,3vw,2.25rem);margin:0 0 8px}.about-page .closing-banner p{color:#eaf2fa;line-height:1.55;margin:0;max-width:850px}
+.about-page .details-heading{margin:34px 0 16px;font-size:clamp(1.7rem,3vw,2.2rem)}.about-page .details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.about-page .detail-card{background:#fff;border:1px solid #dce4eb;border-radius:13px;padding:22px;box-shadow:0 5px 16px #082b500a}.about-page .detail-card h2{font-size:1.25rem;margin:0 0 10px}.about-page .detail-card p,.about-page .detail-card li{font-size:.94rem;line-height:1.65;color:#34495c}.about-page .detail-card p{margin:0 0 10px}.about-page .detail-card p:last-child{margin-bottom:0}.about-page .detail-card ul{padding-left:20px;margin:8px 0}.about-page .detail-card li{margin-bottom:6px}.about-page .detail-card a{color:#145b91;font-weight:800}.about-page .detail-card.full{grid-column:1/-1}.about-page .detail-card.disclaimer{border-left:5px solid #9baab7;background:#f8fafc}.about-page .detail-card .notice{padding:12px 14px;background:#fff3d0;border-left:4px solid var(--gold);border-radius:5px;margin-top:12px}
+.about-page .button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.about-page .about-button{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff!important;text-decoration:none;padding:10px 15px;border-radius:6px;font-size:.88rem;font-weight:800}.about-page .about-button.gold{background:var(--gold);color:#142b43!important}
+@media(max-width:900px){.about-page .about-hero{grid-template-columns:1fr 1fr}.about-page .why-row{grid-template-columns:.8fr 1.2fr}.about-page .access-image{display:none}.about-page .overview-grid{grid-template-columns:1fr}.about-page .goal-item{grid-template-columns:74px 1fr}}
+@media(max-width:620px){.about-page .about-wrap{padding:12px 10px 30px}.about-page .about-hero{grid-template-columns:1fr}.about-page .hero-art{order:-1;min-height:220px;max-height:260px}.about-page .hero-art img{min-height:220px}.about-page .hero-art:before{display:none}.about-page .hero-copy{padding:24px 20px}.about-page .purpose-banner{grid-template-columns:1fr;padding:17px}.about-page .purpose-icon{width:42px;height:42px}.about-page .why-row{grid-template-columns:1fr;gap:0;padding-bottom:18px}.about-page .why-image{border-radius:10px;margin:0 0 14px;min-height:170px}.about-page .why-image img{min-height:170px;max-height:200px}.about-page .why-copy{padding:10px 14px}.about-page .overview-grid{gap:14px}.about-page .goals-panel,.about-page .focus-panel{padding:17px}.about-page .focus-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.about-page .focus-card img{height:90px}.about-page .focus-card h3{font-size:.8rem;padding:8px 5px;min-height:54px}.about-page .closing-banner{grid-template-columns:1fr;gap:6px;text-align:center;padding:22px 18px}.about-page .closing-symbol{font-size:3rem}.about-page .details-grid{grid-template-columns:1fr}.about-page .detail-card.full{grid-column:auto}}
+</style>
 </head>
-
 <body>
-
-    <!-- Site Header -->
-    <header class="site-header">
-        <div class="container">
-            <h1>EXPOSE SACRT</h1>
-            <p class="tagline">
-                Accountability. Transparency. Equal Treatment.
-            </p>
-        </div>
-    </header>
-
-    <!-- Main Navigation -->
-    <nav class="main-navigation" aria-label="Main navigation">
-        <div class="container">
-            <a href="../index.html">Home</a>
-            <a href="issues.html">Issues</a>
-            <a href="timeline.html">Timeline</a>
-            <a href="documentation.html">Documentation</a>
-            <a href="whistleblowers.html">Whistleblowers</a>
-            <a href="take-action.html">Take Action</a>
-            <a href="about.html" aria-current="page">About</a>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="container">
-
-        <!-- Introduction -->
-        <section class="content-section about-intro">
-
-            <p class="about-label">WHO WE ARE AND WHY WE EXIST</p>
-
-            <h2>About Expose SacRT</h2>
-
-            <p class="about-subtitle">
-                Accountability requires more than promises.
-                It requires transparency, documentation, and action.
-            </p>
-
-            <p>
-                Expose SacRT is an independent public information and
-                documentation project focused on reported concerns
-                involving the Sacramento Regional Transit District
-                (SacRT).
-            </p>
-
-            <p>
-                The project exists to bring attention to workplace
-                conditions, discrimination, retaliation, disability
-                accommodation, employee safety, equipment maintenance,
-                public accessibility, and other concerns that deserve
-                meaningful examination.
-            </p>
-
-            <p>
-                Our goal is to create a place where experiences can
-                be documented, supporting information can be organized,
-                recurring problems can be examined, and the public can
-                better understand issues that might otherwise remain
-                scattered, overlooked, or unanswered.
-            </p>
-
-            <div class="about-highlight">
-                <strong>
-                    The purpose is not simply to collect complaints.
-                    It is to help build a documented public record.
-                </strong>
-
-                <p>
-                    Individual experiences matter. When similar concerns
-                    arise repeatedly, they deserve to be examined for
-                    patterns, contributing factors, and opportunities
-                    for accountability.
-                </p>
-            </div>
-
-        </section>
-
-        <!-- Why the Project Exists -->
-        <section class="content-section about-section">
-
-            <h2>Why Expose SacRT Exists</h2>
-
-            <p>
-                Public transit depends on the people who operate,
-                maintain, support, and use the system. Their safety,
-                fair treatment, and ability to access reliable service
-                should matter.
-            </p>
-
-            <p>
-                When employees report unsafe equipment, unresolved
-                maintenance problems, discriminatory treatment,
-                retaliation, or difficulties obtaining reasonable
-                disability accommodations, those concerns deserve
-                a fair and meaningful review.
-            </p>
-
-            <p>
-                When passengers encounter accessibility barriers,
-                unsafe facilities, or recurring service problems,
-                those experiences also deserve attention.
-            </p>
-
-            <p>
-                Expose SacRT is being developed to help bring these
-                concerns together so they can be examined in context
-                rather than treated as isolated events by default.
-            </p>
-
-            <p>
-                We believe accountability should be based on facts,
-                meaningful investigation, and a willingness to address
-                problems—not simply on whether an institution says
-                the right things publicly.
-            </p>
-
-        </section>
-
-        <!-- Areas of Focus -->
-        <section class="content-section about-section">
-
-            <h2>What We Examine</h2>
-
-            <div class="about-focus-grid">
-
-                <article class="about-focus-card">
-                    <h3>Workplace Treatment</h3>
-
-                    <p>
-                        Reports involving discrimination, harassment,
-                        retaliation, unequal treatment, and workplace
-                        practices that may interfere with employees'
-                        rights or ability to do their jobs.
-                    </p>
-                </article>
-
-                <article class="about-focus-card">
-                    <h3>Disability Accommodation</h3>
-
-                    <p>
-                        Concerns involving reasonable accommodations,
-                        disability-related treatment, accessibility,
-                        and the handling of accommodation requests.
-                    </p>
-                </article>
-
-                <article class="about-focus-card">
-                    <h3>Employee Safety</h3>
-
-                    <p>
-                        Reported hazards, unsafe working conditions,
-                        equipment defects, incident handling, and
-                        concerns about whether employees can perform
-                        their duties safely.
-                    </p>
-                </article>
-
-                <article class="about-focus-card">
-                    <h3>Maintenance and Equipment</h3>
-
-                    <p>
-                        Reported problems involving deteriorating
-                        vehicles, damaged operator seats, cleanliness,
-                        broken equipment, recurring mechanical faults,
-                        and unresolved maintenance concerns.
-                    </p>
-
-                    <a href="maintenance-dumpster-fire.html">
-                        Explore the Maintenance Dumpster Fire &rarr;
-                    </a>
-                </article>
-
-                <article class="about-focus-card">
-                    <h3>Public Accessibility and Safety</h3>
-
-                    <p>
-                        Concerns involving accessibility barriers,
-                        transit facilities, passenger safety, and
-                        conditions that may affect the public's ability
-                        to use transit safely and equitably.
-                    </p>
-                </article>
-
-                <article class="about-focus-card">
-                    <h3>Accountability and Response</h3>
-
-                    <p>
-                        Documentation of reported concerns, responses
-                        from responsible parties, the handling of
-                        complaints, and whether identified problems
-                        receive meaningful attention.
-                    </p>
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- Evidence and Accuracy -->
-        <section class="content-section about-section">
-
-            <h2>Evidence Matters</h2>
-
-            <p>
-                Expose SacRT intends to take documentation seriously.
-                A credible public record requires more than repeating
-                allegations or accepting every account without
-                examination.
-            </p>
-
-            <p>
-                Information may include personal accounts, photographs,
-                correspondence, incident records, public documents,
-                official responses, and other supporting materials.
-            </p>
-
-            <p>
-                These materials do not all establish the same thing.
-                A personal account documents what someone reports
-                experiencing. A photograph may document a visible
-                condition. A correspondence record may establish
-                what was communicated. An official finding may establish
-                a different and more specific conclusion.
-            </p>
-
-            <p>
-                We intend to distinguish between:
-            </p>
-
-            <ul>
-                <li>
-                    <strong>Reported experiences:</strong>
-                    What an individual says happened.
-                </li>
-
-                <li>
-                    <strong>Supporting documentation:</strong>
-                    Records or materials that help evaluate an account.
-                </li>
-
-                <li>
-                    <strong>Corroborated information:</strong>
-                    Details supported by additional independent
-                    information or evidence.
-                </li>
-
-                <li>
-                    <strong>Official findings:</strong>
-                    Conclusions reached by an identified agency,
-                    tribunal, court, or other authorized body.
-                </li>
-            </ul>
-
-            <p>
-                We will not treat every allegation as an established
-                fact, nor will we assume that an allegation is false
-                simply because it has not yet been formally substantiated.
-            </p>
-
-            <p>
-                The objective is to examine the available information,
-                identify unanswered questions, document what can be
-                supported, and be transparent about what remains
-                uncertain or disputed.
-            </p>
-
-        </section>
-
-        <!-- Maintenance Focus -->
-        <section class="content-section about-maintenance">
-
-            <h2>When Equipment Deteriorates, People Bear the Consequences</h2>
-
-            <p>
-                Equipment condition and maintenance deserve particular
-                attention because they can affect both employees and
-                passengers.
-            </p>
-
-            <p>
-                Damaged operator seats, obstructed visibility, broken
-                equipment, deteriorating vehicles, and recurring
-                mechanical problems are not merely cosmetic concerns
-                when they affect the conditions under which transit
-                service is delivered.
-            </p>
-
-            <p>
-                Reports of equipment defects and workplace injuries
-                should be examined carefully. The existence of a defect
-                does not automatically establish that it caused a
-                particular injury, but neither should recurring
-                equipment concerns be dismissed without meaningful
-                examination.
-            </p>
-
-            <p>
-                The Maintenance Dumpster Fire feature is intended
-                to document reported conditions, organize photographs
-                when a safe and appropriate submission process becomes
-                available, and examine concerns about equipment
-                deterioration and maintenance.
-            </p>
-
-            <a href="maintenance-dumpster-fire.html" class="button">
-                EXPLORE THE MAINTENANCE DUMPSTER FIRE &rarr;
-            </a>
-
-        </section>
-
-        <!-- Employee and Public Participation -->
-        <section class="content-section about-section">
-
-            <h2>Who Can Contribute?</h2>
-
-            <p>
-                Expose SacRT is intended to hear from both employees
-                and members of the public.
-            </p>
-
-            <p>
-                Current and former employees may have information
-                about workplace practices, equipment conditions,
-                safety concerns, disability accommodation, or
-                complaint handling.
-            </p>
-
-            <p>
-                Passengers and other members of the public may have
-                information about accessibility barriers, unsafe
-                facilities, service conditions, or other transit-related
-                experiences.
-            </p>
-
-            <p>
-                Different people may see different parts of the same
-                problem. Carefully documented experiences may help
-                identify questions that deserve further investigation.
-            </p>
-
-            <p>
-                Participation is voluntary. No one should put
-                themselves at risk, violate safety requirements,
-                trespass, or obtain information unlawfully to contribute
-                to this project.
-            </p>
-
-            <div class="about-action-links">
-
-                <a href="whistleblowers.html" class="button">
-                    WHISTLEBLOWER INFORMATION
-                </a>
-
-                <a href="take-action.html" class="button">
-                    EXPLORE WAYS TO TAKE ACTION
-                </a>
-
-            </div>
-
-            <p class="about-development-note">
-                The reporting and interest forms are still under
-                development. Do not submit real personal information
-                or sensitive records through the current prototype forms.
-            </p>
-
-        </section>
-
-        <!-- Privacy -->
-        <section class="content-section about-section">
-
-            <h2>Privacy, Consent, and Respect</h2>
-
-            <p>
-                People may have legitimate reasons to report concerns
-                anonymously or to limit how their information is used.
-                Expose SacRT intends to provide separate choices for
-                anonymous reporting, identified participation, and
-                permission to share identifying information with
-                attorneys.
-            </p>
-
-            <p>
-                Submitting a report should not automatically authorize
-                publication of a person's story, photographs, or
-                identity.
-            </p>
-
-            <p>
-                Any future public presentation of an individual's
-                account should involve a separate review and appropriate
-                consent. Materials should also be reviewed for
-                unnecessary identifying information and potential
-                safety risks.
-            </p>
-
-            <p>
-                These protections must be implemented in the actual
-                reporting system. Until that system is operational,
-                visitors should not assume that the prototype forms
-                provide secure storage or confidentiality.
-            </p>
-
-            <a href="privacy.html" class="button">
-                READ OUR PRIVACY POLICY &rarr;
-            </a>
-
-        </section>
-
-        <!-- Legal Initiatives -->
-        <section class="content-section about-section">
-
-            <h2>Exploring Potential Legal Initiatives</h2>
-
-            <p>
-                Expose SacRT is also exploring whether concerns shared
-                by employees or members of the public may warrant
-                evaluation by qualified attorneys.
-            </p>
-
-            <p>
-                These efforts may involve different issues and different
-                groups of people. Whether any particular claim is
-                legally viable depends on the facts, applicable law,
-                available evidence, and the assessment of qualified
-                legal professionals.
-            </p>
-
-            <p>
-                Expressing interest does not mean that a lawsuit has
-                been filed, that a class has been certified, or that
-                a person qualifies to participate in a legal action.
-                No attorney-client relationship is created simply
-                by using this website.
-            </p>
-
-            <p>
-                We intend to distinguish between collecting information
-                about shared concerns and making claims about what
-                the law ultimately establishes.
-            </p>
-
-            <a href="employee-interest.html" class="button">
-                CLASS ACTION INTEREST INFORMATION &rarr;
-            </a>
-
-        </section>
-
-        <!-- Independence -->
-        <section class="content-section about-independence">
-
-            <h2>An Independent Project</h2>
-
-            <p>
-                Expose SacRT is an independent project and is not
-                an official Sacramento Regional Transit District
-                website.
-            </p>
-
-            <p>
-                The project is intended to document and examine
-                reported concerns, encourage transparency, and
-                support informed public discussion.
-            </p>
-
-            <p>
-                References to SacRT, its employees, operations,
-                or facilities are made for identification and
-                discussion of the issues being examined.
-            </p>
-
-            <p>
-                Allegations and reported experiences should be
-                evaluated on their supporting information and
-                relevant context. The appearance of a person,
-                organization, or incident on this website does not,
-                by itself, establish wrongdoing.
-            </p>
-
-        </section>
-
-        <!-- Disclaimer -->
-        <section class="content-section about-disclaimer">
-
-            <h2>Important Disclaimer</h2>
-
-            <p>
-                Expose SacRT provides public information and
-                documentation. It does not provide legal advice
-                or guarantee that any reported concern will result
-                in an investigation, official finding, legal claim,
-                or other outcome.
-            </p>
-
-            <p>
-                Information published on this website may include
-                reported experiences, allegations, opinions,
-                supporting documentation, and official information.
-                Their status should be evaluated individually.
-            </p>
-
-            <p>
-                Nothing on this website should be interpreted as
-                a guarantee of anonymity, confidentiality, legal
-                representation, or protection from disclosure.
-                People should consider the risks before sharing
-                sensitive information.
-            </p>
-
-        </section>
-
-        <!-- Closing -->
-        <section class="content-section about-closing">
-
-            <h2>Accountability Starts With Documentation</h2>
-
-            <p>
-                Meaningful accountability requires that concerns
-                can be raised, information can be examined, and
-                problems can be addressed rather than ignored.
-            </p>
-
-            <p>
-                Expose SacRT is being built to help bring reported
-                concerns into view, preserve supporting information
-                appropriately, and encourage a more informed
-                discussion about the conditions affecting employees
-                and the public.
-            </p>
-
-            <p>
-                <strong>
-                    Accountability. Transparency. Equal Treatment.
-                </strong>
-            </p>
-
-            <div class="about-action-links">
-
-                <a href="issues.html" class="button">
-                    EXPLORE THE ISSUES
-                </a>
-
-                <a href="documentation.html" class="button">
-                    EXPLORE DOCUMENTATION
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <p>
-                &copy; 2026 Expose SacRT. Information is provided for
-                public awareness and informational purposes.
-            </p>
-
-            <p>
-                <a href="privacy.html">Privacy</a>
-                |
-                <a href="about.html" aria-current="page">About Expose SacRT</a>
-            </p>
-        </div>
-    </footer>
-
-</body>
-</html>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="../index.html" class="site-brand" aria-label="Expose SacRT home">
+            <span class="brand-name">EXPOSE <span>SACRT</span></span>
+            <span class="brand-tagline">Accountability. Transparency. Equal Treatment.</span>
+        </a>
+    </div>
+</header>
+<nav class="main-navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+        <a href="../index.html">Home</a>
+        <a href="issues.html">Issues</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="documentation.html">Documentation</a>
+        <a href="whistleblowers.html">Whistleblowers</a>
+        <a href="take-action.html">Take Action</a>
+        <a href="about.html" aria-current="page">About</a>
+    </div>
+</nav>
+<main class="about-page"><div class="about-wrap">
+<section class="about-hero">
+ <div class="hero-copy"><p class="eyebrow">Who we are and why we exist</p><h2>About Expose <span>SacRT</span></h2><p class="hero-lead">Accountability requires more than promises. It requires transparency, documentation, and action.</p><p>Expose SacRT is an independent public information and documentation project focused on reported concerns involving the Sacramento Regional Transit District (SacRT).</p><p>Our goal is to organize experiences and supporting information, examine recurring problems, and help the public understand issues that might otherwise remain scattered, overlooked, or unanswered.</p></div>
+ <div class="hero-art"><img src="../images/about-hero-accountability.png" alt="Transit bus and light rail in a Sacramento-inspired city, with organized records and tools for reviewing evidence"></div>
+</section>
+<section class="purpose-banner"><div class="purpose-icon" aria-hidden="true">◎</div><div><strong>The purpose is not simply to collect complaints. It is to help build a documented public record.</strong><p>Individual experiences matter. When similar concerns arise repeatedly, they deserve to be examined for patterns, contributing factors, and opportunities for accountability.</p></div></section>
+<section class="why-row"><div class="why-image"><img src="../images/about-why-employee.png" alt="Transit employee looking toward a light rail vehicle"></div><div class="why-copy"><h2 class="section-title">Why Expose SacRT Exists</h2><p>Public transit depends on the people who operate, maintain, support, and use the system. Their safety, fair treatment, and access to reliable service should matter.</p><p>When employees report unsafe equipment, unresolved maintenance problems, discriminatory treatment, retaliation, or difficulty obtaining reasonable accommodations, those concerns deserve meaningful review.</p><p>Passengers' experiences with accessibility barriers, unsafe facilities, or recurring service problems deserve attention, too.</p></div><div class="access-image"><img src="../images/about-why-accessibility.png" alt="Accessible transit stop with a wheelchair accessibility sign"></div></section>
+<section class="overview-grid">
+ <div class="goals-panel"><h2 class="panel-title"><span class="round-icon" aria-hidden="true">◎</span>Our Goals</h2>
+  <div class="goal-item"><div class="goal-symbol" aria-hidden="true">▤</div><div><h3>Document and Organize</h3><p>Collect and present information, records, and first-hand accounts in a clear and reliable way.</p></div></div>
+  <div class="goal-item"><div class="goal-symbol" aria-hidden="true">▥</div><div><h3>Identify Patterns</h3><p>Look for recurring issues and system-wide concerns that may require broader attention.</p></div></div>
+  <div class="goal-item"><div class="goal-symbol" aria-hidden="true">♧</div><div><h3>Promote Accountability</h3><p>Encourage meaningful investigation and real solutions for employees, riders, and the public.</p></div></div>
+ </div>
+ <div class="focus-panel"><h2 class="panel-title"><span class="round-icon" aria-hidden="true">▣</span>What We Focus On</h2><div class="focus-grid">
+  <article class="focus-card"><img src="../images/about-workplace-treatment.png" alt="Illustration of workplace fairness and equal treatment"><h3>Workplace Treatment &amp; Equal Opportunity</h3></article>
+  <article class="focus-card"><img src="../images/about-employee-safety.png" alt="Illustration of employee safety and worksite hazards"><h3>Employee Safety &amp; Working Conditions</h3></article>
+  <article class="focus-card"><img src="../images/about-equipment-maintenance.png" alt="Illustration of a damaged transit operator seat"><h3>Equipment Maintenance &amp; Vehicle Conditions</h3></article>
+  <article class="focus-card"><img src="../images/about-accessibility.png" alt="Illustration representing accessible transit"><h3>Disability Accommodation &amp; Accessibility</h3></article>
+  <article class="focus-card"><img src="../images/about-evidence.png" alt="Illustration of incident documentation and evidence"><h3>Injuries &amp; Workers' Compensation</h3></article>
+  <article class="focus-card"><img src="../images/about-transit-service.png" alt="Illustration of a transit vehicle and passengers"><h3>Service, Facilities &amp; Rider Access</h3></article>
+ </div></div>
+</section>
+<section class="closing-banner"><div class="closing-symbol" aria-hidden="true">●●<br>●●●</div><div><h2>A More Transparent and Accountable SacRT</h2><p>By bringing information, experiences, and documentation together, Expose SacRT aims to support a safer, fairer, and more accountable transit system for employees and the riding public.</p></div></section>
+<h2 class="details-heading">More About the Project</h2>
+<section class="details-grid">
+ <article class="detail-card"><h2>Evidence Matters</h2><p>A credible public record requires more than repeating allegations or accepting every account without examination. Information may include personal accounts, photographs, correspondence, incident records, public documents, official responses, and other supporting materials.</p><ul><li><strong>Reported experiences:</strong> what an individual says happened.</li><li><strong>Supporting documentation:</strong> records or materials that help evaluate an account.</li><li><strong>Corroborated information:</strong> details supported by additional independent information or evidence.</li><li><strong>Official findings:</strong> conclusions reached by an identified agency, tribunal, court, or other authorized body.</li></ul><p>We will not treat every allegation as established fact, nor assume an allegation is false because it has not been formally substantiated. We aim to document what can be supported and be transparent about what remains uncertain or disputed.</p></article>
+ <article class="detail-card"><h2>Maintenance and Equipment</h2><p>Damaged operator seats, obstructed visibility, broken equipment, deteriorating vehicles, and recurring mechanical problems can affect employees and passengers. These are not merely cosmetic concerns when they affect the conditions under which transit service is delivered.</p><p>A reported defect does not automatically establish that it caused a particular injury, but recurring equipment concerns should not be dismissed without meaningful examination.</p><div class="button-row"><a class="about-button gold" href="maintenance-dumpster-fire.html">Explore the Maintenance Dumpster Fire →</a></div></article>
+ <article class="detail-card"><h2>Who Can Contribute?</h2><p>Current and former employees may have information about workplace practices, equipment conditions, safety, disability accommodation, or complaint handling. Passengers and other members of the public may have information about accessibility barriers, unsafe facilities, service conditions, or other transit-related experiences.</p><p>Participation is voluntary. No one should put themselves at risk, trespass, violate safety requirements, or obtain information unlawfully to contribute.</p><div class="button-row"><a class="about-button" href="whistleblowers.html">Whistleblower Information →</a><a class="about-button" href="take-action.html">Ways to Take Action →</a></div></article>
+ <article class="detail-card"><h2>Privacy, Consent, and Respect</h2><p>Submitting a report should not automatically authorize publication of a person's story, photographs, or identity. Any future public presentation of an individual's account should involve separate review and appropriate consent, with unnecessary identifying information and safety risks considered.</p><p>These protections must be implemented in the actual reporting system. Visitors should not assume prototype forms provide secure storage or confidentiality.</p><div class="button-row"><a class="about-button" href="privacy.html">Read the Privacy Policy →</a></div><p class="notice"><strong>Important:</strong> Reporting and interest forms are still under development. Do not submit real personal information or sensitive records through the current prototype forms.</p></article>
+ <article class="detail-card"><h2>Exploring Potential Legal Initiatives</h2><p>Expose SacRT is exploring whether concerns shared by employees or members of the public may warrant evaluation by qualified attorneys. Different issues may involve different groups, and legal viability depends on the facts, applicable law, available evidence, and assessment by qualified legal professionals.</p><p>Expressing interest does not mean a lawsuit has been filed, a class has been certified, or a person qualifies to participate in a legal action. Using this website does not create an attorney-client relationship.</p><div class="button-row"><a class="about-button" href="employee-interest.html">Class Action Interest Information →</a></div></article>
+ <article class="detail-card"><h2>An Independent Project</h2><p>Expose SacRT is an independent project and is not an official Sacramento Regional Transit District website. References to SacRT, its employees, operations, or facilities are made to identify and discuss the issues being examined.</p><p>Allegations and reported experiences should be evaluated using supporting information and relevant context. The appearance of a person, organization, or incident on this website does not, by itself, establish wrongdoing.</p></article>
+ <article class="detail-card full disclaimer"><h2>Important Disclaimer</h2><p>Expose SacRT provides public information and documentation. It does not provide legal advice or guarantee that any reported concern will result in an investigation, official finding, legal claim, or other outcome.</p><p>Information published on this website may include reported experiences, allegations, opinions, supporting documentation, and official information. Their status should be evaluated individually. Nothing on this website guarantees anonymity, confidentiality, legal representation, or protection from disclosure. People should consider the risks before sharing sensitive information.</p></article>
+</section>
+<div class="button-row" style="justify-content:center;margin-top:24px"><a class="about-button gold" href="issues.html">Explore the Issues →</a><a class="about-button" href="documentation.html">Explore Documentation →</a></div>
+</div></main>
+<footer class="site-footer"><div class="container"><p>&copy; 2026 Expose SacRT. Information is provided for public awareness and informational purposes.</p><p><a href="privacy.html">Privacy</a> | <a href="about.html" aria-current="page">About Expose SacRT</a></p></div></footer>
+</body></html>
