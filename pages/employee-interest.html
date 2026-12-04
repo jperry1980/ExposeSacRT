@@ -9,6 +9,236 @@
     <title>Class Action Interest | Expose SacRT</title>
 
     <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+    /* Page-specific styling: Employee Interest */
+    .interest-page { width: 100%; max-width: none; margin: 0; padding: 0 0 2rem; box-sizing: border-box; }
+    .interest-page * { box-sizing: border-box; }
+    .interest-intro, .interest-form-section, .interest-privacy {
+        margin: 0 0 1.5rem;
+        padding: clamp(1.25rem, 3vw, 2.1rem);
+        border-radius: 14px;
+    }
+    /* Match the site's edge-to-edge hero treatment, with content inset below it. */
+    .interest-intro {
+        padding: 0 0 1.8rem;
+        overflow: hidden;
+        background: #fff;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .interest-hero-art {
+        position: relative;
+        min-height: 310px;
+        overflow: hidden;
+        background: #092344;
+        isolation: isolate;
+    }
+    .interest-hero-art img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 48%;
+        z-index: -2;
+    }
+    .interest-hero-art::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, rgba(5, 25, 49, .96) 0%, rgba(5, 25, 49, .82) 38%, rgba(5, 25, 49, .18) 100%);
+    }
+    .interest-hero-copy {
+        max-width: 670px;
+        padding: clamp(1.5rem, 5vw, 3.2rem);
+        color: #fff;
+    }
+    .interest-hero-copy .interest-label {
+        display: inline-block;
+        margin: 0 0 .8rem;
+        color: #ffd166;
+        font-size: .78rem;
+        font-weight: 800;
+        letter-spacing: .14em;
+    }
+    .interest-hero-copy h2 {
+        margin: 0 0 .9rem;
+        color: #fff;
+        font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+        line-height: 1.12;
+        max-width: 620px;
+    }
+    .interest-hero-copy p {
+        max-width: 540px;
+        margin: 0;
+        color: #edf4fc;
+        font-size: 1.05rem;
+        line-height: 1.65;
+    }
+    .interest-intro > h2, .interest-intro > p, .interest-intro > .interest-audience-kicker,
+    .interest-intro > .interest-group-grid, .interest-intro > .interest-notice {
+        margin-left: clamp(1.25rem, 3vw, 2.1rem);
+        margin-right: clamp(1.25rem, 3vw, 2.1rem);
+    }
+    .interest-intro > h2 { margin-top: 1.6rem; color: #102d50; }
+    .interest-subtitle { color: #52657b; font-size: 1.08rem; }
+    .interest-audience-heading {
+        margin-top: 2rem;
+        margin-bottom: .35rem;
+        color: #102d50;
+        font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+        line-height: 1.2;
+    }
+    .interest-audience-kicker {
+        display: block;
+        margin-bottom: .45rem;
+        color: #9a7010;
+        font-size: .76rem;
+        font-weight: 850;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+    }
+    .interest-audience-intro { max-width: 780px; margin-top: .5rem; }
+    .interest-group-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1rem, 2.2vw, 1.5rem);
+        margin-top: 1.35rem;
+        margin-bottom: 1.7rem;
+    }
+    .interest-group-card {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 1.1rem;
+        min-height: 220px;
+        padding: clamp(1.25rem, 2.5vw, 1.8rem);
+        overflow: hidden;
+        border: 1px solid #d6e1ed;
+        border-top: 5px solid #d9a62e;
+        border-radius: 14px;
+        background: linear-gradient(145deg, #fff 0%, #f2f6fb 100%);
+        box-shadow: 0 9px 24px rgba(10, 31, 57, .08);
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .interest-group-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(10, 31, 57, .13);
+    }
+    .interest-group-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 64px;
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        color: #fff;
+        background: #12375f;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+    }
+    .interest-group-icon svg { width: 34px; height: 34px; }
+    .interest-group-copy { min-width: 0; }
+    .interest-group-card h3 {
+        margin: .15rem 0 .65rem;
+        color: #12375f;
+        font-size: clamp(1.18rem, 2vw, 1.45rem);
+        line-height: 1.2;
+    }
+    .interest-group-card p { margin: 0; color: #42566d; line-height: 1.65; }
+    .interest-group-card .interest-card-tag {
+        display: inline-block;
+        margin-top: 1rem;
+        color: #8b650c;
+        font-size: .78rem;
+        font-weight: 800;
+        letter-spacing: .055em;
+        text-transform: uppercase;
+    }
+    .interest-group-card .interest-card-tag::after { content: " →"; }
+    .interest-notice, .interest-status, .attorney-consent-box, .interest-acknowledgment {
+        padding: 1.1rem 1.25rem;
+        border-radius: 12px;
+    }
+    .interest-notice {
+        margin-top: 1.25rem;
+        background: #edf4fb;
+        border-left: 4px solid #d9a62e;
+    }
+    .interest-notice p, .interest-status p { margin-bottom: 0; }
+    .interest-form-section {
+        margin-left: clamp(18px, 3vw, 42px);
+        margin-right: clamp(18px, 3vw, 42px);
+        background: #fff;
+        border: 1px solid #e5eaf0;
+        box-shadow: 0 10px 28px rgba(10, 31, 57, .06);
+    }
+    .interest-form-section > h2, .interest-privacy h2 { color: #12375f; }
+    .interest-status {
+        margin: 1.25rem 0 1.5rem;
+        background: #fff7e2;
+        border: 1px solid #f0d68d;
+    }
+    .form-fieldset {
+        margin: 1.5rem 0;
+        padding: 1.2rem;
+        border: 1px solid #dce5ef;
+        border-radius: 12px;
+        background: #f8fafc;
+    }
+    .form-fieldset legend { padding: 0 .45rem; font-weight: 750; color: #15395f; }
+    .form-field { margin: 1.1rem 0; }
+    .form-field label { display: block; margin-bottom: .45rem; font-weight: 650; color: #243d58; }
+    .form-field input[type="text"], .form-field input[type="email"], .form-field input[type="tel"],
+    .form-field textarea {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        padding: .8rem .9rem;
+        border: 1px solid #cbd6e2;
+        border-radius: 8px;
+        background: #fff;
+        font: inherit;
+    }
+    .form-field input:focus, .form-field textarea:focus {
+        outline: 3px solid rgba(36, 110, 177, .2);
+        border-color: #246eb1;
+    }
+    .field-help { color: #617187; font-size: .93rem; }
+    .checkbox-option { display: flex; align-items: flex-start; gap: .65rem; margin: .75rem 0; line-height: 1.5; }
+    .checkbox-option input { margin-top: .35rem; flex: 0 0 auto; }
+    .attorney-consent-box { margin: 1.5rem 0; background: #edf4fb; border: 1px solid #cbdced; }
+    .interest-acknowledgment { margin: 1.5rem 0; background: #f5f7fa; border: 1px solid #e0e6ed; }
+    .interest-acknowledgment h3, .attorney-consent-box h3 { margin-top: 0; color: #15395f; }
+    .interest-submit-area { margin-top: 1.5rem; text-align: left; }
+    .interest-submit-button { opacity: .65; cursor: not-allowed; }
+    .interest-privacy {
+        margin-left: clamp(18px, 3vw, 42px);
+        margin-right: clamp(18px, 3vw, 42px);
+        background: #102b4b;
+        color: #eaf1f8;
+    }
+    .interest-privacy h2 { color: #fff; }
+    .interest-privacy a { color: #ffd166; }
+    .interest-back-link { margin: 1rem clamp(18px, 3vw, 42px) 2rem; }
+    .required { color: #b42318; }
+    @media (max-width: 700px) {
+        .interest-form-section, .interest-privacy { margin-left: 14px; margin-right: 14px; }
+        .interest-back-link { margin-left: 14px; margin-right: 14px; }
+        .interest-hero-art { min-height: 360px; }
+        .interest-hero-art::after { background: linear-gradient(90deg, rgba(5,25,49,.92), rgba(5,25,49,.62)); }
+        .interest-group-grid { grid-template-columns: 1fr; }
+        .interest-group-card { min-height: 0; }
+    }
+    @media (max-width: 440px) {
+        .interest-group-card { gap: .85rem; padding: 1.1rem; }
+        .interest-group-icon { flex-basis: 52px; width: 52px; height: 52px; border-radius: 13px; }
+        .interest-group-icon svg { width: 28px; height: 28px; }
+    }
+    </style>
+
 </head>
 
 <body>
@@ -34,18 +264,25 @@
         </div>
     </nav>
 
-    <main class="container">
+    <main class="interest-page">
 
         <!-- Page Introduction -->
         <section class="content-section interest-intro">
 
-            <p class="interest-label">TAKE ACTION</p>
+            <div class="interest-hero-art">
+                <img src="../images/employee-interest-hero.png"
+                     alt="Transit employees standing together beside a light-rail train, with documents symbolizing shared workplace experiences and public accountability.">
+                <div class="interest-hero-copy">
+                    <span class="interest-label">YOUR EXPERIENCE MATTERS</span>
+                    <h2>One Voice Can Raise a Concern. Many Voices Can Reveal a Pattern.</h2>
+                    <p>Help identify whether similar concerns are affecting other employees or members of the public.</p>
+                </div>
+            </div>
 
             <h2>Class Action Interest</h2>
 
             <p class="interest-subtitle">
-                Your experience matters. Let's find out how widespread
-                these problems really are.
+                Share your interest in potential legal initiatives involving workplace treatment, safety, maintenance, and public accessibility.
             </p>
 
             <p>
@@ -56,30 +293,47 @@
                 Regional Transit District (SacRT).
             </p>
 
-            <p>
-                We are exploring potential legal initiatives involving
-                two broad groups:
+            <span class="interest-audience-kicker">Who this is for</span>
+            <h2 class="interest-audience-heading">Two Paths. One Shared Goal.</h2>
+            <p class="interest-audience-intro">
+                We are exploring potential legal initiatives involving two broad groups. Choose the path that best reflects your experience.
             </p>
 
             <div class="interest-group-grid">
 
                 <div class="interest-group-card">
-                    <h3>Employees</h3>
-                    <p>
-                        Employees who have experienced discrimination,
-                        retaliation, disability accommodation problems,
-                        unsafe working conditions, or other workplace
-                        concerns.
-                    </p>
+                    <div class="interest-group-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="7" r="3"></circle>
+                            <path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19"></path>
+                            <path d="M16 4.5a3 3 0 0 1 0 5.8M17 13.2a4.8 4.8 0 0 1 3.5 4.6V19"></path>
+                        </svg>
+                    </div>
+                    <div class="interest-group-copy">
+                        <h3>Current &amp; Former Employees</h3>
+                        <p>
+                            For employees who have experienced discrimination, retaliation, disability accommodation problems, unsafe working conditions, or other workplace concerns.
+                        </p>
+                        <span class="interest-card-tag">Employee experiences</span>
+                    </div>
                 </div>
 
                 <div class="interest-group-card">
-                    <h3>Members of the Public</h3>
-                    <p>
-                        Passengers and members of the public who have
-                        experienced accessibility barriers, unsafe
-                        conditions, or other transit-related problems.
-                    </p>
+                    <div class="interest-group-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="3" width="16" height="15" rx="3"></rect>
+                            <path d="M7 7h10M7 11h10M8 18l-2 3M16 18l2 3"></path>
+                            <circle cx="8" cy="15" r=".7" fill="currentColor" stroke="none"></circle>
+                            <circle cx="16" cy="15" r=".7" fill="currentColor" stroke="none"></circle>
+                        </svg>
+                    </div>
+                    <div class="interest-group-copy">
+                        <h3>Members of the Public</h3>
+                        <p>
+                            For passengers and community members who have experienced accessibility barriers, unsafe conditions, or other transit-related problems.
+                        </p>
+                        <span class="interest-card-tag">Rider &amp; public experiences</span>
+                    </div>
                 </div>
 
             </div>

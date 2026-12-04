@@ -11,125 +11,120 @@
 
     <link rel="stylesheet" href="../css/style.css">
     <style>
-        /* Issues page visual system: designed to match the homepage */
+        /* Issues page: shared Expose SacRT visual language, scoped to this page. */
         .issues-main {
-            background: #F2F4F7;
-            padding: 34px 0 76px;
+            background: #f2f4f7;
+            padding: 0 0 64px;
+            overflow: hidden;
         }
         .issues-main > .container {
-            width: min(1200px, calc(100% - 40px));
+            width: min(1200px, calc(100% - 48px));
+            margin: 0 auto;
         }
         .issues-main .issues-content-section {
             position: relative;
-            margin: 0 0 28px;
-            padding: clamp(28px, 4vw, 48px);
-            border: 1px solid #D9DEE5;
+            margin: 0 0 24px;
+            padding: clamp(26px, 3.5vw, 42px);
+            border: 1px solid #dce2e9;
             border-radius: 16px;
-            background: #FFFFFF;
-            box-shadow: 0 8px 26px rgba(0, 41, 77, 0.055);
-            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(0, 41, 77, .055);
         }
         .issues-main .issues-content-section > h2 {
-            margin: 0 0 22px;
-            color: #003B70;
-            font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+            margin: 0 0 18px;
+            color: #003b70;
+            font-size: clamp(1.45rem, 2.2vw, 2rem);
             font-weight: 850;
             line-height: 1.2;
-            letter-spacing: -0.025em;
+            letter-spacing: -.025em;
         }
         .issues-main .issues-content-section > p,
         .issues-main .issues-content-section > ul {
             max-width: 900px;
             color: #394553;
-            font-size: 1.02rem;
-            line-height: 1.8;
+            font-size: 1rem;
+            line-height: 1.75;
         }
-        .issues-main .issues-content-section > p { margin: 0 0 16px; }
+        .issues-main .issues-content-section > p { margin: 0 0 15px; }
         .issues-main .issues-content-section > p:last-child { margin-bottom: 0; }
         .issues-main .issues-content-section > ul {
-            padding-left: 1.4rem;
-            margin: 12px 0 22px;
+            margin: 10px 0 20px;
+            padding-left: 1.35rem;
         }
-        .issues-main .issues-content-section li { margin-bottom: 9px; padding-left: 3px; }
+        .issues-main .issues-content-section li { margin-bottom: 8px; padding-left: 3px; }
 
-        /* Strong opening panel */
+        /* Edge-to-edge introduction, matching the site's full-width page heroes. */
         .issues-main .issues-content-section:first-child {
-            padding: clamp(32px, 5vw, 58px);
-            color: #FFFFFF;
-            background: linear-gradient(120deg, #00294D 0%, #003B70 65%, #075B91 100%);
+            width: 100vw;
+            max-width: none;
+            margin: 0 calc((100% - 100vw) / 2) 30px;
+            padding: clamp(42px, 6vw, 76px) max(24px, calc((100vw - 1200px) / 2));
+            color: #fff;
             border: 0;
-            border-bottom: 5px solid #D6A62C;
-            box-shadow: 0 14px 34px rgba(0, 41, 77, 0.16);
+            border-radius: 0;
+            border-bottom: 5px solid #d6a62c;
+            background: linear-gradient(110deg, rgba(0, 35, 68, .98) 0%, rgba(0, 59, 112, .94) 56%, rgba(4, 76, 119, .76) 100%), url('../images/about-hero-accountability.png') center 44% / cover no-repeat;
+            box-shadow: 0 14px 32px rgba(0, 41, 77, .13);
         }
         .issues-main .issues-content-section:first-child::before {
             content: "ISSUES • EVIDENCE • ACCOUNTABILITY";
             display: block;
-            margin-bottom: 15px;
-            color: #F0C75E;
+            margin-bottom: 14px;
+            color: #f0c75e;
             font-size: .74rem;
             font-weight: 850;
             letter-spacing: .16em;
         }
         .issues-main .issues-content-section:first-child > h2 {
-            max-width: 760px;
-            color: #FFFFFF;
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin-bottom: 22px;
+            max-width: 800px;
+            margin-bottom: 20px;
+            color: #fff;
+            font-size: clamp(2.15rem, 4vw, 3.25rem);
         }
-        .issues-main .issues-content-section:first-child > p { color: #E5EDF5; max-width: 940px; }
-
-        /* Featured investigation panel */
+        .issues-main .issues-content-section:first-child > p {
+            max-width: 880px;
+            color: #e5edf5;
+            font-size: 1.04rem;
+        }
         .issues-main .maintenance-issues-feature {
-            margin: 0 0 34px;
-            padding: clamp(26px, 4vw, 42px);
-            border: 1px solid #E4D6AE;
-            border-top: 5px solid #D6A62C;
+            margin-bottom: 30px;
+            padding: clamp(24px, 3.4vw, 40px);
+            border: 1px solid #e4d6ae;
+            border-top: 5px solid #d6a62c;
             border-radius: 16px;
-            background: linear-gradient(135deg, #FFFDF7 0%, #FFFFFF 72%);
-            box-shadow: 0 10px 30px rgba(0, 41, 77, 0.08);
+            background: linear-gradient(135deg, #fffdf7 0%, #fff 72%);
+            box-shadow: 0 10px 28px rgba(0, 41, 77, .075);
         }
         .issues-main .maintenance-label {
             display: inline-block;
             margin: 0 0 12px !important;
             padding: 7px 11px;
-            color: #76570C;
-            background: #F8EBC6;
+            color: #76570c;
+            background: #f8ebc6;
             border-radius: 4px;
             font-size: .72rem !important;
             font-weight: 850;
             letter-spacing: .14em;
         }
-        .issues-main .maintenance-issues-feature > h2 { color: #003B70; }
-        .issues-main .maintenance-issues-image-link { border-radius: 10px; overflow: hidden; }
-        .issues-main .maintenance-issues-image { border-radius: 10px; }
-
-        /* Artwork and reading rhythm */
+        .issues-main .maintenance-issues-feature > h2 { color: #003b70; }
+        .issues-main .maintenance-issues-layout {
+            display: grid;
+            grid-template-columns: minmax(260px, .95fr) minmax(0, 1.2fr);
+            gap: clamp(22px, 3vw, 34px);
+            align-items: center;
+        }
+        .issues-main .maintenance-issues-image-link { display: block; overflow: hidden; border-radius: 12px; }
+        .issues-main .maintenance-issues-image { display: block; width: 100%; height: auto; border-radius: 12px; }
+        .issues-main .maintenance-issues-description p { color: #394553; line-height: 1.75; }
         .issues-main .issue-page-artwork {
-            max-width: 880px;
-            margin: 0 0 28px;
-            padding: 10px;
-            border: 1px solid #D9DEE5;
-            border-radius: 12px;
-            background: #F7F9FB;
-            box-shadow: 0 5px 18px rgba(0, 41, 77, 0.07);
-        }
-        .issues-main .issue-page-artwork img {
-            display: block;
-            width: 100%;
-            height: auto;
-            border-radius: 7px;
-        }
-        .issues-main .issues-content-section:nth-of-type(odd):not(:first-child):not(.maintenance-issues-feature) {
-            background: #F8FAFC;
-        }
-        .issues-main .issue-page-artwork {
-            margin: 20px 0 24px;
-            max-width: 760px;
+            max-width: 720px;
+            margin: 18px 0 24px;
+            padding: 8px;
             overflow: hidden;
+            border: 1px solid rgba(0, 59, 112, .14);
             border-radius: 14px;
-            border: 1px solid rgba(0, 59, 112, 0.14);
             background: #eef3f8;
-            box-shadow: 0 8px 22px rgba(0, 35, 70, 0.10);
+            box-shadow: 0 7px 20px rgba(0, 35, 70, .09);
         }
         .issues-main .issue-page-artwork img {
             display: block;
@@ -137,21 +132,67 @@
             height: auto;
             aspect-ratio: 3 / 2;
             object-fit: cover;
+            border-radius: 8px;
         }
-        .issues-main .issues-content-section:last-child {
-            border-top: 4px solid #D6A52D;
-        }
-        .issues-main .issues-content-section:last-child .button { margin-right: 10px; }
-        .issues-main .issues-content-section h3 { color: #003B70; }
-        .issues-main .issues-content-section a:not(.button) { color: #0066A4; }
-        @media (max-width: 700px) {
-            .issues-main { padding: 20px 0 44px; }
+        .issues-main .issues-content-section:nth-of-type(odd):not(:first-child):not(.maintenance-issues-feature) { background: #f9fbfd; }
+        .issues-main .issues-content-section h3 { color: #003b70; }
+        .issues-main .issues-content-section a:not(.button) { color: #0066a4; }
+        .issues-main .issues-content-section:last-child { border-top: 4px solid #d6a52d; }
+        .issues-main .issues-content-section:last-child .button { margin: 8px 10px 0 0; }
+        @media (max-width: 760px) {
+            .issues-main { padding-bottom: 42px; }
             .issues-main > .container { width: min(100% - 28px, 1200px); }
-            .issues-main .issues-content-section { margin-bottom: 18px; padding: 26px 22px; border-radius: 12px; }
-            .issues-main .issues-content-section:first-child { padding: 30px 22px; }
+            .issues-main .issues-content-section { margin-bottom: 18px; padding: 24px 20px; border-radius: 12px; }
+            .issues-main .issues-content-section:first-child {
+                margin-left: calc((100% - 100vw) / 2);
+                padding: 38px 24px;
+            }
+            .issues-main .maintenance-issues-layout { grid-template-columns: 1fr; }
             .issues-main .maintenance-issues-feature { padding: 24px 20px; }
+            .issues-main .issue-page-artwork { max-width: 100%; }
         }
     </style>
+
+    <style>
+      .issues-main{background:#f2f4f7;padding:0 0 44px;overflow:hidden}
+      .issues-main>.container{width:min(1200px,calc(100% - 48px));margin:0 auto}
+      .issues-main .issues-content-section{position:relative;margin:0 0 24px;padding:clamp(24px,3vw,38px);border:1px solid #dce2e9;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(0,41,77,.055)}
+      .issues-main .issues-content-section>h2{margin:0 0 14px;color:#003b70;font-size:clamp(1.45rem,2.2vw,2rem);font-weight:850;line-height:1.2;letter-spacing:-.025em}
+      .issues-main .issues-content-section>p{max-width:900px;color:#394553;font-size:1rem;line-height:1.65;margin:0 0 12px}
+      .issues-main .issues-content-section>p:last-child{margin-bottom:0}
+      .issues-main .issues-content-section:first-child{width:100vw;max-width:none;margin:0 calc((100% - 100vw)/2) 28px;padding:clamp(42px,5vw,66px) max(24px,calc((100vw - 1200px)/2));color:#fff;border:0;border-radius:0;border-bottom:5px solid #d6a62c;background:linear-gradient(110deg,rgba(0,35,68,.98),rgba(0,59,112,.94) 56%,rgba(4,76,119,.76)),url('../images/about-hero-accountability.png') center 44%/cover no-repeat}
+      .issues-main .issues-content-section:first-child:before{content:'ISSUES • EVIDENCE • ACCOUNTABILITY';display:block;margin-bottom:12px;color:#f0c75e;font-size:.74rem;font-weight:850;letter-spacing:.16em}
+      .issues-main .issues-content-section:first-child>h2{max-width:800px;margin-bottom:16px;color:#fff;font-size:clamp(2.15rem,4vw,3.1rem)}
+      .issues-main .issues-content-section:first-child>p{max-width:880px;color:#e5edf5;font-size:1.02rem}
+      .issues-main .maintenance-issues-feature{margin-bottom:32px;padding:clamp(24px,3.2vw,38px);border:1px solid #e4d6ae;border-top:5px solid #d6a62c;border-radius:16px;background:linear-gradient(135deg,#fffdf7,#fff 72%);box-shadow:0 10px 28px rgba(0,41,77,.075)}
+      .issues-main .maintenance-label{display:inline-block;margin:0 0 12px!important;padding:7px 11px;color:#76570c;background:#f8ebc6;border-radius:4px;font-size:.72rem!important;font-weight:850;letter-spacing:.14em}
+      .issues-main .maintenance-issues-feature>h2{color:#003b70}
+      .issues-main .maintenance-issues-layout{display:grid;grid-template-columns:minmax(260px,.95fr) minmax(0,1.2fr);gap:clamp(22px,3vw,34px);align-items:center}
+      .issues-main .maintenance-issues-image-link{display:block;overflow:hidden;border-radius:12px}
+      .issues-main .maintenance-issues-image{display:block;width:100%;height:auto;border-radius:12px}
+      .issues-main .maintenance-issues-description p{color:#394553;line-height:1.7}
+      .issue-directory-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 16px}
+      .issue-directory-heading h2{margin:0;color:#003b70;font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.2}
+      .issue-directory-heading p{max-width:470px;margin:0;color:#586575;line-height:1.55;font-size:.94rem}
+      .issue-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:28px}
+      .issue-card{display:grid;grid-template-columns: minmax(115px,.72fr) minmax(0,1.28fr);gap:18px;align-items:center;padding:18px;border:1px solid #dce2e9;border-radius:14px;background:#fff;box-shadow:0 5px 16px rgba(0,41,77,.045);min-width:0}
+      .issue-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;background:#edf2f7}
+      .issue-card h3{margin:0 0 8px;color:#003b70;font-size:1.08rem;line-height:1.25}
+      .issue-card p{margin:0;color:#465363;font-size:.91rem;line-height:1.55}
+      .issue-card .issue-card-note{display:inline-block;margin-top:10px;color:#8a6811;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+      .issues-method-note{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin:0 0 18px;padding:22px 26px;border-radius:14px;background:#e8eef4;border-left:4px solid #0b5b8d}
+      .issues-method-icon{font-size:1.7rem;line-height:1}
+      .issues-method-note h2{margin:0 0 8px;color:#003b70;font-size:1.25rem}
+      .issues-method-note p{margin:0;color:#394553;line-height:1.6;font-size:.94rem}
+      .issues-share-compact{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0;padding:24px 28px;border:1px solid #e4d6ae;border-top:4px solid #d6a62c;border-radius:14px;background:#fffdf7}
+      .issues-share-compact h2{margin:0 0 7px;color:#003b70;font-size:1.4rem}
+      .issues-share-compact p{margin:0;color:#465363;line-height:1.55;max-width:700px;font-size:.94rem}
+      .issues-share-actions{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+      @media(max-width:900px){.issue-card{grid-template-columns:110px minmax(0,1fr);gap:14px}.issues-share-compact{align-items:flex-start;flex-direction:column}}
+      @media(max-width:650px){.issues-main>.container{width:min(100% - 28px,1200px)}.issues-main .issues-content-section{padding:24px 20px;border-radius:12px}.issues-main .issues-content-section:first-child{margin-left:calc((100% - 100vw)/2);padding:36px 24px}.issues-main .maintenance-issues-layout{grid-template-columns:1fr}.issue-directory-heading{display:block}.issue-directory-heading p{margin-top:8px}.issue-card-grid{grid-template-columns:1fr;gap:12px}.issue-card{grid-template-columns:108px minmax(0,1fr);padding:14px}.issues-method-note{padding:18px}.issues-share-compact{padding:20px}.issues-share-actions{width:100%}}
+      @media(max-width:390px){.issue-card{grid-template-columns:1fr}.issue-card img{max-height:180px}}
+    </style>
+
 </head>
 
 <body>
@@ -180,9 +221,7 @@
     </nav>
 
     <!-- MAIN CONTENT -->
-    <main class="home-main issues-main">
-        <div class="container">
-
+    <main class="home-main issues-main"><div class="container">
         <!-- INTRODUCTION -->
         <section class="home-section issues-content-section">
             <h2>Issues Under Examination</h2>
@@ -203,6 +242,7 @@
             </p>
         </section>
 
+        
         <!-- FEATURED MAINTENANCE INVESTIGATION -->
         <section class="home-section issues-content-section maintenance-issues-feature">
 
@@ -218,7 +258,7 @@
                     aria-label="View The Sac RT Maintenance Dumpster Fire investigation"
                 >
                     <img
-                        src="../images/maintenance-dumpster-fire.png"
+                        src="../images/maintenance-page.png"
                         alt="Satirical illustration highlighting concerns about transit equipment maintenance and employee safety."
                         class="maintenance-issues-image"
                         loading="lazy"
@@ -252,492 +292,24 @@
 
         </section>
 
-        <!-- 1. WORKPLACE DISCRIMINATION -->
-        <section class="home-section issues-content-section">
-
-            <h2>1. Workplace Discrimination</h2>
-
-            <figure class="issue-page-artwork">
-                <img
-                    src="../images/fair-treatment-page.png"
-                    alt="Illustration satirizing workplace complaints being dismissed or redirected to a fictional Gaslighting Department."
-                    loading="lazy"
-                >
-            </figure>
-
-            <p>
-                Employees should be treated fairly and evaluated
-                according to legitimate, consistently applied standards.
-                Concerns arise when employees believe that they have
-                been treated differently because of a protected
-                characteristic or because they exercised a legally
-                protected right.
-            </p>
-
-            <p>Areas that may warrant examination include:</p>
-
-            <ul>
-                <li>
-                    Allegations of unequal treatment in the workplace.
-                </li>
-                <li>
-                    Differences in the application of workplace rules.
-                </li>
-                <li>
-                    Disparities in access to assignments, opportunities,
-                    or workplace resources.
-                </li>
-                <li>
-                    How discrimination complaints are received and
-                    investigated.
-                </li>
-                <li>
-                    Whether documented decisions are supported by
-                    consistent and legitimate explanations.
-                </li>
-            </ul>
-
-            <p>
-                Relevant records may include policies, correspondence,
-                work assignments, performance evaluations, complaint
-                records, and other information that helps establish
-                what occurred.
-            </p>
-
+        
+        <section class="issue-directory" aria-labelledby="issue-directory-title">
+          <div class="issue-directory-heading"><h2 id="issue-directory-title">Issues Under Examination</h2><p>Explore the areas this project is being developed to document. Dedicated pages can provide deeper detail as the project grows.</p></div>
+          <div class="issue-card-grid">
+            <article class="issue-card"><img src="../images/fair-treatment-page.png" alt="" loading="lazy"><div><h3>Workplace Discrimination</h3><p>Examining concerns about unequal treatment, inconsistent rules, and whether workplace decisions are supported by legitimate explanations.</p><span class="issue-card-note">Detailed coverage planned</span></div></article>
+            <article class="issue-card"><img src="../images/retaliation-page.png" alt="" loading="lazy"><div><h3>Retaliation Against Employees Who Speak Up</h3><p>Looking at concerns that scrutiny, discipline, schedule changes, or exclusion may follow protected complaints or safety reports.</p><span class="issue-card-note">Detailed coverage planned</span></div></article>
+            <article class="issue-card"><img src="../images/disability-rights-page.png" alt="" loading="lazy"><div><h3>Disability Accommodations and Equal Treatment</h3><p>Examining how accommodation requests are handled, implemented, and addressed when workplace needs or duties create barriers.</p><span class="issue-card-note">Detailed coverage planned</span></div></article>
+            <article class="issue-card"><img src="../images/safety-concerns-page.png" alt="" loading="lazy"><div><h3>Workplace Safety and Incident Reporting</h3><p>Looking at reported hazards, incident documentation, equipment concerns, and how employees are treated after raising safety issues.</p><span class="issue-card-note">Detailed coverage planned</span></div></article>
+            <article class="issue-card"><img src="../images/public-accessibility-page.png" alt="" loading="lazy"><div><h3>Public Accessibility and Disability Rights</h3><p>Highlighting barriers that may affect passengers with disabilities and access to reliable, usable public transportation.</p><span class="issue-card-note">Detailed coverage planned</span></div></article>
+            <article class="issue-card"><img src="../images/accountability-page.png" alt="" loading="lazy"><div><h3>Complaint Handling and Institutional Accountability</h3><p>Examining whether complaints receive meaningful consideration and whether explanations align with available records.</p><span class="issue-card-note">Detailed coverage planned</span></div></article>
+            <article class="issue-card"><img src="../images/pattern-reports-page.png" alt="" loading="lazy"><div><h3>Patterns Across Multiple Reports</h3><p>Considering whether independent reports share recurring themes, while keeping allegations and verified findings distinct.</p><span class="issue-card-note">Detailed coverage planned</span></div></article>
+            <article class="issue-card"><img src="../images/maintenance-page.png" alt="" loading="lazy"><div><h3>The Sac RT Maintenance Dumpster Fire</h3><p>Documenting reported equipment, vehicle, cleanliness, and maintenance concerns affecting employees and the riding public.</p><a class="issue-card-note" href="maintenance-dumpster-fire.html" style="text-decoration:none">Explore featured investigation &rarr;</a></div></article>
+          </div>
         </section>
+        <section class="issues-method-note" aria-labelledby="evaluation-title"><div class="issues-method-icon" aria-hidden="true">▤</div><div><h2 id="evaluation-title">How Information Will Be Evaluated</h2><p>Personal accounts, allegations, supporting records, corroborated information, and official findings are not interchangeable. The project intends to distinguish them clearly and consider the limits of the available evidence before drawing conclusions.</p></div></section>
+        <section class="issues-share-compact"><div><h2>Have Information to Share?</h2><p>Employees, former employees, passengers, and members of the public can learn more about participation. Submission features are still being developed; please do not send sensitive personal information through an unapproved or unsecured form.</p></div><div class="issues-share-actions"><a class="button" href="whistleblowers.html">Whistleblower Information</a><a class="button" href="take-action.html">Take Action</a></div></section>
 
-        <!-- 2. RETALIATION -->
-        <section class="home-section issues-content-section">
-
-            <h2>2. Retaliation Against Employees Who Speak Up</h2>
-
-            <figure class="issue-page-artwork">
-                <img
-                    src="../images/retaliation-page.png"
-                    alt="Illustration of an employee facing pressure after raising workplace concerns."
-                    loading="lazy"
-                >
-            </figure>
-
-            <p>
-                Employees may raise concerns about discrimination,
-                workplace safety, disability accommodations, or other
-                matters protected by law. Retaliation concerns arise
-                when an employee believes that adverse treatment
-                followed a complaint or other protected activity.
-            </p>
-
-            <p>Potential areas of examination include:</p>
-
-            <ul>
-                <li>
-                    Increased scrutiny following a complaint.
-                </li>
-                <li>
-                    Repeated investigations, reviews, or disciplinary
-                    attention that an employee believes is retaliatory.
-                </li>
-                <li>
-                    Changes to assignments, schedules, or opportunities
-                    after protected activity.
-                </li>
-                <li>
-                    Exclusion from workplace communications or
-                    opportunities.
-                </li>
-                <li>
-                    Threats of discipline or other adverse treatment
-                    associated with raising concerns.
-                </li>
-                <li>
-                    Whether management explanations are consistent
-                    with available records and comparable situations.
-                </li>
-            </ul>
-
-            <p>
-                Timing can be relevant when examining a retaliation
-                allegation, but timing alone does not establish
-                retaliation. A careful assessment requires consideration
-                of the surrounding circumstances and available evidence.
-            </p>
-
-        </section>
-
-        <!-- 3. DISABILITY ACCOMMODATIONS -->
-        <section class="home-section issues-content-section">
-
-            <h2>3. Disability Accommodations and Equal Treatment</h2>
-
-            <figure class="issue-page-artwork">
-                <img
-                    src="../images/disability-rights-page.png"
-                    alt="Illustration highlighting barriers to disability rights and equal access in public transportation."
-                    loading="lazy"
-                >
-            </figure>
-
-            <p>
-                Employees with disabilities may need reasonable
-                accommodations to perform their jobs or participate
-                equally in the workplace. Concerns may arise when
-                accommodation requests are delayed, improperly handled,
-                inconsistently implemented, or followed by alleged
-                adverse treatment.
-            </p>
-
-            <p>Areas that may warrant examination include:</p>
-
-            <ul>
-                <li>
-                    How accommodation requests are processed.
-                </li>
-                <li>
-                    Whether agreed-upon accommodations are implemented
-                    consistently.
-                </li>
-                <li>
-                    How management responds when an accommodation
-                    creates operational challenges.
-                </li>
-                <li>
-                    Whether employees experience adverse treatment
-                    after requesting accommodations.
-                </li>
-                <li>
-                    Whether accommodation-related information is
-                    handled appropriately.
-                </li>
-            </ul>
-
-            <p>
-                Documentation may include accommodation correspondence,
-                written decisions, relevant policies, work assignments,
-                and records showing how an accommodation was implemented.
-            </p>
-
-            <p>
-                Medical information is particularly sensitive and should
-                not be submitted through an unapproved or unsecured
-                website form.
-            </p>
-
-        </section>
-
-        <!-- 4. WORKPLACE SAFETY -->
-        <section class="home-section issues-content-section">
-
-            <h2>4. Workplace Safety and Incident Reporting</h2>
-
-            <figure class="issue-page-artwork">
-                <img
-                    src="../images/safety-concerns-page.png"
-                    alt="Satirical illustration questioning whether reported transit vehicle problems receive adequate attention."
-                    loading="lazy"
-                >
-            </figure>
-
-            <p>
-                Safe public transportation depends on effective
-                operational procedures, appropriate training,
-                reliable equipment, and serious consideration of
-                reported hazards.
-            </p>
-
-            <p>Potential areas of examination include:</p>
-
-            <ul>
-                <li>
-                    Responses to reported safety concerns.
-                </li>
-                <li>
-                    Incident documentation and investigation practices.
-                </li>
-                <li>
-                    Employee concerns about unsafe working conditions.
-                </li>
-                <li>
-                    Whether safety procedures are applied consistently.
-                </li>
-                <li>
-                    How employees are treated after reporting hazards
-                    or participating in safety investigations.
-                </li>
-                <li>
-                    Whether records accurately reflect the reported
-                    incident and the employee's account.
-                </li>
-            </ul>
-
-            <p>
-                Safety-related allegations should be evaluated using
-                the available records, applicable procedures, and
-                relevant firsthand accounts. Personal accounts,
-                documented evidence, and official findings should
-                be identified separately.
-            </p>
-
-        </section>
-
-        <!-- 5. PUBLIC ACCESSIBILITY -->
-        <section class="home-section issues-content-section">
-
-            <h2>5. Public Accessibility and Disability Rights</h2>
-
-            <figure class="issue-page-artwork">
-                <img
-                    src="../images/public-accessibility-page.png"
-                    alt="Illustration highlighting public transit accessibility and disability rights."
-                    loading="lazy"
-                >
-            </figure>
-
-            <p>
-                Public transit plays an important role in helping
-                people reach employment, medical appointments,
-                education, and essential services. Accessibility
-                barriers can have significant consequences for
-                passengers with disabilities.
-            </p>
-
-            <p>Potential areas of examination include:</p>
-
-            <ul>
-                <li>
-                    Accessibility barriers involving transit vehicles
-                    or facilities.
-                </li>
-                <li>
-                    Concerns involving boarding, alighting, or mobility
-                    device access.
-                </li>
-                <li>
-                    Accessibility-related service disruptions.
-                </li>
-                <li>
-                    Responses to passenger accessibility complaints.
-                </li>
-                <li>
-                    Whether applicable accessibility requirements and
-                    established procedures are followed.
-                </li>
-                <li>
-                    Recurring concerns reported by multiple passengers.
-                </li>
-            </ul>
-
-            <p>
-                Useful information may include the general location,
-                date and time of an incident, the service involved,
-                a description of the accessibility barrier, and any
-                complaint reference number.
-            </p>
-
-            <p>
-                Passengers should avoid posting personal medical
-                information, payment details, or other sensitive
-                identifying information publicly.
-            </p>
-
-        </section>
-
-        <!-- 6. INSTITUTIONAL ACCOUNTABILITY -->
-        <section class="home-section issues-content-section">
-
-            <h2>6. Complaint Handling and Institutional Accountability</h2>
-
-            <figure class="issue-page-artwork">
-                <img
-                    src="../images/accountability-page.png"
-                    alt="Satirical illustration contrasting leadership recognition with a checklist of unresolved organizational concerns."
-                    loading="lazy"
-                >
-            </figure>
-
-            <p>
-                The way an organization responds to complaints can
-                be as important as the original concern. Fair and
-                effective complaint handling requires appropriate
-                consideration of the information provided and
-                consistent application of relevant procedures.
-            </p>
-
-            <p>Areas that may warrant examination include:</p>
-
-            <ul>
-                <li>
-                    Whether complaints receive a meaningful response.
-                </li>
-                <li>
-                    Whether relevant records are considered.
-                </li>
-                <li>
-                    Whether the handling of similar complaints
-                    appears consistent.
-                </li>
-                <li>
-                    Whether written explanations align with available
-                    documentation.
-                </li>
-                <li>
-                    Whether employees or members of the public can
-                    understand how a concern was addressed.
-                </li>
-                <li>
-                    Whether recurring problems suggest a need for
-                    procedural or organizational changes.
-                </li>
-            </ul>
-
-            <p>
-                A complaint's outcome does not, by itself, establish
-                whether the original concern was valid or invalid.
-                The underlying evidence and investigative process
-                may also be relevant.
-            </p>
-
-        </section>
-
-        <!-- 7. PATTERNS ACROSS REPORTS -->
-        <section class="home-section issues-content-section">
-
-            <h2>7. Patterns Across Multiple Reports</h2>
-
-            <figure class="issue-page-artwork">
-                <img
-                    src="../images/pattern-reports-page.png"
-                    alt="Illustration of multiple transit-related reports connected by a recurring pattern."
-                    loading="lazy"
-                >
-            </figure>
-
-            <p>
-                A single report may describe an isolated event.
-                Multiple independent reports involving similar
-                circumstances may help identify a broader concern
-                that warrants closer examination.
-            </p>
-
-            <p>
-                Expose SacRT intends to look for recurring themes
-                while taking care not to treat the number of reports
-                as proof that an allegation is true.
-            </p>
-
-            <p>
-                Where appropriate, reports may be compared by general
-                issue, timeframe, department, location, or type of
-                experience. Personal information should be protected
-                to the extent reasonably possible, and identifying
-                details should not be published without the required
-                authorization.
-            </p>
-
-        </section>
-
-        <!-- HOW INFORMATION WILL BE EVALUATED -->
-        <section class="home-section issues-content-section">
-
-            <h2>How Information Will Be Evaluated</h2>
-
-            <figure class="issue-page-artwork">
-                <img
-                    src="../images/information-evaluation-page.png"
-                    alt="Illustration of a reviewer carefully examining documents and evidence."
-                    loading="lazy"
-                >
-            </figure>
-
-            <p>
-                To maintain credibility, the project intends to
-                distinguish between the following categories:
-            </p>
-
-            <ul>
-                <li>
-                    <strong>Personal account:</strong>
-                    A person's description of what they experienced
-                    or observed.
-                </li>
-
-                <li>
-                    <strong>Allegation:</strong>
-                    A claim that an event, action, or violation occurred
-                    but has not necessarily been independently verified.
-                </li>
-
-                <li>
-                    <strong>Supporting documentation:</strong>
-                    Records that may help establish the circumstances
-                    surrounding an allegation.
-                </li>
-
-                <li>
-                    <strong>Corroborated information:</strong>
-                    Information supported by additional independent
-                    accounts or records.
-                </li>
-
-                <li>
-                    <strong>Official finding:</strong>
-                    A conclusion issued by an identified agency,
-                    investigator, court, or other authorized body.
-                </li>
-            </ul>
-
-            <p>
-                These categories are not interchangeable. The strength
-                of the available evidence, any relevant response from
-                the parties involved, and the limits of the information
-                should be considered before drawing conclusions.
-            </p>
-
-        </section>
-
-        <!-- SHARE INFORMATION -->
-        <section class="home-section issues-content-section">
-
-            <h2>Have Information to Share?</h2>
-
-            <figure class="issue-page-artwork">
-                <img
-                    src="../images/information-share-page.png"
-                    alt="Illustration of a secure way to share information using a message, notebook, and locked box."
-                    loading="lazy"
-                >
-            </figure>
-
-            <p>
-                If you are an employee, former employee, passenger,
-                or member of the public with relevant information,
-                you can review the project's reporting and participation
-                pages.
-            </p>
-
-            <p>
-                The submission features are still being developed.
-                The current pages do not transmit or store submissions.
-                Please do not send sensitive personal information
-                until an appropriate submission process is available
-                and its privacy practices have been explained.
-            </p>
-
-            <p>
-                <a class="button" href="whistleblowers.html">
-                    Whistleblower Information
-                </a>
-            </p>
-
-            <p>
-                <a class="button" href="take-action.html">
-                    Explore Proposed Initiatives
-                </a>
-            </p>
-
-        </section>
-        </div>
-    </main>
-
+        </div></main>
     <!-- SITE FOOTER -->
     <footer class="site-footer">
         <div class="container footer-inner">

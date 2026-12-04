@@ -1,338 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Explore the purpose, organization, and verification standards for records and supporting documentation published by Expose SacRT.">
-
-    <title>Documentation and Records | Expose SacRT</title>
-
-    <link rel="stylesheet" href="../css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore how Expose SacRT organizes records, evaluates supporting information, and approaches accuracy, context, and privacy.">
+<title>Documentation and Records | Expose SacRT</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.documentation-page{--navy:#082b50;--blue:#14517e;--gold:#f7bd36;--ink:#152b42;--muted:#43556a;color:var(--ink);background:#f3f6f9;width:100%;margin:0;padding:0}.documentation-page *{box-sizing:border-box}.documentation-page .doc-wrap{width:100%;max-width:none;margin:0;padding:0 0 38px}.documentation-page h2,.documentation-page h3{color:var(--navy)}
+.documentation-page .doc-hero{display:grid;grid-template-columns:1.08fr .92fr;background:linear-gradient(120deg,#062646,#104b79);color:#fff;min-height:300px;overflow:hidden}.documentation-page .hero-copy{padding:clamp(25px,4vw,48px);display:flex;flex-direction:column;justify-content:center}.documentation-page .eyebrow{color:var(--gold);font-weight:900;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}.documentation-page .hero-copy h2{font-size:clamp(2.1rem,4vw,3.45rem);line-height:1.04;color:#fff;margin:0 0 15px;letter-spacing:-.03em}.documentation-page .hero-copy h2 span{color:var(--gold)}.documentation-page .hero-copy p{font-size:1.02rem;line-height:1.6;color:#eaf2fa;max-width:650px;margin:0 0 12px}.documentation-page .hero-art{min-height:300px;position:relative}.documentation-page .hero-art img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}.documentation-page .hero-art:before{content:"";position:absolute;inset:0 auto 0 0;width:14%;background:linear-gradient(90deg,#0a3155,transparent)}
+.documentation-page .intro-strip{display:grid;grid-template-columns:52px 1fr;gap:15px;align-items:center;padding:17px clamp(18px,3vw,42px);background:linear-gradient(105deg,#ffedb9,#fffaf0);border-bottom:1px solid #efc75f}.documentation-page .intro-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy);font-size:1.6rem;font-weight:900}.documentation-page .intro-strip strong{display:block;font-size:1.1rem;margin-bottom:4px}.documentation-page .intro-strip p{margin:0;color:#34485c;line-height:1.5;font-size:.94rem}
+.documentation-page .section-heading{padding:0 clamp(18px,3vw,42px);margin:30px 0 14px}.documentation-page .section-heading .eyebrow{color:#8a6500;margin-bottom:6px}.documentation-page .section-heading h2{font-size:clamp(1.65rem,2.7vw,2.2rem);margin:0 0 7px}.documentation-page .section-heading p{max-width:850px;color:#43556a;line-height:1.55;margin:0}.documentation-page .record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 clamp(18px,3vw,42px)}.documentation-page .record-card{background:#fff;border:1px solid #dce4eb;border-radius:13px;overflow:hidden;box-shadow:0 5px 16px #082b500a}.documentation-page .record-card .card-top{height:7px;background:linear-gradient(90deg,#0b3b65,#f7bd36)}.documentation-page .record-card .card-body{padding:18px 19px 20px}.documentation-page .record-icon{width:42px;height:42px;border-radius:11px;background:#edf3f8;display:grid;place-items:center;color:#14517e;font-size:1.35rem;font-weight:900;margin-bottom:12px}.documentation-page .record-card h3{font-size:1.02rem;line-height:1.3;margin:0 0 8px}.documentation-page .record-card p{font-size:.91rem;line-height:1.55;color:#43556a;margin:0}
+.documentation-page .library-panel{margin:26px clamp(18px,3vw,42px) 0;display:grid;grid-template-columns:.75fr 1.25fr;background:#fff;border:1px solid #dce4eb;border-radius:15px;overflow:hidden;box-shadow:0 5px 16px #082b500a}.documentation-page .library-status{background:linear-gradient(145deg,#082b50,#14517e);color:#fff;padding:25px}.documentation-page .status-mark{font-size:2.4rem;color:var(--gold);margin-bottom:12px}.documentation-page .library-status h2{font-size:1.5rem;color:#fff;margin:0 0 9px}.documentation-page .library-status p{font-size:.93rem;line-height:1.55;color:#eaf2fa;margin:0}.documentation-page .library-details{padding:24px}.documentation-page .library-details h3{margin:0 0 12px;font-size:1.2rem}.documentation-page .metadata-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.documentation-page .metadata-item{padding:11px 12px;background:#f3f6f9;border-radius:8px;border-left:3px solid var(--gold)}.documentation-page .metadata-item strong{display:block;font-size:.88rem;color:var(--navy);margin-bottom:3px}.documentation-page .metadata-item span{display:block;font-size:.84rem;line-height:1.4;color:#43556a}
+.documentation-page .principles-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 clamp(18px,3vw,42px)}.documentation-page .principle{background:#fff;border:1px solid #dce4eb;border-radius:12px;padding:19px 20px}.documentation-page .principle h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:9px}.documentation-page .principle h3 span{color:#b08000;font-size:1.25rem}.documentation-page .principle p,.documentation-page .principle li{font-size:.91rem;line-height:1.58;color:#43556a}.documentation-page .principle p{margin:0 0 9px}.documentation-page .principle ul{padding-left:19px;margin:8px 0 0}.documentation-page .principle li{margin-bottom:5px}.documentation-page .notice{background:#fff3d0;border-left:4px solid var(--gold);padding:13px 15px;border-radius:5px;margin-top:12px;color:#34485c;font-size:.9rem;line-height:1.5}
+.documentation-page .action-band{margin:26px clamp(18px,3vw,42px) 0;padding:23px 25px;background:linear-gradient(110deg,#062646,#104b79);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;border-radius:12px}.documentation-page .action-band h2{font-size:1.45rem;color:#fff;margin:0 0 6px}.documentation-page .action-band p{color:#eaf2fa;line-height:1.5;margin:0;max-width:700px;font-size:.93rem}.documentation-page .button-row{display:flex;flex-wrap:wrap;gap:9px;flex-shrink:0}.documentation-page .doc-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--gold);color:#142b43;padding:10px 14px;border-radius:6px;font-size:.88rem;font-weight:850}.documentation-page .doc-button.secondary{background:#fff;color:var(--navy)}
+@media(max-width:850px){.documentation-page .record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.documentation-page .library-panel{grid-template-columns:1fr}.documentation-page .action-band{align-items:flex-start;flex-direction:column}}@media(max-width:620px){.documentation-page .doc-hero{grid-template-columns:1fr}.documentation-page .hero-art{order:-1;min-height:190px;max-height:220px}.documentation-page .hero-art img{min-height:190px}.documentation-page .hero-art:before{display:none}.documentation-page .hero-copy{padding:24px 20px}.documentation-page .intro-strip{grid-template-columns:1fr;padding:17px}.documentation-page .record-grid,.documentation-page .principles-grid{grid-template-columns:1fr}.documentation-page .metadata-grid{grid-template-columns:1fr}.documentation-page .library-details{padding:19px}.documentation-page .action-band{padding:21px 18px;margin-top:20px}.documentation-page .button-row{width:100%}.documentation-page .doc-button{flex:1}}
+</style>
 </head>
-
 <body>
-
-    <header class="site-header">
-    <div class="container">
-        <h1>EXPOSE SACRT</h1>
-
-        <p class="tagline">
-            Accountability. Transparency. Equal Treatment.
-        </p>
-    </div>
-</header>
-
-<nav class="main-navigation" aria-label="Main navigation">
-    <div class="container">
-        <a href="../index.html">Home</a>
-        <a href="issues.html">Issues</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="documentation.html" aria-current="page">Documentation</a>
-        <a href="whistleblowers.html">Whistleblowers</a>
-        <a href="take-action.html">Take Action</a>
-        <a href="about.html">About</a>
-    </div>
-</nav>
-
-    <main class="container">
-
-        <section class="content-section">
-            <h2>Documentation and Records</h2>
-
-            <p>
-                Documentation is an important part of examining
-                workplace concerns, alleged discrimination or
-                retaliation, safety issues, public accessibility,
-                and institutional accountability.
-            </p>
-
-            <p>
-                This section is intended to organize records that
-                help establish timelines, provide context, document
-                communications, and allow readers to evaluate
-                available information.
-            </p>
-
-            <p>
-                Records will be added as they become available
-                and are reviewed for relevance, accuracy, privacy,
-                and suitability for public release.
-            </p>
-        </section>
-
-        <section class="content-section">
-            <h2>Types of Documentation</h2>
-
-            <h3>1. Correspondence and Communications</h3>
-
-            <p>
-                Emails, letters, written responses, and other
-                communications may help establish when concerns
-                were raised, who received them, and how those
-                concerns were addressed.
-            </p>
-
-            <h3>2. Policies and Procedures</h3>
-
-            <p>
-                Applicable policies, workplace rules, operational
-                procedures, and accommodation procedures may
-                provide context for evaluating whether an action
-                was consistent with an established requirement.
-            </p>
-
-            <h3>3. Complaints and Investigations</h3>
-
-            <p>
-                Complaint acknowledgments, investigative
-                correspondence, findings, and official responses
-                may help document the handling of reported concerns.
-            </p>
-
-            <h3>4. Employment and Workplace Records</h3>
-
-            <p>
-                Where appropriate and lawfully publishable,
-                records concerning assignments, evaluations,
-                schedules, discipline, or other employment matters
-                may provide context for reported workplace events.
-            </p>
-
-            <h3>5. Safety and Incident Records</h3>
-
-            <p>
-                Incident reports, safety communications, hazard
-                reports, and relevant procedural records may help
-                establish what was reported and how an incident
-                was handled.
-            </p>
-
-            <h3>6. Accessibility-Related Records</h3>
-
-            <p>
-                Publicly releasable records involving accessibility
-                complaints, service concerns, applicable standards,
-                or official responses may help document issues
-                affecting transit passengers.
-            </p>
-        </section>
-
-        <section class="content-section">
-            <h2>Documentation Library</h2>
-
-            <p>
-                The public documentation library is being developed.
-                No documents are listed here yet.
-            </p>
-
-            <p>
-                When records are added, entries should include
-                enough information for readers to understand
-                what each item is and why it is relevant.
-            </p>
-
-            <ul>
-                <li>
-                    <strong>Record title:</strong>
-                    A clear description of the document.
-                </li>
-
-                <li>
-                    <strong>Date:</strong>
-                    The date the record was created or issued,
-                    if known.
-                </li>
-
-                <li>
-                    <strong>Source:</strong>
-                    Where the record originated, to the extent
-                    appropriate to disclose.
-                </li>
-
-                <li>
-                    <strong>Related issue:</strong>
-                    The subject or event the record concerns.
-                </li>
-
-                <li>
-                    <strong>Record description:</strong>
-                    A neutral summary of its contents and relevance.
-                </li>
-
-                <li>
-                    <strong>Publication status:</strong>
-                    Whether the complete record, a redacted version,
-                    or only a description can be made available.
-                </li>
-            </ul>
-        </section>
-
-        <section class="content-section">
-            <h2>How Records Will Be Evaluated</h2>
-
-            <p>
-                Documents must be considered in context. A record
-                may be authentic but incomplete, a communication
-                may contain disputed statements, and an official
-                document may record an allegation without
-                independently establishing that it occurred.
-            </p>
-
-            <p>
-                Where possible, the project intends to distinguish
-                among the following:
-            </p>
-
-            <ul>
-                <li>
-                    <strong>Original record:</strong>
-                    The original document or a copy obtained from
-                    an identifiable source.
-                </li>
-
-                <li>
-                    <strong>Reported information:</strong>
-                    Information recorded because a person reported
-                    an event or concern.
-                </li>
-
-                <li>
-                    <strong>Corroborating material:</strong>
-                    Additional records or independent accounts
-                    that support particular details.
-                </li>
-
-                <li>
-                    <strong>Disputed information:</strong>
-                    Statements or interpretations for which
-                    material differences remain unresolved.
-                </li>
-
-                <li>
-                    <strong>Official finding:</strong>
-                    A conclusion reached by an identified
-                    investigative agency, court, or other
-                    authorized body.
-                </li>
-            </ul>
-
-            <p>
-                The project will not treat the presence of a
-                document as automatic proof of every allegation
-                associated with it.
-            </p>
-        </section>
-
-        <section class="content-section">
-            <h2>Privacy, Redactions, and Sensitive Information</h2>
-
-            <p>
-                Records may contain personal information, medical
-                details, contact information, employee identifiers,
-                or information concerning people who are not
-                responsible for the issues being examined.
-            </p>
-
-            <p>
-                Before a record is published, the project intends
-                to consider whether identifying information should
-                be removed and whether publication is appropriate.
-            </p>
-
-            <p>
-                Depending on the circumstances, a record may be
-                published in redacted form, described without
-                publishing the underlying document, or withheld
-                from public release.
-            </p>
-
-            <p>
-                Personal accounts and supporting records will not
-                automatically be published merely because someone
-                provides them. Any future publication process
-                must include appropriate authorization and
-                clearly explained consent choices.
-            </p>
-        </section>
-
-        <section class="content-section">
-            <h2>Requesting or Providing Information</h2>
-
-            <p>
-                People who possess relevant records or firsthand
-                information may wish to bring them to the project's
-                attention.
-            </p>
-
-            <p>
-                The submission system is still being developed.
-                The current website does not accept or store
-                document submissions through this page.
-            </p>
-
-            <p>
-                Do not upload or send sensitive records through
-                an unapproved channel. Before any submission
-                system becomes operational, its security,
-                privacy practices, and information-sharing
-                options must be established and explained.
-            </p>
-
-            <p>
-                <a class="button" href="whistleblowers.html">
-                    Whistleblower Information
-                </a>
-            </p>
-
-            <p>
-                <a class="button" href="timeline.html">
-                    View Timeline of Events
-                </a>
-            </p>
-        </section>
-
-        <section class="content-section">
-            <h2>Corrections and Additional Context</h2>
-
-            <p>
-                Accuracy is important to the purpose of this project.
-                If a published record contains a factual error,
-                lacks important context, or is inconsistent with
-                another relevant record, that information may
-                warrant review.
-            </p>
-
-            <p>
-                The project intends to develop a process for
-                evaluating correction requests and additional
-                information. That process has not yet been
-                implemented.
-            </p>
-
-            <p>
-                The goal is to maintain a useful public record
-                while treating disputed information carefully
-                and correcting substantiated errors when identified.
-            </p>
-        </section>
-
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <p>
-                Expose SacRT is an independent public information and
-                documentation project. It is not an official Sacramento
-                Regional Transit District website.
-            </p>
-
-            <p>
-                <a href="privacy.html">Privacy Policy</a> |
-                <a href="about.html">About Expose SacRT</a>
-            </p>
-        </div>
-    </footer>
-
-</body>
-</html>
+<header class="site-header"><div class="container"><h1>EXPOSE SACRT</h1><p class="tagline">Accountability. Transparency. Equal Treatment.</p></div></header>
+<nav class="main-navigation" aria-label="Main navigation"><div class="container"><a href="../index.html">Home</a><a href="issues.html">Issues</a><a href="timeline.html">Timeline</a><a href="documentation.html" aria-current="page">Documentation</a><a href="whistleblowers.html">Whistleblowers</a><a href="take-action.html">Take Action</a><a href="about.html">About</a></div></nav>
+<main class="documentation-page"><div class="doc-wrap">
+<section class="doc-hero"><div class="hero-copy"><p class="eyebrow">THE RECORD BEHIND THE STORY</p><h2>Documentation.<br><span>Context. Evidence.</span></h2><p>Records can help explain what was reported, when concerns were raised, and how they were addressed. This page outlines how Expose SacRT intends to organize information and present it responsibly.</p></div><div class="hero-art"><img src="../images/about-evidence.png" alt="Illustration representing organized transit records and supporting evidence"></div></section>
+<section class="intro-strip"><div class="intro-icon" aria-hidden="true">▤</div><div><strong>A document is a piece of the story—not automatically the whole story.</strong><p>Records will be considered alongside their source, context, completeness, and any relevant information that supports or disputes their contents.</p></div></section>
+<div class="section-heading"><p class="eyebrow">WHAT MAY BE INCLUDED</p><h2>Types of Documentation</h2><p>As relevant material becomes available and is reviewed for accuracy, privacy, and suitability for public release, the library may include:</p></div>
+<section class="record-grid">
+<article class="record-card"><div class="card-top"></div><div class="card-body"><div class="record-icon" aria-hidden="true">✉</div><h3>Correspondence &amp; Communications</h3><p>Emails, letters, written responses, and other communications that help establish when concerns were raised and how they were handled.</p></div></article>
+<article class="record-card"><div class="card-top"></div><div class="card-body"><div class="record-icon" aria-hidden="true">§</div><h3>Policies &amp; Procedures</h3><p>Applicable policies, operational rules, and accommodation procedures that provide context for evaluating reported events.</p></div></article>
+<article class="record-card"><div class="card-top"></div><div class="card-body"><div class="record-icon" aria-hidden="true">⚖</div><h3>Complaints &amp; Investigations</h3><p>Complaint acknowledgments, investigative correspondence, findings, and official responses concerning reported issues.</p></div></article>
+<article class="record-card"><div class="card-top"></div><div class="card-body"><div class="record-icon" aria-hidden="true">▣</div><h3>Employment &amp; Workplace Records</h3><p>Relevant assignment, schedule, evaluation, discipline, or other employment records where appropriate for publication.</p></div></article>
+<article class="record-card"><div class="card-top"></div><div class="card-body"><div class="record-icon" aria-hidden="true">⚠</div><h3>Safety &amp; Incident Records</h3><p>Incident reports, hazard reports, safety communications, and procedural records that help document what was reported and what followed.</p></div></article>
+<article class="record-card"><div class="card-top"></div><div class="card-body"><div class="record-icon" aria-hidden="true">♿</div><h3>Accessibility &amp; Rider Concerns</h3><p>Publicly releasable accessibility complaints, service concerns, applicable standards, and official responses affecting transit passengers.</p></div></article>
+</section>
+<section class="library-panel"><div class="library-status"><div class="status-mark" aria-hidden="true">▤</div><h2>Documentation Library</h2><p>The public library is still being developed. No records are currently listed on this page. Items may be added after review and preparation for appropriate public release.</p></div><div class="library-details"><h3>What each entry should tell you</h3><div class="metadata-grid"><div class="metadata-item"><strong>Record title</strong><span>A clear description of the item.</span></div><div class="metadata-item"><strong>Date</strong><span>When it was created or issued, if known.</span></div><div class="metadata-item"><strong>Source</strong><span>Where it originated, to the extent appropriate to disclose.</span></div><div class="metadata-item"><strong>Related issue</strong><span>The subject, event, or concern it addresses.</span></div><div class="metadata-item"><strong>Record description</strong><span>A neutral summary of its contents and relevance.</span></div><div class="metadata-item"><strong>Publication status</strong><span>Full record, redacted record, summary only, or withheld.</span></div></div></div></section>
+<div class="section-heading"><p class="eyebrow">HOW INFORMATION IS PRESENTED</p><h2>Accuracy, Context &amp; Privacy</h2><p>The goal is to make information useful without overstating what a record proves or exposing people unnecessarily.</p></div>
+<section class="principles-grid">
+<article class="principle"><h3><span>01</span> Distinguish evidence from conclusions</h3><p>Where possible, the project will distinguish among:</p><ul><li><strong>Original records:</strong> documents or copies obtained from an identifiable source.</li><li><strong>Reported information:</strong> information recorded because someone described an event or concern.</li><li><strong>Corroborating material:</strong> additional records or independent accounts supporting particular details.</li><li><strong>Disputed information:</strong> statements or interpretations where material differences remain unresolved.</li><li><strong>Official findings:</strong> conclusions issued by an identified authorized body.</li></ul><p>A document may be authentic yet incomplete. An official record may document an allegation without independently proving it occurred.</p></article>
+<article class="principle"><h3><span>02</span> Review privacy before publication</h3><p>Records may contain medical details, contact information, employee identifiers, or information about people who are not responsible for the issues being examined.</p><p>Depending on the circumstances, material may be redacted, described without publishing the underlying document, or withheld from public release.</p><div class="notice"><strong>Consent matters:</strong> A person’s account or supporting records will not automatically be published simply because they were provided. Any future publication process must explain authorization and consent choices.</div></article>
+<article class="principle"><h3><span>03</span> Handle corrections and added context</h3><p>If a published record contains a factual error, lacks important context, or conflicts with another relevant record, it may warrant review.</p><p>A formal process for evaluating correction requests and additional information has not yet been implemented. The aim is to correct substantiated errors and treat unresolved disputes carefully.</p></article>
+<article class="principle"><h3><span>04</span> Share information through approved channels</h3><p>People with relevant records or firsthand information may wish to bring them to the project’s attention, but the submission system is still being developed.</p><p>This page does not accept or store document submissions. Do not send sensitive records through an unapproved channel. Security, privacy practices, and information-sharing options must be established before a submission system becomes operational.</p><div class="notice">Nothing on this page guarantees anonymity, confidentiality, legal representation, or protection from disclosure.</div></article>
+</section>
+<section class="action-band"><div><h2>Explore the record in context</h2><p>Use the timeline to follow reported events in sequence, or learn more about the project’s approach to people who may have relevant information.</p></div><div class="button-row"><a class="doc-button" href="timeline.html">View the Timeline →</a><a class="doc-button secondary" href="whistleblowers.html">Whistleblower Information →</a></div></section>
+</div></main>
+<footer class="site-footer"><div class="container"><p>Expose SacRT is an independent public information and documentation project. It is not an official Sacramento Regional Transit District website.</p><p><a href="privacy.html">Privacy Policy</a> | <a href="about.html">About Expose SacRT</a></p></div></footer>
+</body></html>

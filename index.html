@@ -6,7 +6,70 @@
 
 <title>Expose SacRT | Accountability. Transparency. Equal Treatment.</title>
 
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css">\n<style>
+/* Homepage visual refinement: vibrant artwork and compact, breathable spacing */
+.home-main > section { margin: 0; }
+.home-hero {
+    width: 100%;
+    padding: 34px 0;
+    overflow: hidden;
+}
+.home-hero-inner { gap: 28px; align-items: center; }
+.home-hero-content { max-width: 590px; }
+.home-hero-content h1 { margin: 10px 0 14px; }
+.home-hero-content p { margin-bottom: 12px; }
+.home-hero-artwork {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(0, 20, 45, .28);
+    line-height: 0;
+}
+.home-hero-artwork img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    max-height: 390px;
+    object-fit: cover;
+}
+.hero-artwork-label {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 13px 18px;
+    color: #fff;
+    background: linear-gradient(transparent, rgba(0, 24, 48, .92));
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    line-height: 1.4;
+}
+.home-section { padding: 34px 0; }
+.home-section-heading { margin-bottom: 20px; }
+.home-issue-grid { gap: 18px; }
+.home-issue-card { overflow: hidden; border-radius: 12px; }
+.issue-card-image { display:block; width:100%; height:190px; object-fit:cover; }
+.issue-card-content { padding: 16px 18px 18px; }
+.issue-card-content h3 { margin: 5px 0 8px; }
+.issue-card-content p { margin-bottom: 12px; }
+.home-maintenance { padding: 34px 0; }
+.home-maintenance-inner { gap: 30px; align-items:center; }
+.home-maintenance-image img { display:block; width:100%; height:auto; border-radius:14px; }
+.home-evidence { padding: 34px 0; }
+.home-evidence-heading { margin-bottom: 20px; }
+.home-evidence-grid { gap: 18px; }
+.home-evidence-card { padding: 20px; border-radius:12px; }
+.home-action { padding: 34px 0; }
+@media (max-width: 760px) {
+    .home-hero { padding: 24px 0; }
+    .home-hero-artwork img { min-height: 220px; max-height: 300px; }
+    .home-section, .home-maintenance, .home-evidence, .home-action { padding: 26px 0; }
+    .issue-card-image { height: 210px; }
+}
+</style>
+
 
 </head>
 
@@ -67,39 +130,11 @@
                 </div>
             </div>
 
-            <div class="home-hero-visual" aria-label="Public transportation and accountability">
-                <div class="hero-visual-top">
-                    <span class="hero-visual-line"></span>
-                    <span>SAFETY. DIGNITY. ACCOUNTABILITY.</span>
-                </div>
-
-                <div class="hero-visual-art" aria-hidden="true">
-                    <div class="visual-sun"></div>
-                    <div class="visual-track visual-track-one"></div>
-                    <div class="visual-track visual-track-two"></div>
-
-                    <div class="visual-transit visual-train">
-                        <div class="visual-window"></div>
-                        <div class="visual-window"></div>
-                        <div class="visual-window"></div>
-                        <div class="visual-window"></div>
-                    </div>
-
-                    <div class="visual-transit visual-bus">
-                        <div class="visual-bus-window"></div>
-                        <div class="visual-bus-window"></div>
-                        <div class="visual-bus-window"></div>
-                        <div class="visual-bus-wheel visual-wheel-one"></div>
-                        <div class="visual-bus-wheel visual-wheel-two"></div>
-                    </div>
-
-                    <div class="visual-ground"></div>
-                </div>
-
-                <div class="hero-visual-bottom">
-                    <span>THE PUBLIC DESERVES ANSWERS.</span>
-                    <span class="hero-visual-mark">ES / 01</span>
-                </div>
+            <div class="home-hero-visual home-hero-artwork">
+                <img src="images/about-hero-accountability.png"
+                     alt="Illustrated public transit accountability scene"
+                     fetchpriority="high">
+                <div class="hero-artwork-label">THE PUBLIC DESERVES ANSWERS.</div>
             </div>
 
         </div>
@@ -126,7 +161,7 @@
             <a href="pages/issues.html" class="home-issue-card issue-workplace">
                 <img
                     class="issue-card-image"
-                    src="images/fair-treatment-gaslighting-department.png"
+                    src="images/about-workplace-treatment.png"
                     alt="Satirical illustration of workplace departments being reassigned to a fictional Gaslighting Department."
                     loading="lazy"
                 >
@@ -143,7 +178,7 @@
             <a href="pages/issues.html" class="home-issue-card issue-disability">
                 <img
                     class="issue-card-image"
-                    src="images/disability-rights-paratransit-exclusion.png"
+                    src="images/about-accessibility.png"
                     alt="Satirical illustration questioning unequal access to employee transportation benefits for people who need paratransit."
                     loading="lazy"
                 >
@@ -160,7 +195,7 @@
             <a href="pages/issues.html" class="home-issue-card issue-safety">
                 <img
                     class="issue-card-image"
-                    src="images/safety-concerns-if-it-moves.png"
+                    src="images/about-employee-safety.png"
                     alt="Satirical transit scene depicting vehicle defects, warning lights, and the attitude that a vehicle is acceptable if it can still move."
                     loading="lazy"
                 >
@@ -177,7 +212,7 @@
             <a href="pages/maintenance-dumpster-fire.html" class="home-issue-card issue-maintenance">
                 <img
                     class="issue-card-image"
-                    src="images/maintenance-dumpster-fire-bigger-than-the-dumpster.png"
+                    src="images/about-equipment-maintenance.png"
                     alt="Satirical illustration of a battered transit bus with filthy windows, damaged seats, warning lights, and unresolved maintenance defects."
                     loading="lazy"
                 >
@@ -194,7 +229,7 @@
             <a href="pages/public-accessibility.html" class="home-issue-card issue-accessibility">
                 <img
                     class="issue-card-image"
-                    src="images/public-accessibility-isnt-a-bonus-feature.png"
+                    src="images/about-why-accessibility.png"
                     alt="Satirical illustration contrasting public promises of accessibility with a disabled passenger facing a transit vehicle with an out-of-service wheelchair lift."
                     loading="lazy"
                 >
@@ -211,7 +246,7 @@
             <a href="pages/documentation.html" class="home-issue-card issue-accountability">
                 <img
                     class="issue-card-image"
-                    src="images/accountability-another-award.png"
+                    src="images/about-evidence.png"
                     alt="Satirical illustration contrasting a leadership awards ceremony with unresolved maintenance defects, safety concerns, accessibility issues, and employee complaints."
                     loading="lazy"
                 >
