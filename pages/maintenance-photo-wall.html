@@ -3,284 +3,290 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta
-        name="description"
-        content="The Expose SacRT Maintenance Photo Wall documents reported concerns involving transit equipment condition, cleanliness, deterioration, and mechanical problems."
-    >
-
+    <meta name="description" content="The Expose SacRT Maintenance Photo Wall is being developed to document reported transit equipment condition, cleanliness, deterioration, and mechanical concerns." >
     <title>Maintenance Photo Wall | Expose SacRT</title>
-
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .photo-wall-page {
+            --pw-navy: #00294D;
+            --pw-blue: #064879;
+            --pw-gold: #E2B331;
+            --pw-ink: #172b3c;
+            --pw-muted: #566777;
+            color: var(--pw-ink);
+            padding-bottom: 3.5rem;
+        }
+        .photo-wall-page *, .photo-wall-page *::before, .photo-wall-page *::after { box-sizing: border-box; }
+        .photo-wall-page .pw-container { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+        .photo-wall-page a { text-underline-offset: 3px; }
+        .photo-wall-page .pw-hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(120deg, rgba(0,18,37,.98) 0%, rgba(0,41,77,.97) 53%, rgba(4,57,94,.96) 100%);
+            color: #fff;
+            padding: clamp(27px, 3.2vw, 43px) 0;
+            border-bottom: 4px solid var(--pw-gold);
+            isolation: isolate;
+        }
+        .photo-wall-page .pw-hero::before {
+            content: ""; position: absolute; z-index: -1; inset: 0 0 0 auto; width: 48%;
+            background: repeating-linear-gradient(132deg, transparent 0 34px, rgba(226,179,49,.08) 34px 58px, transparent 58px 92px);
+            clip-path: polygon(24% 0,100% 0,100% 100%,0 100%);
+        }
+        .photo-wall-page .pw-hero-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr);
+            gap: clamp(20px, 3vw, 40px);
+            align-items: center;
+        }
+        .photo-wall-page .pw-eyebrow {
+            display: inline-block;
+            margin: 0 0 13px;
+            color: var(--pw-gold);
+            font-size: .78rem;
+            font-weight: 900;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+        .photo-wall-page .pw-hero h2 {
+            margin: 0 0 13px;
+            color: #fff;
+            font-size: clamp(2.35rem, 4.3vw, 3.65rem);
+            line-height: .98;
+            letter-spacing: -.045em;
+            text-wrap: balance;
+        }
+        .photo-wall-page .pw-hero h2 span { display: block; color: var(--pw-gold); }
+        .photo-wall-page .pw-hero-art { position: relative; min-width: 0; }
+        .photo-wall-page .pw-hero-art::after {
+            content: ""; position: absolute; z-index: -1; left: 7%; right: -3%; bottom: 3%; height: 17%;
+            background: repeating-linear-gradient(125deg, #e2b331 0 18px, #182b3b 18px 36px);
+            transform: skewY(-3deg); opacity: .95;
+        }
+        .photo-wall-page .pw-hero-art img {
+            display: block; width: 100%; height: auto; max-height: 365px; object-fit: contain;
+            filter: drop-shadow(0 16px 22px rgba(0,0,0,.28));
+        }
+        .photo-wall-page .pw-hero-art figcaption { margin: 7px 0 0; color: #c8d8e5; font-size: .76rem; line-height: 1.4; text-align: right; }
+        .photo-wall-page .pw-hero .pw-subtitle {
+            max-width: 640px;
+            margin: 0 0 16px;
+            color: #f4d77b;
+            font-size: clamp(1.15rem, 2vw, 1.5rem);
+            font-weight: 750;
+            line-height: 1.3;
+        }
+        .photo-wall-page .pw-hero-copy > p:not(.pw-subtitle) {
+            max-width: 670px;
+            margin: 0 0 12px;
+            color: #e3edf5;
+            font-size: 1.02rem;
+            line-height: 1.65;
+        }
+        .photo-wall-page .pw-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .photo-wall-page .pw-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 11px 17px;
+            border: 2px solid var(--pw-gold);
+            border-radius: 7px;
+            background: var(--pw-gold);
+            color: #182b3b;
+            font-size: .94rem;
+            font-weight: 850;
+            text-decoration: none;
+            transition: transform .18s ease, background .18s ease;
+        }
+        .photo-wall-page .pw-button:hover { transform: translateY(-2px); }
+        .photo-wall-page .pw-button.secondary { background: transparent; color: #fff; }
+        .photo-wall-page .pw-hero-copy { position: relative; z-index: 1; }
+        .photo-wall-page .pw-section { padding: clamp(36px, 5vw, 58px) 0 0; }
+        .photo-wall-page .pw-section-heading { max-width: 800px; margin: 0 auto 27px; text-align: center; }
+        .photo-wall-page .pw-section-heading .pw-eyebrow { color: #98700b; margin-bottom: 8px; }
+        .photo-wall-page .pw-section h2 { margin: 0 0 10px; color: var(--pw-navy); font-size: clamp(1.8rem, 3.3vw, 2.6rem); line-height: 1.1; letter-spacing: -.025em; }
+        .photo-wall-page .pw-section-heading p { margin: 0; color: var(--pw-muted); font-size: 1rem; line-height: 1.65; }
+        .photo-wall-page .pw-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 17px; }
+        .photo-wall-page .pw-category {
+            position: relative; overflow: hidden; min-width: 0; padding: 0;
+            border: 1px solid #dce5ed; border-top: 4px solid var(--pw-gold); border-radius: 11px;
+            background: #fff; box-shadow: 0 7px 20px rgba(0,41,77,.055);
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .photo-wall-page .pw-category:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,41,77,.1); }
+        .photo-wall-page .pw-category-image {
+            display: block; width: 100%; height: 172px; object-fit: cover;
+            background: #dce5ed; border-bottom: 1px solid #dce5ed;
+        }
+        .photo-wall-page .pw-category-copy { padding: 19px 21px 21px; }
+        .photo-wall-page .pw-category-number { display: block; margin-bottom: 10px; color: #98700b; font-size: .72rem; font-weight: 900; letter-spacing: .12em; }
+        .photo-wall-page .pw-category h3 { margin: 0 0 9px; color: var(--pw-navy); font-size: 1.12rem; line-height: 1.25; }
+        .photo-wall-page .pw-category p { margin: 0; color: #526272; font-size: .94rem; line-height: 1.6; }
+        .photo-wall-page .pw-artwork-note { margin: 15px 0 0; color: #647484; font-size: .82rem; line-height: 1.5; text-align: center; }
+        .photo-wall-page .pw-evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+        .photo-wall-page .pw-evidence-card { padding: 22px; border-radius: 10px; background: #eef3f7; border: 1px solid #dfe7ee; }
+        .photo-wall-page .pw-evidence-card h3 { margin: 0 0 8px; color: var(--pw-navy); font-size: 1.08rem; }
+        .photo-wall-page .pw-evidence-card p { margin: 0; color: #4e5e6c; font-size: .94rem; line-height: 1.65; }
+        .photo-wall-page .pw-notice {
+            display: grid; grid-template-columns: auto 1fr; gap: 17px; align-items: start;
+            margin-top: 25px; padding: 23px 25px; border-left: 5px solid var(--pw-gold);
+            border-radius: 0 10px 10px 0; background: #fff8e5;
+        }
+        .photo-wall-page .pw-notice-mark { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 50%; background: var(--pw-gold); color: var(--pw-navy); font-weight: 900; }
+        .photo-wall-page .pw-notice h3 { margin: 1px 0 6px; color: var(--pw-navy); font-size: 1.08rem; }
+        .photo-wall-page .pw-notice p { margin: 0; color: #4b5660; line-height: 1.65; }
+        .photo-wall-page .pw-submission {
+            display: flex; align-items: center; justify-content: space-between; gap: 28px;
+            padding: clamp(25px, 4vw, 42px); border-radius: 14px;
+            background: var(--pw-navy); color: #fff;
+        }
+        .photo-wall-page .pw-submission h2 { color: #fff; margin-bottom: 9px; }
+        .photo-wall-page .pw-submission p { max-width: 720px; margin: 0; color: #e0eaf2; line-height: 1.7; }
+        .photo-wall-page .pw-submission .pw-button { flex: 0 0 auto; }
+        .photo-wall-page .pw-footer-note { margin: 17px 0 0; color: #667584; font-size: .85rem; line-height: 1.55; }
+        @media (max-width: 900px) {
+            .photo-wall-page .pw-hero-layout { grid-template-columns: minmax(0,1fr) minmax(300px,.9fr); gap: 22px; }
+            .photo-wall-page .pw-category-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+            .photo-wall-page .pw-evidence-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 650px) {
+            .photo-wall-page .pw-container { width: min(100% - 28px, 1160px); }
+            .photo-wall-page .pw-hero-layout { grid-template-columns: 1fr; }
+            .photo-wall-page .pw-hero { padding: 30px 0 34px; }
+            .photo-wall-page .pw-hero-art { margin-top: 8px; }
+            .photo-wall-page .pw-hero-art img { max-height: none; }
+            .photo-wall-page .pw-hero-art figcaption { text-align: left; }
+            .photo-wall-page .pw-category-grid { grid-template-columns: 1fr; }
+            .photo-wall-page .pw-category { min-height: 0; }
+            .photo-wall-page .pw-category-image { height: 190px; }
+            .photo-wall-page .pw-submission { align-items: flex-start; flex-direction: column; }
+            .photo-wall-page .pw-actions { flex-direction: column; }
+            .photo-wall-page .pw-button { width: 100%; }
+            .photo-wall-page .pw-notice { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .photo-wall-page .pw-category, .photo-wall-page .pw-button { transition: none; }
+            .photo-wall-page .pw-category:hover, .photo-wall-page .pw-button:hover { transform: none; }
+        }
+    </style>
 </head>
-
 <body>
+<header class="site-header">
+    <div class="container">
+        <h1>EXPOSE SACRT</h1>
+        <p class="tagline">Accountability. Transparency. Equal Treatment.</p>
+    </div>
+</header>
 
-    <!-- Site Header -->
-    <header class="site-header">
-        <div class="container">
-            <h1>EXPOSE SACRT</h1>
+<nav class="main-navigation" aria-label="Main navigation">
+    <div class="container">
+        <a href="../index.html">Home</a>
+        <a href="issues.html">Issues</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="documentation.html">Documentation</a>
+        <a href="whistleblowers.html">Whistleblowers</a>
+        <a href="take-action.html">Take Action</a>
+        <a href="about.html">About</a>
+    </div>
+</nav>
 
-            <p class="tagline">
-                Accountability. Transparency. Equal Treatment.
-            </p>
-        </div>
-    </header>
-
-    <!-- Main Navigation -->
-    <nav class="main-navigation" aria-label="Main navigation">
-        <div class="container">
-            <a href="../index.html">Home</a>
-            <a href="issues.html">Issues</a>
-            <a href="timeline.html">Timeline</a>
-            <a href="documentation.html">Documentation</a>
-            <a href="whistleblowers.html">Whistleblowers</a>
-            <a href="take-action.html">Take Action</a>
-            <a href="about.html">About</a>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="container">
-
-        <!-- Page Introduction -->
-        <section class="content-section photo-wall-intro">
-
-            <p class="maintenance-label">
-                DOCUMENTING EQUIPMENT CONDITIONS
-            </p>
-
-            <h2>The Maintenance Photo Wall</h2>
-
-            <p class="photo-wall-subtitle">
-                A picture can show what a written complaint cannot.
-            </p>
-
-            <p>
-                Damaged equipment. Worn-out operator seats. Dirty buses.
-                Obstructed visibility. Broken components. Deteriorating
-                vehicles. Recurring mechanical problems.
-            </p>
-
-            <p>
-                Employees are expected to operate and work around transit
-                equipment every day. When that equipment deteriorates,
-                maintenance concerns deserve more than a passing mention
-                or another unanswered complaint.
-            </p>
-
-            <p>
-                This page is being developed to document and display
-                photographs of reported equipment conditions and other
-                maintenance concerns involving Sacramento Regional Transit.
-            </p>
-
-            <div class="photo-wall-notice">
-                <strong>Photo Wall Under Development</strong>
-
-                <p>
-                    The public photo gallery is not yet accepting
-                    submissions. Photographs will be added as they become
-                    available, are reviewed, and are approved for publication.
-                </p>
+<main class="photo-wall-page">
+    <section class="pw-hero">
+        <div class="pw-container pw-hero-layout">
+            <div class="pw-hero-copy">
+                <span class="pw-eyebrow">Documenting Equipment Conditions</span>
+                <h2>The Maintenance <span>Photo Wall</span></h2>
+                <p class="pw-subtitle">A picture can show what a written complaint cannot.</p>
+                <p>Damaged equipment. Worn-out operator seats. Dirty buses. Obstructed visibility. Broken components. Recurring mechanical problems.</p>
+                <p>This project is being developed to document reported conditions and give them the context they need to be understood—not just another complaint that disappears without an answer.</p>
+                <div class="pw-actions">
+                    <a class="pw-button" href="#categories">Explore the Categories ↓</a>
+                    <a class="pw-button secondary" href="maintenance-dumpster-fire.html">Back to the Investigation →</a>
+                </div>
             </div>
-
-        </section>
-
-        <!-- Photo Categories -->
-        <section class="content-section">
-
-            <h2>What We're Documenting</h2>
-
-            <p>
-                The categories below represent the types of conditions
-                this project intends to document. They are categories
-                for future submissions, not claims that a particular
-                photograph or incident has already been verified.
-            </p>
-
-            <div class="photo-category-grid">
-
-                <article class="photo-category">
-                    <div class="photo-category-icon" aria-hidden="true">
-                        01
-                    </div>
-
-                    <h3>Operator Seats and Workstations</h3>
-
-                    <p>
-                        Worn, damaged, unstable, or poorly maintained
-                        seats and operator work areas.
-                    </p>
-                </article>
-
-                <article class="photo-category">
-                    <div class="photo-category-icon" aria-hidden="true">
-                        02
-                    </div>
-
-                    <h3>Cleanliness and Interior Conditions</h3>
-
-                    <p>
-                        Dirty passenger areas, operator compartments,
-                        surfaces, floors, and other interior conditions.
-                    </p>
-                </article>
-
-                <article class="photo-category">
-                    <div class="photo-category-icon" aria-hidden="true">
-                        03
-                    </div>
-
-                    <h3>Windows, Mirrors, and Visibility</h3>
-
-                    <p>
-                        Dirty or damaged windows, mirrors, and other
-                        conditions that may interfere with visibility.
-                    </p>
-                </article>
-
-                <article class="photo-category">
-                    <div class="photo-category-icon" aria-hidden="true">
-                        04
-                    </div>
-
-                    <h3>Broken or Defective Equipment</h3>
-
-                    <p>
-                        Damaged components, malfunctioning equipment,
-                        and defects that may require repair or replacement.
-                    </p>
-                </article>
-
-                <article class="photo-category">
-                    <div class="photo-category-icon" aria-hidden="true">
-                        05
-                    </div>
-
-                    <h3>Train and Mechanical Concerns</h3>
-
-                    <p>
-                        Reported brake faults, recurring mechanical
-                        problems, and other equipment concerns that
-                        warrant documentation and investigation.
-                    </p>
-                </article>
-
-                <article class="photo-category">
-                    <div class="photo-category-icon" aria-hidden="true">
-                        06
-                    </div>
-
-                    <h3>Aging and Deteriorating Vehicles</h3>
-
-                    <p>
-                        Visible deterioration, damaged components,
-                        and conditions that may reflect unresolved
-                        maintenance needs.
-                    </p>
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- Why Documentation Matters -->
-        <section class="content-section">
-
-            <h2>Why Photographic Documentation Matters</h2>
-
-            <p>
-                A photograph can help establish what a condition looked
-                like at a particular time. When accompanied by appropriate
-                context, it may also help identify recurring problems
-                and questions that deserve further investigation.
-            </p>
-
-            <p>
-                But a photograph is only part of the record. Where
-                available and appropriate, documentation may include
-                the date, general equipment identification, a description
-                of the condition, whether the issue was reported, and
-                whether a repair or other response followed.
-            </p>
-
-            <p>
-                The goal is to build a useful public record—not simply
-                to collect disturbing pictures. Evidence should be
-                presented accurately, with enough context for people
-                to understand what it does and does not establish.
-            </p>
-
-        </section>
-
-        <!-- Submission and Privacy -->
-        <section class="content-section photo-submission-section">
-
-            <h2>Have a Photograph That Tells the Story?</h2>
-
-            <p>
-                We intend to provide a way for employees and other
-                individuals to submit photographs and supporting
-                information for review.
-            </p>
-
-            <p>
-                A future submission process will need to address
-                anonymity, privacy, consent, and the risks of identifying
-                employees or exposing confidential information.
-                Submitting a photograph will not automatically authorize
-                its publication.
-            </p>
-
-            <div class="photo-wall-notice">
-                <strong>Secure Submissions Are Not Yet Available</strong>
-
-                <p>
-                    Please do not send sensitive photographs or
-                    confidential records through this page. The secure
-                    submission process is still being developed.
-                </p>
-            </div>
-
-            <a
-                href="maintenance-dumpster-fire.html"
-                class="button"
-            >
-                Return to the Maintenance Investigation &rarr;
-            </a>
-
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-
-            <p>
-                <strong>Expose SacRT</strong>
-            </p>
-
-            <p>
-                Accountability. Transparency. Equal Treatment.
-            </p>
-
-            <p>
-                Information presented on this website should be
-                evaluated in context. Reported concerns, allegations,
-                documented observations, and independently verified
-                findings are not interchangeable.
-            </p>
-
-            <p>
-                <a href="privacy.html">Privacy</a>
-                &nbsp;|&nbsp;
-                <a href="about.html">About Expose SacRT</a>
-            </p>
-
+            <figure class="pw-hero-art">
+                <img src="../images/maintenance-categories/maintenance-photo-wall-hero.jpg" alt="Illustrative collage showing a torn operator seat, a window obscured by dirt and carbon buildup, and worn mechanical components">
+                <figcaption>Illustrative artwork — not photographs of verified SacRT incidents.</figcaption>
+            </figure>
         </div>
-    </footer>
+    </section>
 
+    <section class="pw-section" id="categories">
+        <div class="pw-container">
+            <div class="pw-section-heading">
+                <span class="pw-eyebrow">What We're Looking At</span>
+                <h2>What We’re Documenting</h2>
+                <p>These are planned categories for future submissions—not claims that a specific photograph or incident has already been verified.</p>
+            </div>
+            <div class="pw-category-grid">
+                <article class="pw-category">
+                    <img class="pw-category-image" src="../images/maintenance-categories/category-01-operator-seats.jpg" alt="Illustrative artwork of a transit operator seat with torn upholstery">
+                    <div class="pw-category-copy"><span class="pw-category-number">CATEGORY 01</span><h3>Operator Seats &amp; Workstations</h3><p>Worn, damaged, unstable, or poorly maintained seats and operator work areas.</p></div>
+                </article>
+                <article class="pw-category">
+                    <img class="pw-category-image" src="../images/maintenance-categories/category-02-cleanliness.jpg" alt="Illustrative artwork of litter on a transit vehicle floor">
+                    <div class="pw-category-copy"><span class="pw-category-number">CATEGORY 02</span><h3>Cleanliness &amp; Interior Conditions</h3><p>Dirty passenger areas, operator compartments, surfaces, floors, and other interior conditions.</p></div>
+                </article>
+                <article class="pw-category">
+                    <img class="pw-category-image" src="../images/maintenance-categories/category-03-visibility.jpg" alt="Illustrative artwork showing heavy dirt, carbon buildup, and grime coating a transit vehicle window">
+                    <div class="pw-category-copy"><span class="pw-category-number">CATEGORY 03</span><h3>Windows, Mirrors &amp; Visibility</h3><p>Carbon buildup, dirt, and grime on windows and mirrors that can accumulate when surfaces are not properly cleaned, reducing visibility.</p></div>
+                </article>
+                <article class="pw-category">
+                    <img class="pw-category-image" src="../images/maintenance-categories/category-04-defective-equipment.jpg" alt="Illustrative artwork of a damaged onboard control button">
+                    <div class="pw-category-copy"><span class="pw-category-number">CATEGORY 04</span><h3>Broken or Defective Equipment</h3><p>Damaged components, malfunctioning equipment, and defects that may require repair or replacement.</p></div>
+                </article>
+                <article class="pw-category">
+                    <img class="pw-category-image" src="../images/maintenance-categories/category-05-mechanical-concerns.jpg" alt="Illustrative artwork of transit mechanical components">
+                    <div class="pw-category-copy"><span class="pw-category-number">CATEGORY 05</span><h3>Train &amp; Mechanical Concerns</h3><p>Reported brake faults, recurring mechanical problems, and other concerns that warrant documentation and investigation.</p></div>
+                </article>
+                <article class="pw-category">
+                    <img class="pw-category-image" src="../images/maintenance-categories/category-06-deteriorating-vehicles.jpg" alt="Illustrative artwork of rust and peeling paint on a transit vehicle exterior">
+                    <div class="pw-category-copy"><span class="pw-category-number">CATEGORY 06</span><h3>Aging &amp; Deteriorating Vehicles</h3><p>Visible deterioration, damaged components, and conditions that may reflect unresolved maintenance needs.</p></div>
+                </article>
+            </div>
+            <p class="pw-artwork-note">The images above are illustrative artwork created to represent planned categories. They are not photographs of actual SacRT equipment or verified incidents.</p>
+        </div>
+    </section>
+
+    <section class="pw-section">
+        <div class="pw-container">
+            <div class="pw-section-heading">
+                <span class="pw-eyebrow">More Than a Picture</span>
+                <h2>Context Matters</h2>
+                <p>A useful public record should help people understand what the evidence shows—and what it does not establish.</p>
+            </div>
+            <div class="pw-evidence-grid">
+                <article class="pw-evidence-card"><h3>When and Where</h3><p>Where available and appropriate, a record may include the date and general equipment identification.</p></article>
+                <article class="pw-evidence-card"><h3>What Was Observed</h3><p>A clear description can help distinguish a visible condition from assumptions about its cause.</p></article>
+                <article class="pw-evidence-card"><h3>What Happened Next</h3><p>Where known, the record may note whether the issue was reported and whether a repair or response followed.</p></article>
+            </div>
+            <div class="pw-notice">
+                <span class="pw-notice-mark" aria-hidden="true">!</span>
+                <div><h3>The Public Photo Gallery Is Under Development</h3><p>Photographs will be added only as they become available, are reviewed, and are approved for publication. The categories on this page describe the project's intended scope; they are not evidence that a particular incident has been independently verified.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pw-section">
+        <div class="pw-container">
+            <div class="pw-submission">
+                <div><span class="pw-eyebrow">Future Submissions</span><h2>Have a Photograph That Tells the Story?</h2><p>A future submission process will need to address anonymity, privacy, consent, and the risks of identifying employees or exposing confidential information. Submitting a photograph will not automatically authorize its publication.</p></div>
+                <a class="pw-button" href="maintenance-dumpster-fire.html">Return to the Investigation →</a>
+            </div>
+            <p class="pw-footer-note">Secure submissions are not yet available. Please do not send sensitive photographs or confidential records through this page while the process is being developed.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p><strong>Expose SacRT</strong></p>
+        <p>Accountability. Transparency. Equal Treatment.</p>
+        <p>Information presented on this website should be evaluated in context. Reported concerns, allegations, documented observations, and independently verified findings are not interchangeable.</p>
+        <p><a href="privacy.html">Privacy</a> &nbsp;|&nbsp; <a href="about.html">About Expose SacRT</a></p>
+    </div>
+</footer>
 </body>
 </html>

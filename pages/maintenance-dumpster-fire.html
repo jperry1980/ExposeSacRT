@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="../css/style.css">
     <style>
         .maintenance-page {
+            display: block;
+            width: 100%;
+            max-width: none;
+            margin: 0;
             --maint-navy: #00294D;
             --maint-blue: #003B70;
             --maint-bright-blue: #0066A4;
@@ -21,36 +25,64 @@
         .maintenance-page .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
         .maintenance-page a { text-underline-offset: 3px; }
         .maintenance-page .eyebrow {
-            display: inline-block; margin-bottom: .8rem; color: var(--maint-gold);
-            font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+            display: inline-block; margin-bottom: .45rem; color: var(--maint-gold);
+            font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+        }
+        /* Full-width hero band; only the text inside it uses a centered content width. */
+        .maintenance-page .maintenance-hero-section {
+            display: block;
+            width: 100%;
+            max-width: none;
+            margin: 0 0 3.5rem;
+            padding: 0;
+            background: var(--maint-navy);
         }
         .maintenance-page .maintenance-hero {
-            position: relative; overflow: hidden; margin: 0 auto 3.5rem;
-            border-radius: 20px; background: var(--maint-navy); color: white;
-            box-shadow: 0 18px 45px rgba(0, 31, 60, .18);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            border-radius: 0;
+            background: var(--maint-navy);
+            color: white;
+            box-shadow: none;
         }
-        .maintenance-page .hero-copy { padding: clamp(28px, 5vw, 58px); }
+        .maintenance-page .maintenance-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+            align-items: center;
+            gap: clamp(20px, 2.5vw, 36px);
+            padding: clamp(18px, 2vw, 26px) max(24px, calc((100% - 1160px) / 2));
+        }
+        .maintenance-page .hero-copy {
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+        }
         .maintenance-page .hero-copy h2 {
-            max-width: 850px; margin: 0 0 1rem; color: white;
-            font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.02; letter-spacing: -.035em;
+            max-width: none; margin: 0 0 .55rem; color: white;
+            font-size: clamp(2rem, 3.1vw, 3.15rem); line-height: .99; letter-spacing: -.04em;
         }
         .maintenance-page .hero-copy h3 {
-            max-width: 760px; margin: 0 0 1.25rem; color: #f3d77f;
-            font-size: clamp(1.1rem, 2.3vw, 1.65rem); line-height: 1.35;
+            max-width: none; margin: 0 0 .6rem; color: #f3d77f;
+            font-size: clamp(1rem, 1.35vw, 1.22rem); line-height: 1.22;
         }
-        .maintenance-page .hero-copy p { max-width: 790px; color: #e5edf4; font-size: 1.08rem; line-height: 1.75; }
+        .maintenance-page .hero-copy p { max-width: none; margin: 0 0 .6rem; color: #e5edf4; font-size: 1rem; line-height: 1.42; }
+        .maintenance-page .hero-art { min-width: 0; }
         .maintenance-page .maintenance-hero-image {
-            display: block; width: 100%; max-height: 490px; object-fit: cover;
-            border-top: 4px solid var(--maint-gold);
+            display: block; width: 100%; height: auto; max-height: none; object-fit: contain;
+            border: 0; border-radius: 8px;
         }
         .maintenance-page .hero-image-note {
-            margin: 0; padding: 12px 22px; background: #001e39; color: #d8e2ec;
-            font-size: .84rem; text-align: center;
+            margin: 6px 0 0; padding: 0; background: transparent; color: #d8e2ec;
+            font-size: .72rem; line-height: 1.3; text-align: center;
         }
-        .maintenance-page .maintenance-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.6rem; }
+        .maintenance-page .maintenance-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .85rem; }
         .maintenance-page .maintenance-actions a {
-            display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
-            padding: 12px 19px; border: 2px solid var(--maint-gold); border-radius: 7px;
+            display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+            padding: 9px 12px; border: 2px solid var(--maint-gold); border-radius: 7px; font-size: .9rem;
             background: var(--maint-gold); color: #152638; font-weight: 800; text-decoration: none;
             transition: transform .18s ease, background .18s ease;
         }
@@ -127,12 +159,15 @@
         }
         .maintenance-page .cta-link:hover { background: var(--maint-navy); }
         @media (max-width: 900px) {
+            .maintenance-page .maintenance-hero { grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 24px; padding-left: 24px; padding-right: 24px; }
             .maintenance-page .issue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .maintenance-page .steps { grid-template-columns: repeat(2, 1fr); }
             .maintenance-page .impact-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
             .maintenance-page .container { width: min(100% - 28px, 1160px); }
+            .maintenance-page .maintenance-hero { grid-template-columns: 1fr; gap: 22px; padding: 30px 16px; }
+            .maintenance-page .hero-copy { width: 100%; padding: 0; }
             .maintenance-page .issue-grid, .maintenance-page .steps, .maintenance-page .feature-band { grid-template-columns: 1fr; }
             .maintenance-page .feature-band img { min-height: 0; aspect-ratio: 1.5 / 1; }
             .maintenance-page .photo-wall-callout { align-items: flex-start; flex-direction: column; }
@@ -167,7 +202,8 @@
 </nav>
 
 <main class="maintenance-page">
-    <section class="container" style="padding-top: 30px;">
+    <!-- Full-width introduction, following the site's shared page structure -->
+    <section class="maintenance-hero-section">
         <div class="maintenance-hero">
             <div class="hero-copy">
                 <span class="eyebrow">Equipment • Upkeep • Accountability</span>
@@ -179,8 +215,10 @@
                     <a class="secondary" href="#report-problem">What We Want to Document ↓</a>
                 </div>
             </div>
-            <img src="../images/maintenance-dumpster-fire.png" alt="Satirical illustration of a burning dumpster beside deteriorating transit equipment; this is artwork, not a photograph of an actual fire." class="maintenance-hero-image">
-            <p class="hero-image-note">A satirical illustration about maintenance concerns—not a photograph of an actual incident.</p>
+            <div class="hero-art">
+                <img src="../images/maintenance-dumpster-fire.png" alt="Satirical illustration of a burning dumpster beside deteriorating transit equipment; this is artwork, not a photograph of an actual fire." class="maintenance-hero-image">
+                <p class="hero-image-note">A satirical illustration about maintenance concerns—not a photograph of an actual incident.</p>
+            </div>
         </div>
     </section>
 
