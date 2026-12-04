@@ -10,19 +10,108 @@
     <title>Whistleblowers and Reporting | Expose SacRT</title>
 
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .whistleblower-hero {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            margin: 0;
+            border-radius: 0;
+            border-bottom: 4px solid #D6A62C;
+            background: #00294D;
+            box-shadow: 0 12px 28px rgba(0, 25, 48, 0.22);
+            color: #fff;
+            min-height: 390px;
+            display: flex;
+            align-items: center;
+        }
+        .whistleblower-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0, 41, 77, 0.02) 0%, rgba(0, 41, 77, 0.10) 38%, rgba(0, 41, 77, 0.78) 60%, rgba(0, 41, 77, 0.96) 100%);
+            pointer-events: none;
+        }
+        .whistleblower-hero-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .whistleblower-hero-content {
+            position: relative;
+            z-index: 1;
+            width: 48%;
+            margin-left: auto;
+            padding: 42px 38px 42px 12px;
+        }
+        .whistleblower-hero .hero-eyebrow {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #F2C94C;
+            font-size: .8rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .whistleblower-hero h1 {
+            margin: 0 0 14px;
+            color: #fff;
+            font-size: clamp(2rem, 3.4vw, 3rem);
+            line-height: 1.08;
+        }
+        .whistleblower-hero p {
+            margin: 0 0 22px;
+            color: #f3f6fa;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+        .whistleblower-hero .button {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 7px;
+            background: #D6A62C;
+            color: #00294D;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,.18);
+        }
+        .whistleblower-hero .button:hover, .whistleblower-hero .button:focus {
+            background: #F2C94C;
+            transform: translateY(-1px);
+        }
+        .whistleblower-hero .prototype-note {
+            display: block;
+            margin-top: 12px;
+            font-size: .86rem;
+            line-height: 1.45;
+            color: #d9e4ef;
+        }
+        @media (max-width: 760px) {
+            .whistleblower-hero { min-height: 0; align-items: flex-end; }
+            .whistleblower-hero-image { object-position: 30% center; }
+            .whistleblower-hero::before { background: linear-gradient(0deg, rgba(0, 41, 77, .98) 0%, rgba(0, 41, 77, .88) 42%, rgba(0, 41, 77, .08) 100%); }
+            .whistleblower-hero-content { width: 100%; padding: 220px 24px 28px; }
+        }
+    </style>
+
 </head>
 
 <body>
 
     <header class="site-header">
-        <div class="container">
-            <h1>EXPOSE SACRT</h1>
-            <p class="tagline">Accountability. Transparency. Equal Treatment.</p>
+        <div class="container header-inner">
+            <a href="../index.html" class="site-brand" aria-label="Expose SacRT home">
+                <span class="brand-name">EXPOSE <span>SACRT</span></span>
+                <span class="brand-tagline">Accountability. Transparency. Equal Treatment.</span>
+            </a>
         </div>
     </header>
 
     <nav class="main-navigation" aria-label="Main navigation">
-        <div class="container">
+        <div class="container nav-inner">
             <a href="../index.html">Home</a>
             <a href="issues.html">Issues</a>
             <a href="timeline.html">Timeline</a>
@@ -33,8 +122,18 @@
         </div>
     </nav>
 
-    <main class="container">
+    <section class="whistleblower-hero" aria-labelledby="whistleblower-hero-title">
+            <img class="whistleblower-hero-image" src="../images/whistleblowers-hero.png" alt="Illustration of a transit worker holding documents while a shadowy manager sits behind a glass office partition." fetchpriority="high">
+            <div class="whistleblower-hero-content">
+                <span class="hero-eyebrow">Speak up. Document the facts.</span>
+                <h1 id="whistleblower-hero-title">Whistleblowers &amp; Employee Reports</h1>
+                <p>Workplace concerns deserve to be documented carefully, examined fairly, and handled with respect for privacy and consent.</p>
+                <a class="button" href="submit-report.html">View the Report Form Prototype</a>
+                <span class="prototype-note">Prototype only — submissions are not saved or transmitted. Do not enter real or sensitive information.</span>
+            </div>
+    </section>
 
+    <main class="container">
         <section class="content-section">
             <h2>Whistleblowers and Employee Reports</h2>
 
@@ -264,12 +363,6 @@
                 Before accepting real reports, the submission process
                 must be implemented and its privacy, security, and
                 information-handling procedures established.
-            </p>
-
-            <p>
-                <a class="button" href="submit-report.html">
-                    View the Report Form Prototype
-                </a>
             </p>
 
             <p>

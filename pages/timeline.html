@@ -9,16 +9,19 @@
     <style>
         .timeline-page { color: #263445; }
         .timeline-page * { box-sizing: border-box; }
-        .timeline-page .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-        .timeline-hero { position: relative; overflow: hidden; padding: clamp(52px, 8vw, 90px) 0; color: #fff; background: linear-gradient(120deg, #092b50 0%, #124c79 66%, #17628b 100%); }
-        .timeline-hero::after { content: ""; position: absolute; width: 360px; height: 360px; right: -110px; top: -145px; border: 42px solid rgba(255,255,255,.06); border-radius: 50%; pointer-events: none; }
+        .timeline-page main > section:not(.timeline-hero) .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+        .timeline-hero { position: relative; display: block; width: 100%; height: 390px; min-height: 390px; padding: 0; overflow: hidden; color: #fff; background: linear-gradient(120deg, #062646, #104b79); }
+        .timeline-hero::after { content: ""; position: absolute; width: 260px; height: 260px; left: 38%; bottom: -180px; border: 34px solid rgba(255,255,255,.045); border-radius: 50%; pointer-events: none; z-index: 1; }
         .timeline-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; color: #ffd166; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
         .timeline-eyebrow::before { content: ""; width: 28px; height: 3px; background: #f5bd45; }
-        .timeline-hero h1 { max-width: 800px; margin: 0 0 20px; color: #fff; font-size: clamp(2.35rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.035em; }
-        .timeline-hero p { max-width: 760px; margin: 0; color: #e6eef6; font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.75; }
-        .timeline-hero-note { display: inline-flex; gap: 10px; align-items: center; margin-top: 28px; padding: 11px 15px; border: 1px solid rgba(255,209,102,.45); border-radius: 8px; background: rgba(5,25,45,.25); color: #fff; font-size: .9rem; }
+        .timeline-hero h1 { max-width: 620px; margin: 0 0 16px; color: #fff; font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: 1.04; letter-spacing: -.035em; }
+        .timeline-hero p { max-width: 680px; margin: 0; color: #e6eef6; font-size: 1rem; line-height: 1.65; }
+        .timeline-hero-note { display: inline-flex; gap: 10px; align-items: center; margin-top: 20px; padding: 9px 12px; border: 1px solid rgba(255,209,102,.45); border-radius: 7px; background: rgba(5,25,45,.25); color: #fff; font-size: .84rem; }
         .timeline-hero-note strong { color: #ffd166; }
-        .timeline-hero-art { display: block; width: 100%; height: auto; margin-top: 34px; border: 1px solid rgba(255,255,255,.2); border-radius: 14px; box-shadow: 0 20px 44px rgba(0,0,0,.24); }
+        .timeline-hero .container { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); width: 100%; max-width: none; height: 100%; margin: 0; padding: 0; }
+        .timeline-hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-self: center; min-width: 0; padding: clamp(24px, 3vw, 42px); background: linear-gradient(120deg, #062646, #104b79); }
+        .timeline-hero-art-wrap { position: relative; min-width: 0; height: 100%; overflow: hidden; }
+        .timeline-hero-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-height: 0; max-height: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; object-fit: cover; object-position: center; }
         .timeline-artwork { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #dce4ec; box-shadow: 0 14px 34px rgba(17,49,77,.12); }
         .timeline-artwork-wrap { max-width: 1000px; margin: 32px auto 0; }
         .timeline-artwork-caption { margin: 10px 4px 0; color: #6b7784; font-size: .85rem; line-height: 1.55; text-align: center; }
@@ -61,8 +64,8 @@
         .timeline-button.secondary { border-color: rgba(255,255,255,.55); background: transparent; color: #fff; }
         .timeline-button.secondary:hover { background: rgba(255,255,255,.1); }
         .timeline-page .site-footer { margin-top: 0; }
-        @media (max-width: 900px) { .timeline-legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .timeline-cta-panel { grid-template-columns: 1fr; } .timeline-evidence-art { grid-template-columns: 1fr; } }
-        @media (max-width: 600px) { .timeline-page .container { width: min(100% - 28px, 1120px); } .timeline-legend-grid { grid-template-columns: 1fr; } .timeline-track { padding-left: 30px; } .timeline-marker { left: -30px; width: 21px; height: 21px; } .timeline-track::before { left: 8px; } .timeline-entry-top { align-items: flex-start; flex-direction: column; } }
+        @media (max-width: 900px) { .timeline-hero { height: 360px; min-height: 360px; } .timeline-hero-copy { padding: 26px; } .timeline-hero-note { align-items: flex-start; } .timeline-legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .timeline-cta-panel { grid-template-columns: 1fr; } .timeline-evidence-art { grid-template-columns: 1fr; } }
+        @media (max-width: 640px) { .timeline-page main > section:not(.timeline-hero) .container { width: min(100% - 28px, 1120px); } .timeline-hero { height: auto; min-height: 0; } .timeline-hero .container { display: flex; flex-direction: column; } .timeline-hero-art-wrap { order: -1; height: 240px; min-height: 240px; max-height: 240px; } .timeline-hero-copy { padding: 34px 22px; } .timeline-hero h1 { font-size: clamp(2.1rem, 9vw, 2.8rem); } .timeline-hero-note { flex-wrap: wrap; } .timeline-legend-grid { grid-template-columns: 1fr; } .timeline-track { padding-left: 30px; } .timeline-marker { left: -30px; width: 21px; height: 21px; } .timeline-track::before { left: 8px; } .timeline-entry-top { align-items: flex-start; flex-direction: column; } }
         @media (prefers-reduced-motion: reduce) { .timeline-button { transition: none; } .timeline-button:hover { transform: none; } }
     </style>
 </head>
@@ -70,7 +73,7 @@
     <header class="site-header">
         <div class="container header-inner">
             <a href="../index.html" class="site-brand" aria-label="Expose SacRT home">
-                <span class="brand-name">EXPOSE SACRT</span>
+                <span class="brand-name">EXPOSE <span>SACRT</span></span>
                 <span class="brand-tagline">Accountability. Transparency. Equal Treatment.</span>
             </a>
         </div>
@@ -91,11 +94,15 @@
     <main>
         <section class="timeline-hero">
             <div class="container">
-                <span class="timeline-eyebrow">THE RECORD, IN CONTEXT</span>
-                <h1>Timeline of Events</h1>
-                <p>A clear chronology can help readers understand the sequence of reported concerns, complaints, investigations, official responses, safety matters, and accessibility issues. Each entry should be connected to its source and identified according to what is known.</p>
-                <div class="timeline-hero-note"><strong>Transparency note</strong><span>This page is a framework in development—not a completed historical record.</span></div>
-                <img class="timeline-hero-art" src="../images/timeline-hero-banner.png" alt="Illustrated timeline connecting transit, records, investigation, checklists, accessibility, and the Sacramento skyline">
+                <div class="timeline-hero-copy">
+                    <span class="timeline-eyebrow">THE RECORD, IN CONTEXT</span>
+                    <h1>Timeline of Events</h1>
+                    <p>Follow the sequence of reported concerns, complaints, investigations, official responses, safety matters, and accessibility issues. Each entry should connect to its source and clearly identify what is known.</p>
+                    <div class="timeline-hero-note"><strong>Transparency note</strong><span>This page is a framework in development—not a completed historical record.</span></div>
+                </div>
+                <div class="timeline-hero-art-wrap">
+                    <img class="timeline-hero-art" src="../images/timeline-hero-banner.png" alt="Illustrated timeline connecting transit, records, investigation, checklists, accessibility, and the Sacramento skyline">
+                </div>
             </div>
         </section>
 
@@ -230,10 +237,10 @@
                 <div class="timeline-section-heading">
                     <span class="timeline-kicker">Help build the record</span>
                     <h2>Submit Information About an Event</h2>
-                    <p>People with firsthand knowledge may eventually be able to contribute information for review. The submission process is still being developed, and there is no active submission system available through this page at this time.</p>
+                    <p>People with firsthand knowledge may eventually be able to contribute information for review. The reporting page is currently a preview only; reports cannot yet be submitted or saved.</p>
                     <p class="timeline-copy">The placeholders above are not a completed historical record. Future entries should be added carefully, with sources and verification status made clear.</p>
                     <div class="timeline-actions">
-                        <a class="timeline-button" href="whistleblowers.html">Learn About Whistleblowers</a>
+                        <a class="timeline-button" href="submit-report.html">Preview the Report Form</a>
                     </div>
                 </div>
             </div>
