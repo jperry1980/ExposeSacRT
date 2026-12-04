@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Share public transit accessibility barriers, accommodation problems, and unequal treatment involving SacRT services.">
+    <title>Public Interest | Expose SacRT</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .public-interest-page { color: #243247; }
+        .public-interest-hero { position: relative; width: 100%; min-height: 380px; display: flex; align-items: center; overflow: hidden; isolation: isolate; background: #092344; color: #fff; }
+        .public-interest-hero img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
+        .public-interest-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5,25,49,.90) 0%, rgba(5,25,49,.70) 36%, rgba(5,25,49,.18) 72%, rgba(5,25,49,.05) 100%); }
+        .public-interest-hero-inner { width: 100%; max-width: 1120px; margin: 0 auto; padding: clamp(2rem, 5vw, 3.2rem); }
+        .public-interest-hero .eyebrow { display: inline-block; color: #ffd166; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; font-size: .82rem; margin-bottom: .7rem; }
+        .public-interest-hero h1 { color: #fff; font-size: clamp(2.1rem, 4.3vw, 3.5rem); line-height: 1.08; max-width: 680px; margin: 0 0 1rem; }
+        .public-interest-hero p { max-width: 570px; font-size: clamp(1.02rem, 1.8vw, 1.15rem); line-height: 1.65; margin-bottom: 0; color: #edf4fc; }
+        .public-interest-content { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+        .public-interest-content section { margin: 0 0 2.25rem; }
+        .public-interest-content h2 { color: #102f58; font-size: clamp(1.55rem, 3vw, 2.1rem); margin-bottom: .8rem; }
+        .public-interest-content p, .public-interest-content li { line-height: 1.75; }
+        .public-interest-content ul { padding-left: 1.4rem; }
+        .public-interest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+        .public-interest-card { background: #f5f8fc; border: 1px solid #dce5f0; border-top: 4px solid #d6a52f; border-radius: 10px; padding: 1.25rem; }
+        .public-interest-card h3 { color: #12345d; margin-top: 0; }
+        .preview-notice { border-left: 5px solid #d6a52f; background: #fff8e7; padding: 1rem 1.2rem; border-radius: 6px; }
+        .questionnaire { background: #f7f9fc; border: 1px solid #dce5f0; border-radius: 12px; padding: clamp(1rem, 3vw, 2rem); }
+        .questionnaire fieldset { border: 1px solid #d4deea; border-radius: 8px; margin: 0 0 1.25rem; padding: 1rem 1.2rem; min-width: 0; }
+        .questionnaire legend { color: #12345d; font-weight: 800; padding: 0 .4rem; }
+        .questionnaire label { font-weight: 600; }
+        .questionnaire input[type="checkbox"], .questionnaire input[type="radio"] { margin-right: .5rem; }
+        .questionnaire input[type="text"], .questionnaire select, .questionnaire textarea { display: block; width: 100%; max-width: 100%; margin-top: .45rem; padding: .75rem; border: 1px solid #bdcad9; border-radius: 6px; background: #fff; box-sizing: border-box; }
+        .questionnaire fieldset:disabled { opacity: .82; }
+        .public-interest-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+        .public-interest-actions .button { margin: 0; }
+        @media (max-width: 600px) { .public-interest-hero { min-height: 360px; } .public-interest-hero img { object-position: 58% center; } .public-interest-hero::after { background: linear-gradient(90deg, rgba(5,25,49,.88) 0%, rgba(5,25,49,.66) 68%, rgba(5,25,49,.30) 100%); } .public-interest-hero-inner { padding: 2rem 1.15rem; } .questionnaire fieldset { padding: .85rem; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="site-brand" aria-label="Expose SacRT home">
+                <span class="brand-name">EXPOSE SACRT</span>
+                <span class="brand-tagline">Accountability. Transparency. Equal Treatment.</span>
+            </a>
+        </div>
+    </header>
+    <nav class="main-navigation" aria-label="Main navigation">
+        <div class="container nav-inner">
+            <a href="../index.html">Home</a><a href="issues.html">Issues</a><a href="timeline.html">Timeline</a><a href="documentation.html">Documentation</a><a href="whistleblowers.html">Whistleblowers</a><a href="take-action.html">Take Action</a><a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <main class="public-interest-page">
+        <section class="public-interest-hero">
+            <img src="../images/public-interest-hero.png" alt="SacRT light rail at a Sacramento station, with passengers including people with mobility and vision disabilities and a transit employee assisting a wheelchair user onto the train.">
+            <div class="public-interest-hero-inner">
+                <span class="eyebrow">Public Interest Initiative</span>
+                <h1>Transit Should Be Accessible to Everyone.</h1>
+                <p>For SacRT passengers and members of the public who have experienced accessibility barriers, accommodation problems, or unequal treatment while using transit services.</p>
+            </div>
+        </section>
+
+        <div class="public-interest-content">
+            <section>
+                <h2>Your Experience Matters</h2>
+                <p>Public transportation should be accessible and usable by the people who depend on it. When a passenger encounters an accessibility barrier or believes a disability-related accommodation was denied or mishandled, that experience deserves to be taken seriously.</p>
+                <p>Expose SacRT is exploring a proposed initiative to understand individual experiences, identify potential recurring problems, and determine whether broader investigation or legal review may be appropriate.</p>
+                <div class="public-interest-grid">
+                    <article class="public-interest-card"><h3>Access Barriers</h3><p>Problems using buses, light rail, stations, stops, ramps, lifts, elevators, or other accessibility equipment.</p></article>
+                    <article class="public-interest-card"><h3>Accommodation Issues</h3><p>Requests for assistance or accommodations that were denied, ignored, delayed, or inadequately addressed.</p></article>
+                    <article class="public-interest-card"><h3>Service & Treatment</h3><p>Paratransit or specialized-service problems, inadequate assistance, unequal treatment, or concerns about complaint handling.</p></article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Public Accessibility Interest Questionnaire</h2>
+                <div class="preview-notice"><strong>Preview only:</strong> This form is not connected to a submission system. Do not enter real personal, medical, or other sensitive information. Nothing entered here will be submitted or saved.</div>
+                <form class="questionnaire" aria-label="Public accessibility questionnaire preview">
+                    <fieldset disabled>
+                        <legend>1. Type of Accessibility Concern</legend>
+                        <p>Select any categories that apply.</p>
+                        <p><label><input type="checkbox" name="concerns" value="barrier">Physical accessibility barrier</label></p>
+                        <p><label><input type="checkbox" name="concerns" value="accommodation">Denied or inadequate accommodation</label></p>
+                        <p><label><input type="checkbox" name="concerns" value="equipment">Accessibility equipment problem</label></p>
+                        <p><label><input type="checkbox" name="concerns" value="paratransit">Paratransit or specialized service problem</label></p>
+                        <p><label><input type="checkbox" name="concerns" value="treatment">Unequal treatment or alleged discrimination</label></p>
+                        <p><label><input type="checkbox" name="concerns" value="complaint">Complaint or accommodation request not adequately addressed</label></p>
+                        <p><label><input type="checkbox" name="concerns" value="other">Other accessibility-related concern</label></p>
+                    </fieldset>
+                    <fieldset disabled>
+                        <legend>2. Transit Service or Location</legend>
+                        <label for="service-type">Which service or facility was involved?</label>
+                        <select id="service-type"><option value="">Select an option</option><option>Bus service</option><option>Light rail service</option><option>Paratransit</option><option>Transit station or stop</option><option>Transit facility</option><option>Customer service or administration</option><option>Other</option></select>
+                        <label for="incident-location">General location, route, or station, if known</label>
+                        <input id="incident-location" type="text" placeholder="Optional">
+                    </fieldset>
+                    <fieldset disabled>
+                        <legend>3. Describe the Experience</legend>
+                        <label for="experience-description">What happened?</label>
+                        <textarea id="experience-description" rows="5" placeholder="Describe the barrier, accommodation issue, or treatment. Do not enter real personal details in this preview."></textarea>
+                        <label for="incident-date">Approximately when did it occur?</label>
+                        <input id="incident-date" type="text" placeholder="Example: September 2026">
+                    </fieldset>
+                    <fieldset disabled>
+                        <legend>4. Frequency</legend>
+                        <p>Did this happen once or on multiple occasions?</p>
+                        <p><label><input type="radio" name="frequency" value="once">One occasion</label></p>
+                        <p><label><input type="radio" name="frequency" value="multiple">Multiple occasions</label></p>
+                        <p><label><input type="radio" name="frequency" value="ongoing">Ongoing or recurring problem</label></p>
+                        <p><label><input type="radio" name="frequency" value="unsure">Unsure</label></p>
+                    </fieldset>
+                    <fieldset disabled>
+                        <legend>5. Previous Reports or Complaints</legend>
+                        <p>Have you reported the problem to SacRT or another organization?</p>
+                        <p><label><input type="radio" name="reported" value="yes">Yes</label></p>
+                        <p><label><input type="radio" name="reported" value="no">No</label></p>
+                        <p><label><input type="radio" name="reported" value="unsure">Unsure / Prefer not to say</label></p>
+                        <label for="complaint-response">If applicable, briefly describe the response.</label>
+                        <textarea id="complaint-response" rows="3" placeholder="Optional"></textarea>
+                    </fieldset>
+                    <fieldset disabled>
+                        <legend>6. Supporting Information</legend>
+                        <p>Do you have, or believe there may be, information that could help document the issue?</p>
+                        <p><label><input type="radio" name="evidence" value="yes">Yes</label></p>
+                        <p><label><input type="radio" name="evidence" value="no">No</label></p>
+                        <p><label><input type="radio" name="evidence" value="unsure">Unsure</label></p>
+                        <p>Examples might include correspondence, complaint reference numbers, or photographs of public accessibility barriers. Do not upload or send supporting documents through this preview.</p>
+                    </fieldset>
+                    <fieldset disabled>
+                        <legend>7. Follow-Up Preferences</legend>
+                        <label for="follow-up">If follow-up becomes available, would you like to be contacted?</label>
+                        <select id="follow-up"><option value="">Select an option</option><option>Yes</option><option>No</option><option>Undecided</option></select>
+                    </fieldset>
+                    <button type="button" disabled>Submission Not Yet Available</button>
+                </form>
+            </section>
+
+            <section>
+                <h2>Important Information</h2>
+                <ul>
+                    <li><strong>Independent project:</strong> Expose SacRT is independent of Sacramento Regional Transit District and is not operated or endorsed by SacRT.</li>
+                    <li><strong>Privacy:</strong> This is a nonfunctional preview. Do not enter sensitive personal information. Any future submission process will need appropriate privacy and security safeguards.</li>
+                    <li><strong>Accuracy:</strong> Information should be truthful and based on personal experience or clearly identified sources. A report does not automatically establish that a legal violation occurred.</li>
+                    <li><strong>Legal status:</strong> This is a proposed information-gathering initiative. No class action lawsuit is represented here as having been filed or certified.</li>
+                    <li><strong>Legal deadlines:</strong> Submitting information to this website will not preserve a legal claim or extend a filing deadline. Consider contacting a qualified attorney or appropriate government agency if you believe your rights have been violated.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Continue Exploring</h2>
+                <p>If you are a current or former SacRT employee, use the employee-focused page instead.</p>
+                <div class="public-interest-actions">
+                    <a href="express-interest.html" class="button">Express Your Interest</a>
+                    <a href="employee-interest.html" class="button">Employee Interest</a>
+                    <a href="take-action.html" class="button">Back to Take Action</a>
+                    <a href="whistleblowers.html" class="button">Whistleblower Information</a>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <p>&copy; 2026 Expose SacRT. All rights reserved.</p>
+        <p>Independent public information and documentation.</p>
+        <p><a href="privacy.html">Privacy Information</a></p>
+    </footer>
+</body>
+</html>
